@@ -120,7 +120,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 85%, transparent);
   color: var(--home-ink);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   backdrop-filter: blur(8px);
 }
@@ -161,7 +161,7 @@
 }
 .trustNote p {
   color: var(--home-muted);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.5;
 }
 .trustNote strong {
@@ -276,7 +276,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 54%, transparent);
   color: color-mix(in srgb, var(--home-blue-hover) 82%, var(--home-ink));
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -324,9 +324,9 @@
   gap: 0.625rem;
   margin-top: 1.125rem;
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .ctaSignature > span {
@@ -352,7 +352,7 @@
 .ctaDetails > p {
   margin-bottom: 1.125rem;
   color: var(--home-muted);
-  font-size: 1rem;
+  font-size: var(--public-type-body, 1rem);
   line-height: 1.7;
   text-wrap: pretty;
 }
@@ -391,7 +391,7 @@
 }
 .ctaOfferCopy > span {
   color: var(--home-muted);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.5;
 }
 .ctaOfferIndex {
@@ -401,7 +401,7 @@
   background: var(--home-sky);
   color: var(--home-blue-hover);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.5625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -494,7 +494,7 @@
   }
   .visualBadge {
     padding: 0.5rem 0.625rem;
-    font-size: 0.5625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .engineeringBadge {
     top: 0;
@@ -506,7 +506,7 @@
     display: none;
   }
   .trustNote p {
-    font-size: 0.5625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .trustNote > span {
     width: 1.5rem;
@@ -549,6 +549,6 @@
     height: 2.5rem;
   }
   .ctaOfferCopy > span {
-    font-size: 0.625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
 }

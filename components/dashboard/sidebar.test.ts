@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { isNavItemActive } from "@/components/dashboard/sidebar";
+import { getClientNavConfig } from "@/lib/dashboard-nav";
 import { ADMIN_ROUTES, DASHBOARD_ROUTES } from "@/lib/routes";
 import { clientNavConfig } from "@/lib/dashboard-nav";
 
@@ -15,6 +16,18 @@ describe("Sidebar Navigation Active State (isNavItemActive)", () => {
         isNavItemActive(DASHBOARD_ROUTES.projects, href, hrefs)
       )
     ).toEqual([DASHBOARD_ROUTES.projects]);
+  });
+
+  it("menyembunyikan menu AI Relay saat jeda dan mengembalikannya saat aktif", () => {
+    const disabledHrefs = getClientNavConfig(false).groups.flatMap((group) =>
+      group.items.map((item) => item.href)
+    );
+    const enabledHrefs = getClientNavConfig(true).groups.flatMap((group) =>
+      group.items.map((item) => item.href)
+    );
+
+    expect(disabledHrefs).not.toContain(DASHBOARD_ROUTES.aiRelay);
+    expect(enabledHrefs).toContain(DASHBOARD_ROUTES.aiRelay);
   });
 
   const allHrefs = [

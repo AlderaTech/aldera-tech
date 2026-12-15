@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FadeUp } from "@/components/shared/motion";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { HeroVisual } from "./hero-visual";
 import shared from "../studio.module.css";
@@ -27,7 +27,7 @@ export function HomeHero() {
             berarti.
           </p>
           <Link
-            href={PUBLIC_ROUTES.contact}
+            href={DASHBOARD_ROUTES.home}
             className={cn(shared.blueButton, styles.startButton)}
           >
             Mulai Proyek <ArrowUpRight className="size-4" aria-hidden="true" />

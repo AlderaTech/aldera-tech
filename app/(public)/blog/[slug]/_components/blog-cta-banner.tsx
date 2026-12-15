@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import styles from "./blog-detail.module.css";
 
 export function BlogCtaBanner() {
@@ -11,7 +11,7 @@ export function BlogCtaBanner() {
         Tim kami siap membantu mewujudkan ide dari artikel ini menjadi produk
         nyata untuk bisnis Anda.
       </p>
-      <Link href={PUBLIC_ROUTES.contact} className={styles.ctaButton}>
+      <Link href={DASHBOARD_ROUTES.home} className={styles.ctaButton}>
         Konsultasi Gratis
         <ArrowRight className="size-4" aria-hidden="true" />
       </Link>

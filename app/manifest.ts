@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0ea5e9",
     icons: [
       {
-        src: "/logo/logo-transparent.png",
+        src: "/logo/favicon.png",
         sizes: "512x512",
         type: "image/png",
         purpose: "any",

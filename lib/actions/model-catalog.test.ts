@@ -4,7 +4,7 @@ describe("Authoritative model catalog", () => {
     const script = `import {mock} from "bun:test";import assert from "node:assert/strict";
    let failed=false;
    mock.module("@/auth",()=>({auth:async()=>null}));
-   mock.module("@/lib/router-db",()=>({queryRouter:async()=>{if(failed)throw new Error("fixture database failure");return {rows:[]};},transactionRouter:async()=>{throw new Error("not used");}}));
+   mock.module("@/lib/router-db",()=>({queryRouter:async(query)=>{if(typeof query==="string"&&query.includes("service_availability"))return {rows:[{enabled:true}]};if(failed)throw new Error("fixture database failure");return {rows:[]};},transactionRouter:async()=>{throw new Error("not used");}}));
    const {getModelCatalog}=await import("./lib/actions/ai-relay.ts");
    assert.deepEqual(await getModelCatalog(),[]);failed=true;
    await assert.rejects(getModelCatalog(),/Katalog model belum dapat dimuat/);

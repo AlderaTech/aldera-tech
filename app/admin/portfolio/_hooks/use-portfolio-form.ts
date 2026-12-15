@@ -35,6 +35,7 @@ export function usePortfolioForm(initial?: PortfolioFormInitial) {
   const [featuredImage, setFeaturedImage] = React.useState(
     initial?.featuredImage ?? ""
   );
+  const [projectUrl, setProjectUrl] = React.useState(initial?.projectUrl ?? "");
   const [techStack, setTechStack] = React.useState<string[]>(
     initial?.techStack ?? ["Next.js", "TypeScript", "Tailwind CSS"]
   );
@@ -77,6 +78,7 @@ export function usePortfolioForm(initial?: PortfolioFormInitial) {
     formData.append("solution", solution);
     formData.append("result", result);
     formData.append("featuredImage", featuredImage);
+    formData.append("projectUrl", projectUrl);
     formData.append("techStack", JSON.stringify(techStack));
     formData.append("published", String(published));
     formData.append("order", String(order));
@@ -124,6 +126,8 @@ export function usePortfolioForm(initial?: PortfolioFormInitial) {
     setResult,
     featuredImage,
     setFeaturedImage,
+    projectUrl,
+    setProjectUrl,
     techStack,
     addTech,
     removeTech,

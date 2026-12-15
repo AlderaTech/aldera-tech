@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useTransition } from "react";
+import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Network, Send } from "lucide-react";
 import { toast } from "sonner";
@@ -12,10 +12,10 @@ import type { RelayService } from "@/lib/service-availability";
 
 const SERVICES = {
   ai_router: {
-    name: "Akses API & Playground",
+    name: "AI Relay untuk client",
     icon: Network,
     description:
-      "Saat dijeda, pelanggan tetap bisa membuka katalog, mengelola saldo, dan melihat riwayat.",
+      "Saat dijeda, client tidak dapat membuka portal atau memakai API Relay. Data akun dan tiket tetap tersimpan untuk ditangani admin.",
   },
   telegram_bot: {
     name: "Layanan Telegram",
@@ -35,16 +35,41 @@ export function ServiceAvailabilitySwitch({
   const id = useId();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [availabilityState, setAvailabilityState] = useState({
+    serverValue: enabled,
+    displayValue: enabled,
+  });
   const { name, icon: Icon, description } = SERVICES[service];
 
+  if (availabilityState.serverValue !== enabled) {
+    setAvailabilityState({ serverValue: enabled, displayValue: enabled });
+  }
+  const displayEnabled =
+    availabilityState.serverValue === enabled
+      ? availabilityState.displayValue
+      : enabled;
+
   function changeAvailability(nextEnabled: boolean) {
+    setAvailabilityState((current) => ({
+      serverValue: current.serverValue,
+      displayValue: nextEnabled,
+    }));
     startTransition(async () => {
       try {
         const saved = await updateServiceAvailability(service, nextEnabled);
+        setAvailabilityState((current) => ({
+          serverValue: current.serverValue,
+          displayValue: saved.enabled,
+        }));
         toast.success(
           saved.enabled ? `${name} aktif kembali.` : `${name} dijeda.`
         );
+        router.refresh();
       } catch {
+        setAvailabilityState((current) => ({
+          serverValue: current.serverValue,
+          displayValue: current.serverValue,
+        }));
         toast.error(`Status ${name} belum tersimpan. Coba lagi.`);
         router.refresh();
       }
@@ -66,7 +91,7 @@ export function ServiceAvailabilitySwitch({
           </p>
         </div>
       </div>
-      {enabled === null ? (
+      {displayEnabled === null ? (
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           Status belum bisa dimuat.
           <Button
@@ -81,13 +106,16 @@ export function ServiceAvailabilitySwitch({
         </div>
       ) : (
         <div className="flex shrink-0 items-center gap-3">
-          <Badge variant={enabled ? "default" : "secondary"} role="status">
-            {pending ? "Menyimpan…" : enabled ? "Aktif" : "Dijeda"}
+          <Badge
+            variant={displayEnabled ? "default" : "secondary"}
+            role="status"
+          >
+            {pending ? "Menyimpan…" : displayEnabled ? "Aktif" : "Dijeda"}
           </Badge>
           <Switch
             aria-labelledby={id}
             aria-describedby={`${id}-description`}
-            checked={enabled}
+            checked={displayEnabled}
             disabled={pending}
             onCheckedChange={changeAvailability}
           />

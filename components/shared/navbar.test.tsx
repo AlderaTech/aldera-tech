@@ -1,6 +1,6 @@
 import { expect, it, mock } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PUBLIC_ROUTES, AUTH_ROUTES } from "@/lib/routes";
+import { PUBLIC_ROUTES, AUTH_ROUTES, DASHBOARD_ROUTES } from "@/lib/routes";
 mock.module("server-only", () => ({}));
 mock.module("@/auth", () => ({ signOut: mock(), auth: mock() }));
 let pathname: string = PUBLIC_ROUTES.faq;
@@ -16,8 +16,9 @@ it("preserves navigation, login and mobile menu while sharing the studio navbar"
     const html = renderToStaticMarkup(<Navbar session={null} />);
     expect(html).toContain("Buka menu");
     expect(html).toContain(AUTH_ROUTES.login);
-    expect(html).toContain(PUBLIC_ROUTES.contact);
+    expect(html).toContain(DASHBOARD_ROUTES.home);
     expect(html).toContain(PUBLIC_ROUTES.portfolio);
+    expect(html).not.toContain("/services");
     expect(html).toContain("lg:flex");
     expect(html).toContain("lg:hidden");
     expect(html).toContain("h-9");

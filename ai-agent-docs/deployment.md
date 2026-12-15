@@ -270,6 +270,21 @@ web harus berasal dari bot yang menerima bukti transfer pada lingkungan tersebut
 Schema router yang dipakai CI berasal dari pin `.server-infra` dan perlu memuat
 migrasi yang sama sebelum menjalankan pemeriksaan integrasi web.
 
+Kontrol admin `ai_router` menjeda seluruh akses client AI Relay. Web menyembunyikan
+tautan AI Relay, mengganti portal dan halaman publik dengan status jeda, serta
+menolak aksi client seperti chat, pengelolaan API key, binding Telegram, top-up,
+dan pembayaran invoice bertujuan `AI_RELAY_TOPUP`. Invoice proyek tetap dapat
+dibayar. Saldo, API key, dan tiket yang sudah ada tetap tersimpan agar admin dapat
+menyelesaikan operasional yang tertunda. Toggle `telegram_bot` tetap berdiri
+sendiri; saat bot tetap aktif, bot dan gateway harus tetap memeriksa `ai_router`
+sebelum memproses fitur AI atau mengakses API. Gateway wajib menolak request API
+langsung saat `ai_router` OFF karena request dengan API key tidak melewati web app.
+
+Sebelum mengaktifkan kontrol ini di suatu lingkungan, pastikan versi gateway dan
+bot di lingkungan yang sama sudah membaca `service_availability.ai_router` dan
+menolak akses AI ketika nilainya `false`. Pemeriksaan lokal web tidak membuktikan
+perilaku gateway atau bot eksternal.
+
 ### 7.2 Alur Otomatisasi CI/CD GitHub Actions
 
 Pemeriksaan dipisahkan ke runner lint, typecheck, konfigurasi, unit, UI, dan

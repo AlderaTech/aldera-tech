@@ -36,6 +36,16 @@ export const caseStudySchema = z.object({
     .min(10, "Deskripsi solusi teknis minimal 10 karakter"),
   result: z.string().trim().min(10, "Deskripsi hasil minimal 10 karakter"),
   featuredImage: z.string().optional().or(z.literal("")),
+  projectUrl: z
+    .string()
+    .trim()
+    .max(2048, "URL proyek terlalu panjang")
+    .url("Masukkan URL website proyek yang valid")
+    .refine((value) => value.toLowerCase().startsWith("https://"), {
+      message: "URL proyek harus menggunakan HTTPS",
+    })
+    .optional()
+    .or(z.literal("")),
   techStack: z
     .array(z.string().trim())
     .min(1, "Pilih atau masukkan minimal 1 teknologi"),

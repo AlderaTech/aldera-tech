@@ -28,16 +28,16 @@
 }
 .stepTop > small {
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .steps h3 {
-  font-size: 1rem;
+  font-size: var(--public-type-body, 1rem);
   font-weight: 750;
 }
 .steps p {
   margin-top: 0.55rem;
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.7;
 }
 .config {
@@ -62,7 +62,7 @@
   gap: 0.5rem;
   margin-bottom: 1rem;
   color: var(--home-blue);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
 }
 .ideTabs {
@@ -80,7 +80,7 @@
   border-radius: 0.75rem;
   background: color-mix(in srgb, var(--home-paper) 50%, transparent);
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   text-align: left;
   cursor: pointer;
   transition:
@@ -124,19 +124,19 @@
   border-radius: 9999px;
   background: var(--home-sky);
   color: var(--home-blue);
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 750;
   letter-spacing: 0.08em;
   margin-bottom: 0.5rem;
 }
 .configHeader h3 {
-  font-size: 1rem;
+  font-size: var(--public-type-body, 1rem);
   font-weight: 750;
 }
 .configHeader p {
   margin-top: 0.4rem;
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.65;
 }
 .modelSelect {
@@ -146,7 +146,7 @@
   display: block;
   margin-bottom: 0.5rem;
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
 }
 .modelSelect .selectTrigger {
@@ -155,7 +155,7 @@
   border-radius: 0.75rem;
   background: var(--home-paper);
   color: var(--home-ink);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   box-shadow: none;
 }
 .selectTrigger > span {
@@ -204,7 +204,7 @@
   gap: 0.4rem;
 }
 .rangeLabel label {
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
 }
 .rangeLabel output {
@@ -214,7 +214,7 @@
   font-variant-numeric: tabular-nums;
 }
 .rangeLabel output span {
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 500;
 }
 .rangeField input {
@@ -263,7 +263,7 @@
   display: flex;
   justify-content: space-between;
   color: var(--home-muted);
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .results {
   min-width: 0;
@@ -287,7 +287,7 @@
 .cost > span {
   display: block;
   color: var(--home-muted);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -305,7 +305,7 @@
 .cost > p {
   margin-top: 0.75rem;
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.7;
 }
 .savings {
@@ -331,7 +331,7 @@
 }
 .savings h3 {
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   line-height: 1.75;
 }
@@ -346,13 +346,13 @@
 .savings p {
   margin-top: 0.75rem;
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.7;
 }
 .estimateNote {
   margin: 1rem 0.25rem 0;
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.7;
 }
 @media (min-width: 640px) {
@@ -438,13 +438,13 @@
   }
   .steps p {
     margin-left: 3.375rem;
-    font-size: 0.8rem;
+    font-size: var(--public-type-secondary, 0.875rem);
   }
   .savings {
     padding: 1.25rem;
     gap: 0.75rem;
   }
   .savings h3 strong {
-    font-size: 1rem;
+    font-size: var(--public-type-body, 1rem);
   }
 }

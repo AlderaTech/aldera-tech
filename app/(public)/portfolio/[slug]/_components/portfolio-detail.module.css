@@ -34,7 +34,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 70%, transparent);
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 600;
   transition:
     background-color 200ms,
@@ -68,10 +68,10 @@
 .eyebrow {
   margin-bottom: 1rem;
   color: var(--home-blue);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -83,7 +83,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 76%, transparent);
   color: var(--home-blue-hover);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -97,7 +97,6 @@
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.045em;
-  word-spacing: 0.1em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
@@ -109,6 +108,11 @@
   font-size: 0.9375rem;
   line-height: 1.8;
   text-wrap: pretty;
+}
+
+.projectLink {
+  width: fit-content;
+  margin-top: 1.25rem;
 }
 
 .clientInfo {
@@ -144,7 +148,7 @@
 
 .clientInfo > div > span {
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -152,59 +156,26 @@
 
 .clientInfo strong {
   color: var(--home-ink);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 650;
   overflow-wrap: anywhere;
 }
 
 .featured {
+  position: relative;
   width: 100%;
   max-width: 35rem;
   margin: 0 auto;
-  padding: 0.6rem;
-  border: 1px solid color-mix(in srgb, var(--home-paper) 90%, transparent);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--home-blue) 10%, var(--home-line));
   border-radius: 1.75rem;
-  background: color-mix(in srgb, var(--home-paper) 75%, transparent);
+  background: linear-gradient(135deg, var(--home-sky), var(--home-slate));
   box-shadow: 0 20px 50px color-mix(in srgb, var(--home-ink) 9%, transparent);
 }
 
-.imageToolbar {
-  display: flex;
-  min-height: 2.5rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-inline: 0.6rem;
-  color: var(--home-muted);
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.windowDots {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.windowDots i {
-  width: 0.3rem;
-  height: 0.3rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--home-blue) 25%, var(--home-line));
-}
-
-.imageCanvas {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1;
-  border: 1px solid var(--home-line);
-  border-radius: 1.2rem;
-  background: linear-gradient(135deg, var(--home-sky), var(--home-slate));
-}
-
 .featuredImage {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .imageFallback {
@@ -216,7 +187,7 @@
   justify-content: center;
   gap: 0.6rem;
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 
 .details {
@@ -239,7 +210,6 @@
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.045em;
-  word-spacing: 0.12em;
   text-wrap: balance;
 }
 
@@ -290,7 +260,7 @@
   margin-left: auto;
   color: var(--home-muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.05em;
 }
@@ -354,7 +324,7 @@
   border-radius: 0.65rem;
   background: color-mix(in srgb, var(--home-paper) 76%, transparent);
   color: var(--home-ink);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   line-height: 1.4;
   overflow-wrap: anywhere;
@@ -414,7 +384,6 @@
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.045em;
-  word-spacing: 0.12em;
   text-wrap: balance;
 }
 
@@ -440,7 +409,7 @@
   justify-content: center;
   gap: 0.35rem;
   color: var(--home-ink);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   transition: color 200ms;
 }
@@ -496,10 +465,6 @@
 
   .featured {
     border-radius: 1.4rem;
-  }
-
-  .imageCanvas {
-    border-radius: 1rem;
   }
 
   .storyCard,

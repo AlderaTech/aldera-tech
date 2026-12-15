@@ -2,7 +2,13 @@ import { describe, it, expect } from "bun:test";
 import { metadata } from "./page";
 import AiRelayPublicPage from "./page";
 import { PUBLIC_ROUTES, AUTH_ROUTES } from "@/lib/routes";
-import { publicNavLinks, footerSections } from "@/lib/nav-config";
+import {
+  getFooterSections,
+  getPublicNavLinks,
+  publicNavLinks,
+  footerSections,
+} from "@/lib/nav-config";
+import { queryRouter } from "@/lib/router-db";
 import {
   filterModelCatalog,
   generateIdePresetConfig,
@@ -108,12 +114,11 @@ describe("Public Showcase & Marketing Page (F17)", () => {
       expect(PUBLIC_ROUTES.aiRelay).toBe("/ai-relay");
     });
 
-    it("includes AI Relay in publicNavLinks for main navbar", () => {
+    it("keeps AI Relay out of the main navbar", () => {
       const aiRelayNav = publicNavLinks.find(
         (link) => link.href === PUBLIC_ROUTES.aiRelay
       );
-      expect(aiRelayNav).toBeDefined();
-      expect(aiRelayNav?.label).toBe("AI Relay");
+      expect(aiRelayNav).toBeUndefined();
     });
 
     it("includes AI Relay in footerSections under Sumber Daya", () => {
@@ -126,6 +131,22 @@ describe("Public Showcase & Marketing Page (F17)", () => {
       );
       expect(aiRelayFooter).toBeDefined();
       expect(aiRelayFooter?.label).toContain("AI Relay");
+    });
+
+    it("keeps AI Relay in the footer only while the service is available", () => {
+      expect(
+        getPublicNavLinks().some((link) => link.href === PUBLIC_ROUTES.aiRelay)
+      ).toBe(false);
+      expect(
+        getFooterSections(false)
+          .flatMap((section) => section.links)
+          .some((link) => link.href === PUBLIC_ROUTES.aiRelay)
+      ).toBe(false);
+      expect(
+        getFooterSections(true)
+          .flatMap((section) => section.links)
+          .some((link) => link.href === PUBLIC_ROUTES.aiRelay)
+      ).toBe(true);
     });
 
     it("verifies registration and login CTAs route to standard auth routes", () => {
@@ -145,6 +166,25 @@ describe("Public Showcase & Marketing Page (F17)", () => {
       expect(jsx.props).toBeDefined();
       expect(Array.isArray(jsx.props.initialCatalog)).toBe(true);
       expect(jsx.props.initialCatalog.length).toBeGreaterThan(0);
+    });
+
+    it("does not load the catalog while the service is paused", async () => {
+      const availability = await queryRouter<{ enabled: boolean }>(
+        "SELECT enabled FROM service_availability WHERE service = 'ai_router'"
+      );
+      await queryRouter(
+        "UPDATE service_availability SET enabled = false WHERE service = 'ai_router'"
+      );
+      try {
+        const jsx = await AiRelayPublicPage();
+        expect(jsx.props.routerEnabled).toBe(false);
+        expect(jsx.props.initialCatalog).toEqual([]);
+      } finally {
+        await queryRouter(
+          "UPDATE service_availability SET enabled = $1 WHERE service = 'ai_router'",
+          [availability.rows[0]?.enabled ?? true]
+        );
+      }
     });
 
     it("ensures all models in public catalog have valid positive IDR pricing", () => {

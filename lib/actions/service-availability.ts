@@ -37,8 +37,10 @@ export async function updateServiceAvailability(
 
   revalidatePath(DASHBOARD_ROUTES.aiRelay);
   if (input.service === "ai_router") {
+    revalidatePath(DASHBOARD_ROUTES.home, "layout");
     revalidatePath(ADMIN_ROUTES.aiRelay);
     revalidatePath(PUBLIC_ROUTES.aiRelay);
+    revalidatePath(PUBLIC_ROUTES.home, "layout");
   } else {
     revalidatePath(ADMIN_ROUTES.telegramBot);
   }

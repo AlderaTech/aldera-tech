@@ -70,16 +70,36 @@ export async function runBalanceGuard(
   threshold = BALANCE_GUARD_THRESHOLD,
   now = new Date()
 ): Promise<BalanceGuardRunSummary> {
-  await ensureAlertCooldownsTable();
-  const telegramEnabled = await getServiceAvailability("telegram_bot").catch(
-    (error) => {
+  const [telegramEnabled, aiRelayEnabled] = await Promise.all([
+    getServiceAvailability("telegram_bot").catch((error) => {
       console.error(
         "[runBalanceGuard] Could not check Telegram availability",
         error
       );
       return false;
-    }
-  );
+    }),
+    getServiceAvailability("ai_router").catch((error) => {
+      console.error(
+        "[runBalanceGuard] Could not check AI Relay availability",
+        error
+      );
+      return false;
+    }),
+  ]);
+
+  // Alerts include a top-up action. Keep them quiet while AI Relay is paused
+  // so clients are not sent into an action the service currently rejects.
+  if (!aiRelayEnabled) {
+    return {
+      totalChecked: 0,
+      alertsDispatched: 0,
+      alertsSuppressed: 0,
+      results: [],
+      timestamp: now.toISOString(),
+    };
+  }
+
+  await ensureAlertCooldownsTable();
 
   // Query candidate users who have balance below threshold
   const candidatesRes = await queryRouter<{

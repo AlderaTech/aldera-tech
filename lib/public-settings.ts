@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { safeDb } from "@/lib/safe-db";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 
 export const SITE_SETTING_ID = "site";
 
@@ -10,14 +10,14 @@ export type PublicSiteSettings = {
   footerDescription: string;
   email: string;
   phone: string;
-  whatsapp: string;
   address: string;
   mapsUrl: string;
   operatingHours: string;
   responseTime: string;
   githubUrl: string;
-  linkedinUrl: string;
   instagramUrl: string;
+  threadsUrl: string;
+  tiktokUrl: string;
   seoTitle: string;
   seoDescription: string;
 };
@@ -38,16 +38,18 @@ export const defaultSiteSettings: PublicSiteSettings = {
   brandName: "Aldera Tech",
   footerDescription:
     "Partner teknologi untuk bisnis modern. Kami membangun web, aplikasi mobile, dan sistem yang bekerja, transparan dari awal sampai rilis.",
-  email: "hello@aldera.tech",
-  phone: "",
-  whatsapp: "",
-  address: "Jakarta, Indonesia",
-  mapsUrl: "",
+  email: "techaldera@gmail.com",
+  phone: "08132745175",
+  address:
+    "Jl. Siliwangi (Ringroad Utara), Jombor Lor, Sendangadi, Kec. Mlati, Kabupaten Sleman, D.I. Yogyakarta 55285",
+  mapsUrl:
+    "https://www.google.com/maps/search/?api=1&query=Jl.%20Siliwangi%20(Ringroad%20Utara)%2C%20Jombor%20Lor%2C%20Sendangadi%2C%20Kec.%20Mlati%2C%20Kabupaten%20Sleman%2C%20D.I.%20Yogyakarta%2055285",
   operatingHours: "Senin - Jumat: 09:00 - 18:00 WIB",
   responseTime: "1x24 jam",
   githubUrl: "",
-  linkedinUrl: "",
   instagramUrl: "",
+  threadsUrl: "",
+  tiktokUrl: "",
   seoTitle: "Aldera Tech: Solusi Digital untuk Bisnis Modern",
   seoDescription:
     "Aldera Tech adalah partner teknologi untuk pengembangan web, aplikasi mobile, dan desain UI/UX. Transparan, profesional, dan berorientasi hasil.",
@@ -61,7 +63,7 @@ export const defaultPricingPlans: PublicPricingPlan[] = [
     priceFrom: 7_500_000,
     featured: false,
     ctaLabel: "Mulai Starter",
-    ctaHref: PUBLIC_ROUTES.contactWithPlan("starter"),
+    ctaHref: DASHBOARD_ROUTES.home,
     order: 1,
     features: [
       { text: "Landing page hingga 5 halaman", included: true, order: 1 },
@@ -84,7 +86,7 @@ export const defaultPricingPlans: PublicPricingPlan[] = [
     priceFrom: 25_000_000,
     featured: true,
     ctaLabel: "Mulai Professional",
-    ctaHref: PUBLIC_ROUTES.contactWithPlan("professional"),
+    ctaHref: DASHBOARD_ROUTES.home,
     order: 2,
     features: [
       { text: "Semua fitur Starter", included: true, order: 1 },
@@ -103,7 +105,7 @@ export const defaultPricingPlans: PublicPricingPlan[] = [
     priceFrom: 75_000_000,
     featured: false,
     ctaLabel: "Hubungi Sales",
-    ctaHref: PUBLIC_ROUTES.contactWithPlan("enterprise"),
+    ctaHref: DASHBOARD_ROUTES.home,
     order: 3,
     features: [
       { text: "Semua fitur Professional", included: true, order: 1 },
@@ -133,14 +135,14 @@ export const getSiteSettings = cache(async (): Promise<PublicSiteSettings> => {
         footerDescription: settings.footerDescription,
         email: normalize(settings.email),
         phone: normalize(settings.phone),
-        whatsapp: normalize(settings.whatsapp),
         address: normalize(settings.address),
         mapsUrl: normalize(settings.mapsUrl),
         operatingHours: normalize(settings.operatingHours),
         responseTime: settings.responseTime,
         githubUrl: normalize(settings.githubUrl),
-        linkedinUrl: normalize(settings.linkedinUrl),
         instagramUrl: normalize(settings.instagramUrl),
+        threadsUrl: normalize(settings.threadsUrl),
+        tiktokUrl: normalize(settings.tiktokUrl),
         seoTitle: settings.seoTitle,
         seoDescription: settings.seoDescription,
       };
@@ -164,7 +166,7 @@ export const getPricingPlans = cache(async (): Promise<PublicPricingPlan[]> => {
       priceFrom: Number(plan.priceFrom),
       featured: plan.featured,
       ctaLabel: plan.ctaLabel,
-      ctaHref: plan.ctaHref,
+      ctaHref: DASHBOARD_ROUTES.home,
       order: plan.order,
       features: plan.features.map((feature) => ({
         text: feature.text,
@@ -178,7 +180,8 @@ export const getPricingPlans = cache(async (): Promise<PublicPricingPlan[]> => {
 export function getSocialLinks(settings: PublicSiteSettings) {
   return [
     { label: "GitHub", href: settings.githubUrl },
-    { label: "LinkedIn", href: settings.linkedinUrl },
     { label: "Instagram", href: settings.instagramUrl },
+    { label: "Threads", href: settings.threadsUrl },
+    { label: "TikTok", href: settings.tiktokUrl },
   ].filter((link) => link.href);
 }

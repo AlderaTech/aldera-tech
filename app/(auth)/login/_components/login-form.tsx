@@ -16,29 +16,11 @@ import { usePasswordVisibility } from "../../_hooks/use-password-visibility";
 import { loginAction, type ActionState } from "@/lib/actions/auth";
 import { isStaff } from "@/lib/permissions";
 import { ADMIN_ROUTES, AUTH_ROUTES, DASHBOARD_ROUTES } from "@/lib/routes";
+import { getSafeInternalPath } from "@/lib/safe-internal-path";
 import { cn } from "@/lib/utils";
 import styles from "./login-form.module.css";
 
 const initialState: ActionState = { ok: false };
-
-function getSafeRedirectUrl(
-  url: string | null | undefined,
-  defaultPath: string
-): string {
-  if (!url || typeof url !== "string") {
-    return defaultPath;
-  }
-  const trimmed = url.trim();
-  if (
-    !trimmed.startsWith("/") ||
-    trimmed.startsWith("//") ||
-    trimmed.startsWith("/\\") ||
-    trimmed.includes("://")
-  ) {
-    return defaultPath;
-  }
-  return trimmed;
-}
 
 export function LoginForm() {
   const router = useRouter();
@@ -57,8 +39,12 @@ export function LoginForm() {
       const defaultTarget = isStaff(state.role)
         ? ADMIN_ROUTES.home
         : DASHBOARD_ROUTES.home;
-      const target = getSafeRedirectUrl(callbackUrl, defaultTarget);
-      router.replace(target);
+      const target = getSafeInternalPath(callbackUrl, defaultTarget);
+      router.replace(
+        state.mustChangePassword
+          ? AUTH_ROUTES.forcePasswordChangeWithCallback(target)
+          : target
+      );
       router.refresh();
     } else if (state.message) {
       toast.error(state.message);

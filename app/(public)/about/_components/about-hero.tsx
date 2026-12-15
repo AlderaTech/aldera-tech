@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FadeUp } from "@/components/shared/motion";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { AboutMascot } from "./about-mascot";
 import shared from "../../_components/studio.module.css";
@@ -32,7 +32,7 @@ export function AboutHero() {
               dompet.
             </p>
             <div className={styles.heroActions}>
-              <Link href={PUBLIC_ROUTES.contact} className={shared.blueButton}>
+              <Link href={DASHBOARD_ROUTES.home} className={shared.blueButton}>
                 Diskusikan Ide Anda{" "}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>

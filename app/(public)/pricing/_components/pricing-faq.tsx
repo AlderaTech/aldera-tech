@@ -7,7 +7,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import shared from "../../_components/studio.module.css";
 import styles from "./pricing.module.css";
@@ -34,7 +34,7 @@ export function PricingFaq({ items }: { items: PricingFaqItem[] }) {
             Temukan informasi tentang harga final, pembayaran, waktu pengerjaan,
             dan pemeliharaan.
           </p>
-          <Link href={PUBLIC_ROUTES.contact} className={styles.contactLink}>
+          <Link href={DASHBOARD_ROUTES.home} className={styles.contactLink}>
             <MessageCircle className="size-4" aria-hidden="true" />
             Diskusikan kebutuhan Anda
             <ArrowUpRight className="size-4" aria-hidden="true" />

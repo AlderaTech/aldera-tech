@@ -10,3 +10,18 @@ export async function getServiceAvailability(service: RelayService) {
   if (!rows[0]) throw new Error(`Missing availability setting for ${service}`);
   return rows[0].enabled;
 }
+
+export async function isServiceAvailable(service: RelayService) {
+  try {
+    return await getServiceAvailability(service);
+  } catch (error) {
+    console.error(`[isServiceAvailable] Failed to read ${service}:`, error);
+    return false;
+  }
+}
+
+export async function requireAiRelayAvailable() {
+  if (!(await isServiceAvailable("ai_router"))) {
+    throw new Error("Fitur AI Relay sedang dijeda atau tidak tersedia.");
+  }
+}

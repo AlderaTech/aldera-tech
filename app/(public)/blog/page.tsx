@@ -33,7 +33,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
 
   return (
     <div className={styles.page}>
-      <BlogHero article={visiblePosts[0]} />
+      <BlogHero />
       <section
         className={styles.listSection}
         aria-labelledby="blog-list-heading"
@@ -62,13 +62,15 @@ export default async function BlogPage({ searchParams }: PageProps) {
               Hasil untuk <strong>“{q}”</strong>
             </p>
           )}
-          <BlogGrid posts={visiblePosts} />
-          <BlogPagination
-            page={page}
-            postCount={visiblePosts.length}
-            category={category}
-            q={q}
-          />
+          <BlogGrid posts={visiblePosts} query={q} category={category} />
+          {visiblePosts.length > 0 && (
+            <BlogPagination
+              page={page}
+              postCount={visiblePosts.length}
+              category={category}
+              q={q}
+            />
+          )}
         </div>
       </section>
     </div>

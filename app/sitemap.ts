@@ -8,14 +8,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     PUBLIC_ROUTES.home,
     PUBLIC_ROUTES.about,
-    PUBLIC_ROUTES.services,
     PUBLIC_ROUTES.portfolio,
     PUBLIC_ROUTES.pricing,
     PUBLIC_ROUTES.aiRelay,
     PUBLIC_ROUTES.testimonials,
     PUBLIC_ROUTES.faq,
     PUBLIC_ROUTES.blog,
-    PUBLIC_ROUTES.contact,
   ].map((path) => ({
     url: `${base}${path}`,
     lastModified: new Date(),

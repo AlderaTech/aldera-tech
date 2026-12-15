@@ -145,7 +145,7 @@
   display: block;
   margin-top: 0.75rem;
   color: var(--home-muted);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.7;
 }
 
@@ -193,7 +193,7 @@
   margin-left: 0.5rem;
   color: var(--home-muted);
   font-family: monospace;
-  font-size: 0.5rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 
 .mockupImage {
@@ -208,7 +208,7 @@
   justify-content: space-between;
   margin-top: 0.875rem;
   color: var(--home-muted);
-  font-size: 0.5625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 500;
 }
 
@@ -223,7 +223,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 90%, transparent);
   color: var(--home-ink);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   box-shadow: 0 6px 20px color-mix(in srgb, var(--home-blue) 5%, transparent);
 }
@@ -263,7 +263,7 @@
 .startButton {
   min-height: 2.25rem !important;
   padding: 0.5rem 0.875rem !important;
-  font-size: 0.6875rem !important;
+  font-size: var(--public-type-secondary, 0.875rem) !important;
 }
 
 .heroCopy h1 {
@@ -325,7 +325,7 @@
   .serviceBadge {
     gap: 0.375rem;
     padding: 0.5rem 0.625rem;
-    font-size: 0.5625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .serviceBadge svg {
     width: 0.75rem;
@@ -347,7 +347,7 @@
   .heroCopy > p {
     max-width: 18rem;
     margin-inline: auto;
-    font-size: 0.75rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
 }
 

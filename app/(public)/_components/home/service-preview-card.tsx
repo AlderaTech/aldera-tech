@@ -1,65 +1,87 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import type { Service } from "@/lib/services-data";
+import { ArrowRight, Check, type LucideIcon } from "lucide-react";
 import { PUBLIC_ROUTES } from "@/lib/routes";
 import { getServiceArtwork } from "@/lib/service-artwork";
+import { cn } from "@/lib/utils";
 import styles from "./services-preview.module.css";
 
+export type ServicePreviewItem = {
+  slug: string;
+  title: string;
+  icon: LucideIcon;
+  description: string;
+  deliverables: string[];
+};
+
 type ServicePreviewCardProps = {
-  service: Pick<Service, "slug" | "title" | "summary" | "icon">;
+  service: ServicePreviewItem;
   index: number;
+  featured?: boolean;
 };
 
 export function ServicePreviewCard({
   service,
   index,
+  featured = false,
 }: ServicePreviewCardProps) {
   const artwork = getServiceArtwork(service.slug);
   const Icon = service.icon;
-  const artworkSize =
-    index === 0 || index === 5
-      ? "280px"
-      : index === 1 || index === 4
-        ? "250px"
-        : "220px";
 
   return (
-    <Link
-      href={PUBLIC_ROUTES.contactWithService(service.slug)}
-      className={styles.card}
+    <article
+      className={cn(styles.serviceCard, featured && styles.serviceCardFeatured)}
     >
       <div className={styles.cardVisual} aria-hidden="true">
-        <span className={styles.index}>
+        <span className={styles.cardIndex}>
           {String(index + 1).padStart(2, "0")}
         </span>
         {artwork ? (
-          <div className={styles.artwork}>
+          <div className={styles.cardArtwork}>
             <Image
               src={artwork}
               alt=""
               fill
-              sizes={`(min-width: 1280px) ${artworkSize}, (min-width: 1024px) 260px, (min-width: 640px) 250px, 280px`}
+              sizes="(min-width: 1280px) 360px, (min-width: 640px) 45vw, 90vw"
               quality={90}
-              className={styles.image}
             />
           </div>
         ) : (
-          <div className={styles.fallbackArtwork}>
-            <Icon strokeWidth={1} />
-          </div>
+          <span className={styles.artFallback}>
+            <Icon strokeWidth={1.5} />
+          </span>
         )}
-        <span className={styles.openIcon}>
-          <ArrowUpRight className="size-4" />
-        </span>
       </div>
+
       <div className={styles.cardBody}>
         <div className={styles.cardHeading}>
-          <Icon className="size-4" strokeWidth={1.5} aria-hidden="true" />
+          <span className={styles.cardIcon} aria-hidden="true">
+            <Icon strokeWidth={1.7} />
+          </span>
           <h3>{service.title}</h3>
         </div>
-        <p>{service.summary}</p>
+        <p className={styles.cardDescription}>{service.description}</p>
+
+        <div className={styles.deliverables}>
+          <h4>Ruang lingkup</h4>
+          <ul>
+            {service.deliverables.map((deliverable) => (
+              <li key={deliverable}>
+                <Check aria-hidden="true" />
+                <span>{deliverable}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <Link
+          href={PUBLIC_ROUTES.contactWithService(service.slug)}
+          className={styles.cardLink}
+        >
+          Minta Penawaran
+          <ArrowRight aria-hidden="true" />
+        </Link>
       </div>
-    </Link>
+    </article>
   );
 }

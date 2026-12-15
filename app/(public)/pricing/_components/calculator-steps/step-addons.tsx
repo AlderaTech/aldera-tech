@@ -60,12 +60,12 @@ export function StepAddOns({
                 <span className="text-sm font-medium text-foreground">
                   {ao.name}
                 </span>
-                <span className="text-xs font-semibold text-primary tabular-nums">
+                <span className="text-sm font-semibold text-primary tabular-nums">
                   {formatCurrency(Number(ao.pricePerMonth))}/bulan
                 </span>
               </div>
               {ao.description && (
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {ao.description}
                 </p>
               )}
@@ -75,7 +75,7 @@ export function StepAddOns({
               >
                 <Label
                   htmlFor={`addon-${ao.id}`}
-                  className="text-xs text-muted-foreground"
+                  className="text-sm text-muted-foreground"
                 >
                   Durasi langganan:
                 </Label>
@@ -105,7 +105,7 @@ export function StepAddOns({
                 />
                 <span
                   id={dashboard ? `addon-${ao.id}-help` : undefined}
-                  className="text-xs text-muted-foreground"
+                  className="text-sm text-muted-foreground"
                 >
                   bulan ({ao.minMonths ? `min ${ao.minMonths}, ` : ""}maks{" "}
                   {ao.maxMonths} bulan)
@@ -134,7 +134,7 @@ export function StepAddOns({
             selected={urgency === "normal"}
           >
             <p className="font-semibold text-foreground">Standar (Normal)</p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               Timeline sprint wajar sesuai cakupan fitur produk Anda.
             </p>
           </CalculatorChoice>
@@ -163,7 +163,7 @@ export function StepAddOns({
                 %
               </Badge>
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               Alokasi tim dedikasi penuh untuk rilis cepat (&lt;
               {config?.urgencyThresholdDays || 14} hari).
             </p>

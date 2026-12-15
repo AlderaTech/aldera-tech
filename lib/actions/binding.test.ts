@@ -278,6 +278,33 @@ describe("Milestone 4: Omnichannel Web ↔ Telegram Bot & Alerts", () => {
         },
       };
     });
+
+    it("blocks client Telegram binding actions while AI Relay is paused", async () => {
+      const availability = await queryRouter<{ enabled: boolean }>(
+        "SELECT enabled FROM service_availability WHERE service = 'ai_router'"
+      );
+      await queryRouter(
+        "UPDATE service_availability SET enabled = false WHERE service = 'ai_router'"
+      );
+      try {
+        expect(await generateBindingTokenAction()).toMatchObject({
+          success: false,
+          availability: "paused",
+        });
+        expect(await getBindingStatusAction()).toMatchObject({
+          isBound: false,
+          availability: "paused",
+        });
+        const unlinked = await unlinkTelegramAccountAction();
+        expect(unlinked.success).toBe(false);
+        expect(unlinked.error).toContain("dijeda atau tidak tersedia");
+      } finally {
+        await queryRouter(
+          "UPDATE service_availability SET enabled = $1 WHERE service = 'ai_router'",
+          [availability.rows[0]?.enabled ?? true]
+        );
+      }
+    });
   });
 
   // ========================================================================

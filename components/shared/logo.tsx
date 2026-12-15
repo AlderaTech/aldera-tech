@@ -32,7 +32,7 @@ export function Logo({
         style={{ width: s.px, height: s.px }}
       >
         <Image
-          src="/logo/logo-transparent.png"
+          src="/logo/logo-mark-blue.png"
           alt="Aldera Tech"
           fill
           sizes={`${s.px}px`}
@@ -49,7 +49,9 @@ export function Logo({
         >
           Aldera{" "}
           <span
-            className={variant === "dark" ? "text-[#61a3ff]" : "text-hero-blue"}
+            className={
+              variant === "dark" ? "text-[#92b0f3]" : "text-[#245fe5]"
+            }
           >
             Tech
           </span>

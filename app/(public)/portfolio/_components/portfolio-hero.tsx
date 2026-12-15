@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { FadeUp } from "@/components/shared/motion";
 import { cn } from "@/lib/utils";
 import shared from "../../_components/studio.module.css";
@@ -18,11 +18,10 @@ export function PortfolioHero({ items }: PortfolioHeroProps) {
           <p className={shared.heroKicker}>Portofolio Aldera Tech</p>
         </FadeUp>
 
-        <FadeUp delay={0.1} className={styles.visualWrap}>
-          <PortfolioHeroVisual items={items} />
-        </FadeUp>
-
         <FadeUp className={styles.heroCopy}>
+          <h1 id="portfolio-heading" className={styles.heroTitle}>
+            Proyek yang kami <span>banggakan</span>
+          </h1>
           <p className={styles.heroDescription}>
             Dari startup ke korporat, inilah kolaborasi yang telah kami bangun
             bersama klien kami.
@@ -33,14 +32,9 @@ export function PortfolioHero({ items }: PortfolioHeroProps) {
           </a>
         </FadeUp>
 
-        <div className={styles.heroFootnote}>
-          <span>Studi kasus pilihan</span>
-          <span aria-hidden="true" className={styles.heroFootnoteLine} />
-          <a href="#daftar-proyek">
-            Lihat seluruh proyek{" "}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-        </div>
+        <FadeUp delay={0.1} className={styles.visualWrap}>
+          <PortfolioHeroVisual items={items} />
+        </FadeUp>
       </div>
     </section>
   );
