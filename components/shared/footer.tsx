@@ -27,7 +27,7 @@ export async function Footer({
   aiRelayEnabled = true,
 }: {
   aiRelayEnabled?: boolean;
-}) {
+} = {}) {
   const settings = await safeDb(
     async () => {
       return await prisma.siteSetting.findUnique({
