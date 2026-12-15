@@ -16,8 +16,9 @@ it("preserves navigation, login and mobile menu while sharing the studio navbar"
     const html = renderToStaticMarkup(<Navbar session={null} />);
     expect(html).toContain("Buka menu");
     expect(html).toContain(AUTH_ROUTES.login);
-    expect(html).toContain(PUBLIC_ROUTES.contact);
+    expect(html).toContain(PUBLIC_ROUTES.contactSection);
     expect(html).toContain(PUBLIC_ROUTES.portfolio);
+    expect(html).not.toContain("/services");
     expect(html).toContain("lg:flex");
     expect(html).toContain("lg:hidden");
     expect(html).toContain("h-9");

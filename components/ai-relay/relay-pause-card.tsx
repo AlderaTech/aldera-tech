@@ -8,12 +8,19 @@ import peek from "@/public/images/ai-relay/aldera-cat-relay-peek.webp";
 
 const CONTENT = {
   public: {
-    title: "Akses AI sedang dijeda",
+    title: "AI Relay sedang dijeda",
     description:
-      "Sambil menunggu, Anda bisa menjelajahi katalog model dan memperkirakan biaya pemakaian. Pengaturan akun tetap tersedia di portal.",
+      "Layanan AI Relay sementara tidak tersedia. Hubungi tim Aldera untuk mendapatkan informasi lebih lanjut.",
     actions: [
-      { label: "Lihat katalog model", href: "#catalog-section" },
-      { label: "Buka portal", href: DASHBOARD_ROUTES.aiRelay },
+      { label: "Hubungi tim Aldera", href: PUBLIC_ROUTES.contactSection },
+    ],
+  },
+  dashboard: {
+    title: "AI Relay sedang dijeda",
+    description:
+      "Portal AI Relay sementara tidak tersedia. Data saldo, API key, dan riwayat Anda tetap tersimpan. Hubungi tim Aldera jika membutuhkan bantuan.",
+    actions: [
+      { label: "Hubungi tim Aldera", href: PUBLIC_ROUTES.contactSection },
     ],
   },
   playground: {
@@ -36,14 +43,14 @@ const CONTENT = {
         label: "Buka saldo & top-up",
         href: DASHBOARD_ROUTES.aiRelayTab("billing"),
       },
-      { label: "Hubungi tim Aldera", href: PUBLIC_ROUTES.contact },
+      { label: "Hubungi tim Aldera", href: PUBLIC_ROUTES.contactSection },
     ],
   },
 };
 
 export function RelayPauseCard({ view }: { view: keyof typeof CONTENT }) {
   const { title, description, actions } = CONTENT[view];
-  const Heading = view === "public" ? "h1" : "h3";
+  const Heading = view === "public" || view === "dashboard" ? "h1" : "h3";
   const Icon = view === "telegram" ? Send : Network;
 
   return (

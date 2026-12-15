@@ -1,7 +1,4 @@
-import Link from "next/link";
 import {
-  ArrowUpRight,
-  CheckCircle2,
   Code2,
   Smartphone,
   Cloud,
@@ -11,14 +8,28 @@ import {
   Search,
   ShoppingCart,
   Layers,
+  Globe,
+  Server,
+  Cpu,
+  Terminal,
+  Database,
+  Zap,
+  Box,
+  Boxes,
+  Shield,
+  GitBranch,
+  Layout,
+  BookOpen,
+  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { services } from "@/lib/services-data";
-import { PUBLIC_ROUTES } from "@/lib/routes";
 import { prisma } from "@/lib/prisma";
 import { safeDb } from "@/lib/safe-db";
-import { cn } from "@/lib/utils";
-import { ServicePreviewCard } from "./service-preview-card";
+import {
+  ServicePreviewCard,
+  type ServicePreviewItem,
+} from "./service-preview-card";
 import shared from "../studio.module.css";
 import styles from "./services-preview.module.css";
 import {
@@ -37,6 +48,19 @@ const iconMap: Record<string, LucideIcon> = {
   Search,
   ShoppingCart,
   Layers,
+  Globe,
+  Server,
+  Cpu,
+  Terminal,
+  Database,
+  Zap,
+  Box,
+  Boxes,
+  Shield,
+  GitBranch,
+  Layout,
+  BookOpen,
+  Sparkles,
 };
 
 function resolveServiceIcon(icon: string | LucideIcon | undefined): LucideIcon {
@@ -45,33 +69,19 @@ function resolveServiceIcon(icon: string | LucideIcon | undefined): LucideIcon {
   return Code2;
 }
 
-const deliveryNotes = [
-  "Scope Terencana",
-  "Board Progres Transparan",
-  "Review Rutin Mingguan",
-  "Handoff Kode Rapi",
-];
-
-type PreviewItem = {
-  slug: string;
-  title: string;
-  summary: string;
-  icon: LucideIcon;
-};
-
 export async function ServicesPreview() {
-  const fallbackItems: PreviewItem[] = services.slice(0, 6).map((item) => ({
+  const fallbackItems: ServicePreviewItem[] = services.map((item) => ({
     slug: item.slug,
     title: item.title,
-    summary: item.summary,
     icon: item.icon,
+    description: item.description,
+    deliverables: item.deliverables,
   }));
 
-  const preview = await safeDb<PreviewItem[]>(async () => {
+  const preview = await safeDb<ServicePreviewItem[]>(async () => {
     const data = await prisma.service.findMany({
       where: { active: true },
       orderBy: { order: "asc" },
-      take: 6,
     });
     if (!data || data.length === 0) {
       return fallbackItems;
@@ -79,20 +89,23 @@ export async function ServicesPreview() {
     return data.map((item) => ({
       slug: item.slug,
       title: item.title,
-      summary: item.summary,
       icon: resolveServiceIcon(item.icon),
+      description: item.description,
+      deliverables: item.deliverables,
     }));
   }, fallbackItems);
+
   return (
     <section
       className={styles.section}
+      id="keahlian-studio"
       aria-labelledby="services-preview-heading"
     >
       <div className={shared.container}>
         <FadeUp className={styles.header}>
           <div className={styles.intro}>
             <p className={styles.eyebrow}>
-              <Layers className="size-3.5" aria-hidden="true" />
+              <span aria-hidden="true">01</span>
               Keahlian studio
             </p>
             <h2 id="services-preview-heading" className={styles.heading}>
@@ -105,38 +118,20 @@ export async function ServicesPreview() {
               cakupannya, jelas timeline pengerjaannya, dan rapi serah
               terimanya.
             </p>
-            <Link
-              href={PUBLIC_ROUTES.services}
-              className={cn(shared.outlineLink, styles.allServices)}
-            >
-              Lihat Semua Layanan
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </Link>
           </div>
         </FadeUp>
 
-        <StaggerContainer className={styles.grid}>
+        <StaggerContainer className={styles.serviceGrid}>
           {preview.map((service, index) => (
-            <StaggerItem key={service.slug} className={styles.cardWrap}>
-              <ServicePreviewCard service={service} index={index} />
+            <StaggerItem key={service.slug} className="h-full min-w-0">
+              <ServicePreviewCard
+                service={service}
+                index={index}
+                featured={index === 0}
+              />
             </StaggerItem>
           ))}
         </StaggerContainer>
-
-        <FadeUp className={styles.delivery}>
-          <p className={styles.deliveryHeading}>
-            <ShieldCheck className="size-4" aria-hidden="true" />
-            Standar di setiap layanan
-          </p>
-          <ul className={styles.deliveryNotes}>
-            {deliveryNotes.map((note) => (
-              <li key={note}>
-                <CheckCircle2 className="size-3.5" aria-hidden="true" />
-                {note}
-              </li>
-            ))}
-          </ul>
-        </FadeUp>
       </div>
     </section>
   );

@@ -5,7 +5,11 @@ import { prisma } from "@/lib/prisma";
 import { requestRelayCompletion } from "@/lib/relay-upstream";
 import { generateApiKey as generateCryptoApiKey } from "@/lib/ai-relay-auth";
 import { queryRouter, transactionRouter } from "@/lib/router-db";
-import { getServiceAvailability } from "@/lib/service-availability";
+import { isAdmin } from "@/lib/permissions";
+import {
+  isServiceAvailable,
+  requireAiRelayAvailable,
+} from "@/lib/service-availability";
 import {
   calculateTokenCost,
   generateUniqueCode,
@@ -99,6 +103,9 @@ export async function ensureRouterUser(
   const session = await auth();
   if (!session?.user?.id) throw new Error("Unauthorized");
   if (session.user.id !== webUserId) throw new Error("Forbidden");
+  if (!isAdmin(session.user.roles ?? session.user.role)) {
+    await requireAiRelayAvailable();
+  }
   return ensureRouterAccount(
     webUserId,
     session.user.name ?? name,
@@ -112,6 +119,7 @@ async function resolveCurrentUser(allowInactive = false): Promise<{
   webUserId: string;
 }> {
   const user = await requireRelayUser();
+  await requireAiRelayAvailable();
   const routerUser = await ensureRouterAccount(
     user.id,
     user.name ?? undefined,
@@ -438,6 +446,7 @@ export async function getUsageAnalytics(): Promise<UsageAnalyticsSummary> {
 // ============================================================================
 
 export async function getModelCatalog(): Promise<ModelCatalogItem[]> {
+  await requireAiRelayAvailable();
   try {
     const res = await queryRouter<{
       model_name: string;
@@ -479,6 +488,8 @@ export async function getModelCatalog(): Promise<ModelCatalogItem[]> {
 }
 
 export async function getModelHealthMetrics(): Promise<ModelHealthStatus[]> {
+  await requireRelayUser();
+  await requireAiRelayAvailable();
   const res = await queryRouter<{
     id: string | number;
     user_id: string | number;
@@ -532,7 +543,7 @@ export async function executePlaygroundChat(params: {
   }
 
   const webUser = await requireRelayUser();
-  if (!(await getServiceAvailability("ai_router"))) {
+  if (!(await isServiceAvailable("ai_router"))) {
     return { success: false, code: "router_paused" };
   }
   const user = await ensureRouterAccount(
@@ -577,6 +588,10 @@ export async function executePlaygroundChat(params: {
     throw new Error(
       "Insufficient balance: Saldo Anda tidak mencukupi untuk melakukan chat. Silakan top-up terlebih dahulu."
     );
+  }
+
+  if (!(await isServiceAvailable("ai_router"))) {
+    return { success: false, code: "router_paused" };
   }
 
   const startTime = Date.now();

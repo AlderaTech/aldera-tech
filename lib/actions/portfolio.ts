@@ -50,6 +50,7 @@ function parsePortfolioFormData(formData: FormData) {
     solution: formData.get("solution"),
     result: formData.get("result"),
     featuredImage: formData.get("featuredImage") || "",
+    projectUrl: formData.get("projectUrl") || "",
     techStack: parseTechStack(formData.get("techStack")),
     published:
       formData.get("published") === "on" ||
@@ -102,6 +103,7 @@ export async function createCaseStudyAction(
       solution: data.solution,
       result: data.result,
       featuredImage: data.featuredImage || null,
+      projectUrl: data.projectUrl || null,
       techStack: data.techStack,
       published: data.published,
       order: data.order,
@@ -167,6 +169,7 @@ export async function updateCaseStudyAction(
       solution: data.solution,
       result: data.result,
       featuredImage: data.featuredImage || null,
+      projectUrl: data.projectUrl || null,
       techStack: data.techStack,
       published: data.published,
       order: data.order,

@@ -33,6 +33,7 @@ export type ActionState = {
   cooldownSeconds?: number;
   verified?: boolean;
   isLocked?: boolean;
+  mustChangePassword?: boolean;
 };
 
 function internalNormalizePhone(phone: string): string {
@@ -81,7 +82,7 @@ export async function loginAction(
     // Fetch the roles so the client can redirect to the right dashboard.
     const user = await prisma.user.findUnique({
       where: { email: parsed.data.email },
-      select: { roles: true },
+      select: { roles: true, mustChangePassword: true },
     });
     const primaryRole = getPrimaryRole(user?.roles);
     return {
@@ -90,6 +91,7 @@ export async function loginAction(
       message: "Berhasil masuk.",
       role: primaryRole,
       roles: user?.roles,
+      mustChangePassword: user?.mustChangePassword ?? false,
     };
   } catch (error) {
     if (error instanceof AuthError) {

@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { SheetClose } from "@/components/ui/sheet";
-import { publicNavLinks } from "@/lib/nav-config";
+import { getPublicNavLinks } from "@/lib/nav-config";
 import { PUBLIC_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import styles from "./studio-navbar.module.css";
@@ -20,6 +20,8 @@ export function NavbarLinks({
   modern?: boolean;
   reduceMotion?: boolean;
 }) {
+  const links = getPublicNavLinks();
+
   return (
     <nav
       aria-label={mobile ? "Navigasi mobile" : "Navigasi utama"}
@@ -30,7 +32,7 @@ export function NavbarLinks({
         modern && (mobile ? styles.mobileNav : styles.desktopNav)
       )}
     >
-      {publicNavLinks.map((link) => {
+      {links.map((link) => {
         const active =
           link.href === PUBLIC_ROUTES.home
             ? pathname === PUBLIC_ROUTES.home

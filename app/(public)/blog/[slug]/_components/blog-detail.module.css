@@ -32,7 +32,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 76%, transparent);
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 650;
   transition:
     border-color 200ms,
@@ -57,7 +57,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 78%, transparent);
   color: var(--home-blue);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 750;
 }
 
@@ -76,7 +76,7 @@
   max-width: 65ch;
   margin-top: 1.2rem;
   color: var(--home-muted);
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  font-size: clamp(var(--public-type-body, 1rem), 1.5vw, 1.125rem);
   line-height: 1.7;
 }
 
@@ -89,7 +89,7 @@
   padding-top: 1rem;
   border-top: 1px solid var(--home-line);
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
 }
 
 .meta > span,
@@ -111,7 +111,7 @@
 .avatarFallback {
   background: var(--home-blue);
   color: var(--home-paper);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 
 .featuredImage,
@@ -150,7 +150,7 @@
 }
 
 .imageFallback span {
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 750;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -159,7 +159,7 @@
 .body {
   max-width: 68ch;
   color: var(--home-ink);
-  font-size: clamp(1rem, 1.2vw, 1.0625rem);
+  font-size: clamp(var(--public-type-body, 1rem), 1.2vw, 1.0625rem);
   line-height: 1.85;
   overflow-wrap: anywhere;
 }
@@ -238,7 +238,7 @@
   border: 1px solid var(--home-line);
   border-radius: 1rem;
   background: var(--home-soft);
-  font-size: 0.85rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.6;
   overflow-wrap: normal;
 }
@@ -353,7 +353,7 @@
   border-radius: 999px;
   background: var(--home-blue);
   color: var(--home-paper);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 700;
   transition: background-color 200ms;
 }

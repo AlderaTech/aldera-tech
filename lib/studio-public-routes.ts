@@ -4,10 +4,8 @@ export function usesStudioPublicChrome(pathname: string): boolean {
   const routes: readonly string[] = [
     PUBLIC_ROUTES.home,
     PUBLIC_ROUTES.about,
-    PUBLIC_ROUTES.services,
     PUBLIC_ROUTES.aiRelay,
     PUBLIC_ROUTES.pricing,
-    PUBLIC_ROUTES.contact,
     PUBLIC_ROUTES.faq,
     PUBLIC_ROUTES.testimonials,
     PUBLIC_ROUTES.portfolio,

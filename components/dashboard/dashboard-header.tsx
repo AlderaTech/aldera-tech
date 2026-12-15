@@ -16,6 +16,7 @@ import { UserMenu } from "@/components/shared/user-menu";
 import { DashboardSidebar } from "@/components/dashboard/sidebar";
 import { CommandPalette } from "@/components/dashboard/command-palette";
 import type { DashboardNavConfig } from "@/lib/dashboard-nav";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import styles from "./overview-chrome.module.css";
 import { getStudioDashboardSection } from "./studio-dashboard-routes";
@@ -35,6 +36,9 @@ export function DashboardHeader({
   const pathname = usePathname();
   const studioSection =
     navConfig.variant === "client" ? getStudioDashboardSection(pathname) : null;
+  const aiRelayEnabled = navConfig.groups.some((group) =>
+    group.items.some((item) => item.href === DASHBOARD_ROUTES.aiRelay)
+  );
 
   return (
     <header
@@ -100,7 +104,10 @@ export function DashboardHeader({
         </Button>
         <UserMenu session={session} />
       </div>
-      <CommandPalette role={session.user.role} />
+      <CommandPalette
+        role={session.user.role}
+        aiRelayEnabled={aiRelayEnabled}
+      />
     </header>
   );
 }

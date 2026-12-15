@@ -69,7 +69,6 @@ export function HiddenContactFields({
     <>
       <input type="hidden" name="email" value={settings.email} />
       <input type="hidden" name="phone" value={settings.phone} />
-      <input type="hidden" name="whatsapp" value={settings.whatsapp} />
       <input type="hidden" name="address" value={settings.address} />
       <input type="hidden" name="mapsUrl" value={settings.mapsUrl} />
       <input
@@ -78,8 +77,9 @@ export function HiddenContactFields({
         value={settings.operatingHours}
       />
       <input type="hidden" name="githubUrl" value={settings.githubUrl} />
-      <input type="hidden" name="linkedinUrl" value={settings.linkedinUrl} />
       <input type="hidden" name="instagramUrl" value={settings.instagramUrl} />
+      <input type="hidden" name="threadsUrl" value={settings.threadsUrl} />
+      <input type="hidden" name="tiktokUrl" value={settings.tiktokUrl} />
     </>
   );
 }

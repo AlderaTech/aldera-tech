@@ -38,11 +38,11 @@
   gap: 1rem;
   margin-bottom: 1rem;
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .progressMeta strong {
   color: var(--home-blue);
-  font-size: 0.65rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
 }
 .progressTrack > div {
@@ -52,7 +52,7 @@
   background: var(--home-blue);
 }
 .progress > div:last-child {
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
   letter-spacing: 0.075em;
 }
 .studio h3 {
@@ -63,7 +63,7 @@
 }
 .studio h3 + p {
   margin-top: 0.5rem;
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.8;
 }
 .studio [data-slot="card"] {
@@ -75,7 +75,7 @@
   min-width: 2.75rem;
   min-height: 2.75rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
 }
 .studio [data-slot="input"],
 .studio textarea {
@@ -83,7 +83,11 @@
   border-color: var(--home-line);
   border-radius: 0.75rem;
   box-shadow: none;
-  font-size: 0.8125rem;
+  font-size: 1rem;
+}
+.studio :is(input, textarea)::placeholder {
+  color: var(--home-muted);
+  opacity: 1;
 }
 .studio :is(input, textarea, a, button, [role="button"]):focus-visible {
   outline: 2px solid var(--home-blue);
@@ -106,7 +110,7 @@
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--home-blue) 12%, transparent);
 }
 .studio .choice h4 {
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 700;
   line-height: 1.65;
 }
@@ -114,11 +118,11 @@
   display: block;
   overflow: visible;
   -webkit-line-clamp: unset;
-  font-size: 0.7rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.8;
 }
 .studio .choice p:last-child {
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
 }
 .studio label:has([role="checkbox"]) {
   min-height: 3.5rem;
@@ -139,7 +143,7 @@
   font-size: 0.875rem;
 }
 .summaryCard > p {
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.8;
 }
 .summaryCard > div:last-child {
@@ -148,7 +152,7 @@
   border-color: var(--home-slate-deep);
 }
 .summaryCard > div:last-child > p {
-  font-size: 0.625rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.8;
 }
 .summaryDetails {
@@ -157,7 +161,7 @@
 .summaryDetails > div {
   align-items: baseline;
   gap: 1rem;
-  font-size: 0.7rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.8;
 }
 .summaryDetails > div > span:first-child {
@@ -168,7 +172,7 @@
 }
 .summaryDetails > div > span:last-child {
   flex-shrink: 0;
-  font-size: 0.7rem;
+  font-size: var(--public-type-secondary, 0.875rem);
 }
 .summaryTotal {
   flex-direction: column;
@@ -176,7 +180,7 @@
 }
 .summaryTotal > span:first-child {
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -209,7 +213,7 @@
     font-size: 0.875rem;
   }
   .studio .choice p {
-    font-size: 0.75rem;
+    font-size: var(--public-type-secondary, 0.875rem);
   }
   .studio .summaryCard {
     padding: 1.25rem;

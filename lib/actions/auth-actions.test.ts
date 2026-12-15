@@ -81,6 +81,30 @@ describe("AT-L1: lib/actions/auth.ts test suite", () => {
       expect(res.success).toBe(true);
       expect(res.role).toBe("CLIENT");
       expect(res.roles).toEqual(["CLIENT"]);
+      expect(res.mustChangePassword).toBe(false);
+    });
+
+    it("marks a seeded login as requiring a password change", async () => {
+      const testEmail = `seeded_login_${Date.now()}@aldera.test`;
+      await prisma.user.create({
+        data: {
+          email: testEmail,
+          name: "Seeded Login User",
+          password: "hashed_dummy_password",
+          roles: ["CLIENT"],
+          mustChangePassword: true,
+        },
+      });
+
+      mockSignIn.mockResolvedValueOnce(undefined);
+
+      const formData = new FormData();
+      formData.set("email", testEmail);
+      formData.set("password", "Password123!");
+
+      const res = await loginAction({ ok: false }, formData);
+      expect(res.ok).toBe(true);
+      expect(res.mustChangePassword).toBe(true);
     });
 
     it("handles CredentialsSignin AuthError gracefully", async () => {

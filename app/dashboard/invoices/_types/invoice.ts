@@ -1,4 +1,4 @@
-import type { InvoiceStatus } from "@prisma/client";
+import type { InvoicePurpose, InvoiceStatus } from "@prisma/client";
 
 export type ClientInvoiceItem = {
   id: string;
@@ -8,6 +8,7 @@ export type ClientInvoiceItem = {
   dueDate: Date;
   total: number;
   paymentProofUrl: string | null;
+  purpose?: InvoicePurpose;
   project: { title: string } | null;
 };
 
@@ -17,4 +18,5 @@ export type PaymentInvoice = Pick<
 > & {
   dueDate: Date | string;
   paymentProofUrl?: string | null;
+  purpose?: InvoicePurpose;
 };

@@ -55,9 +55,6 @@ export function PortfolioHeroVisual({ items }: PortfolioHeroVisualProps) {
 
   return (
     <div className={styles.scene}>
-      <h1 id="portfolio-heading" className={styles.heroTitle}>
-        Proyek yang kami <span>banggakan</span>
-      </h1>
       <span className={styles.sceneHalo} aria-hidden="true" />
       <span className={styles.sceneRing} aria-hidden="true" />
       <span className={styles.sceneGround} aria-hidden="true" />

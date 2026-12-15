@@ -50,10 +50,10 @@
   gap: 0.65rem;
   margin-bottom: 1.25rem;
   color: var(--home-blue);
-  font-size: 0.65rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 750;
   line-height: 1.6;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .eyebrow > span {
@@ -64,7 +64,7 @@
   border: 1px solid var(--home-line);
   border-radius: 0.5rem;
   background: color-mix(in srgb, var(--home-paper) 60%, transparent);
-  font-size: 0.6rem;
+  font-size: var(--public-type-meta, 0.75rem);
   letter-spacing: 0;
 }
 .sectionHeading > .eyebrow {
@@ -223,7 +223,7 @@
   max-width: 36rem;
   margin: 1.35rem auto 0;
   color: var(--home-muted);
-  font-size: clamp(0.875rem, 1.25vw, 1rem);
+  font-size: clamp(0.875rem, 1.25vw, var(--public-type-body, 1rem));
   line-height: 1.75;
 }
 .ctaActions {
@@ -311,7 +311,7 @@
   .ctaActions a {
     gap: 0.4rem;
     padding-inline: 0.85rem;
-    font-size: 0.75rem;
+    font-size: var(--public-type-secondary, 0.875rem);
   }
 }
 @media (prefers-reduced-motion: reduce) {

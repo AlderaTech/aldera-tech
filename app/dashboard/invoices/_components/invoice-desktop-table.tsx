@@ -7,9 +7,11 @@ import styles from "./invoices.module.css";
 export function InvoiceDesktopTable({
   invoices,
   onPay,
+  aiRelayEnabled = true,
 }: {
   invoices: ClientInvoiceItem[];
   onPay: (invoice: ClientInvoiceItem) => void;
+  aiRelayEnabled?: boolean;
 }) {
   return (
     <div className={styles.desktopTable}>
@@ -51,7 +53,11 @@ export function InvoiceDesktopTable({
                 <InvoiceStatusBadge status={invoice.status} />
               </td>
               <td>
-                <InvoiceActions invoice={invoice} onPay={onPay} />
+                <InvoiceActions
+                  invoice={invoice}
+                  onPay={onPay}
+                  aiRelayEnabled={aiRelayEnabled}
+                />
               </td>
             </tr>
           ))}

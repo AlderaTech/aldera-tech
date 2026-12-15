@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { isStaff } from "@/lib/permissions";
-import { ADMIN_ROUTES, DASHBOARD_ROUTES } from "@/lib/routes";
+import { ADMIN_ROUTES, AUTH_ROUTES, DASHBOARD_ROUTES } from "@/lib/routes";
 
 export default async function AuthLayout({
   children,
@@ -12,7 +12,13 @@ export default async function AuthLayout({
   if (session?.user) {
     const roles =
       session.user.roles ?? (session.user.role ? [session.user.role] : []);
-    redirect(isStaff(roles) ? ADMIN_ROUTES.home : DASHBOARD_ROUTES.home);
+    redirect(
+      session.user.mustChangePassword
+        ? AUTH_ROUTES.forcePasswordChange
+        : isStaff(roles)
+          ? ADMIN_ROUTES.home
+          : DASHBOARD_ROUTES.home
+    );
   }
 
   return (

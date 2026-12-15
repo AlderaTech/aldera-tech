@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import shared from "../../_components/studio.module.css";
+import { PublicEmptyState } from "../../_components/public-empty-state";
 import { CATEGORY_TABS } from "../_data/relay-content";
 import type { RelayShowcaseState } from "../_hooks/use-relay-showcase";
 import { RelaySectionHeading } from "./relay-section-heading";
@@ -84,13 +85,12 @@ export function RelayCatalog({
             <span>Harga dalam Rupiah / 1 juta token</span>
           </div>
           {state.activeModels.length === 0 ? (
-            <div className={styles.empty}>
-              <Layers className="size-7" aria-hidden="true" />
-              <h3>Tidak ada model yang cocok</h3>
-              <p>
-                Coba sesuaikan kata kunci pencarian atau ganti filter kategori.
-              </p>
-            </div>
+            <PublicEmptyState
+              icon={Layers}
+              title="Tidak ada model yang cocok"
+              description="Coba sesuaikan kata kunci pencarian atau ganti filter kategori."
+              compact
+            />
           ) : (
             <>
               <RelayModelTable {...actions} />

@@ -28,13 +28,13 @@ export async function OrganizationLd({ appUrl }: { appUrl: string }) {
         "@type": "Organization",
         name: settings.brandName,
         url: appUrl,
-        logo: `${appUrl}/logo/logo-transparent.png`,
+        logo: `${appUrl}/logo/logo-mark-blue.png`,
         description: settings.seoDescription,
         sameAs: sameAs.length ? sameAs : undefined,
         contactPoint: {
           "@type": "ContactPoint",
           email: settings.email || undefined,
-          telephone: settings.phone || settings.whatsapp || undefined,
+          telephone: settings.phone || undefined,
           contactType: "customer service",
           areaServed: "ID",
           availableLanguage: ["Indonesian", "English"],
@@ -111,7 +111,7 @@ export function ArticleLd({
           name: "Aldera Tech",
           logo: {
             "@type": "ImageObject",
-            url: `${appUrl}/logo/logo-transparent.png`,
+            url: `${appUrl}/logo/logo-mark-blue.png`,
           },
         },
       }}

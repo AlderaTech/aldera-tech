@@ -34,11 +34,7 @@ export function AboutStory() {
                 tidak tahu apa yang sedang dikerjakan tim teknis, invoice yang
                 tidak terduga, dan proyek yang molor tanpa penjelasan.
               </AboutStoryStep>
-              <AboutStoryStep
-                icon={Eye}
-                title="Prinsip yang kami bawa"
-                emphasized
-              >
+              <AboutStoryStep icon={Eye} title="Prinsip yang kami bawa">
                 Kami pikir, ini bisa lebih baik. Aldera Tech dibangun dengan
                 prinsip <strong>transparansi radikal</strong>. Setiap klien
                 mendapat akses dashboard langsung. Setiap milestone

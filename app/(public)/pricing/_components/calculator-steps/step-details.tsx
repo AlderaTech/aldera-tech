@@ -61,7 +61,7 @@ export function StepDetails({
                 className="text-sm font-medium"
               >
                 {field.label}{" "}
-                <span className="text-xs font-normal text-muted-foreground">
+                <span className="text-sm font-normal text-muted-foreground">
                   ({formatCurrency(field.pricePerUnit)}/{field.unit})
                 </span>
               </Label>

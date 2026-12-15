@@ -1,13 +1,12 @@
-import Link from "next/link";
-import { ArrowUpRight, Calculator, Check, Minus } from "lucide-react";
+import { BadgeDollarSign, Check, Minus } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/shared/motion";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import type { PublicPricingPlan } from "@/lib/public-settings";
-import { PUBLIC_ROUTES } from "@/lib/routes";
-import { cn } from "@/lib/utils";
 import shared from "../../_components/studio.module.css";
 import { PricingPlanCard } from "./pricing-plan-card";
 import base from "./pricing.module.css";
 import styles from "./pricing-plans.module.css";
+import { PublicEmptyState } from "../../_components/public-empty-state";
 
 export function PricingGrid({ plans }: { plans: PublicPricingPlan[] }) {
   return (
@@ -33,52 +32,43 @@ export function PricingGrid({ plans }: { plans: PublicPricingPlan[] }) {
             sesuai dengan kebutuhan produk digital Anda.
           </p>
         </div>
-        <StaggerContainer className={styles.grid}>
-          {plans.map((plan, index) => (
-            <StaggerItem key={plan.slug} className={styles.gridItem}>
-              <PricingPlanCard plan={plan} index={index} />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-        <div className={styles.planNotes}>
-          <div className={styles.legend}>
-            <span>
-              <Check className="size-3.5" aria-hidden="true" />
-              Termasuk
-            </span>
-            <span>
-              <Minus className="size-3.5" aria-hidden="true" />
-              Tidak termasuk
-            </span>
-          </div>
-          <p>
-            Harga mulai. Harga final mengikuti rincian cakupan setelah sesi
-            discovery.
-          </p>
-        </div>
-        <div className={styles.estimateHelp}>
-          <span className={styles.helpIcon}>
-            <Calculator
-              className="size-6"
-              aria-hidden="true"
-              strokeWidth={1.6}
-            />
-          </span>
-          <div>
-            <h3>Butuh estimasi lebih detail?</h3>
+        {plans.length === 0 ? (
+          <PublicEmptyState
+            icon={BadgeDollarSign}
+            title="Paket harga belum tersedia"
+            description="Hubungi tim kami untuk membahas kebutuhan dan estimasi proyek Anda."
+            action={{
+              href: DASHBOARD_ROUTES.home,
+              label: "Hubungi tim Aldera",
+            }}
+          />
+        ) : (
+          <StaggerContainer className={styles.grid}>
+            {plans.map((plan, index) => (
+              <StaggerItem key={plan.slug} className={styles.gridItem}>
+                <PricingPlanCard plan={plan} index={index} />
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        )}
+        {plans.length > 0 && (
+          <div className={styles.planNotes}>
+            <div className={styles.legend}>
+              <span>
+                <Check className="size-3.5" aria-hidden="true" />
+                Termasuk
+              </span>
+              <span>
+                <Minus className="size-3.5" aria-hidden="true" />
+                Tidak termasuk
+              </span>
+            </div>
             <p>
-              Gunakan kalkulator harga kami untuk menghitung biaya berdasarkan
-              fitur spesifik yang Anda butuhkan.
+              Harga mulai. Harga final mengikuti rincian cakupan setelah sesi
+              discovery.
             </p>
           </div>
-          <Link
-            href={PUBLIC_ROUTES.calculator}
-            className={cn(shared.outlineLink, styles.helpLink)}
-          >
-            Hitung Estimasi Detail
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
-        </div>
+        )}
       </div>
     </section>
   );

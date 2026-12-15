@@ -17,4 +17,13 @@ describe("Dialog standar", () => {
     expect(close.props["data-slot"]).toBe("dialog-close");
     expect(close.props.children[1].props.children).toBe("Tutup");
   });
+
+  it("dapat menyembunyikan tombol tutup untuk dialog wajib", () => {
+    const dialog = DialogContent({
+      showCloseButton: false,
+      children: "Isi wajib",
+    });
+    const content = dialog.props.children[1];
+    expect(content.props.children).toEqual(["Isi wajib", false]);
+  });
 });

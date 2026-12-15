@@ -74,7 +74,7 @@ export default async function PricingPage() {
       <PricingCalculatorSection
         data={calculatorData}
         isAuthenticated={Boolean(session?.user)}
-        whatsappNumber={settings.whatsapp}
+        whatsappNumber={settings.phone}
       />
       <PricingFaq items={pricingFaqs} />
     </>

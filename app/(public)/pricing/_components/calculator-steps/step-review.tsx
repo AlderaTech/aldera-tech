@@ -41,15 +41,17 @@ export function StepReview({
   onSubmit,
   dashboard = false,
 }: StepReviewProps) {
-  const rawDigits = (whatsappNumber || "6281234567890").replace(/\D/g, "");
+  const rawDigits = (whatsappNumber ?? "").replace(/\D/g, "");
   let waDigits = rawDigits;
-  if (rawDigits.startsWith("0")) {
+  if (rawDigits && rawDigits.startsWith("0")) {
     waDigits = "62" + rawDigits.slice(1);
-  } else if (!rawDigits.startsWith("62")) {
+  } else if (rawDigits && !rawDigits.startsWith("62")) {
     waDigits = "62" + rawDigits;
   }
   const waText = `Halo Aldera Tech, saya telah membuat estimasi di website untuk proyek *${ptName || "Kustom"}* dengan estimasi biaya *${formatCurrency(total)}*. Saya ingin berkonsultasi lebih lanjut.`;
-  const whatsappHref = `https://wa.me/${waDigits || "6281234567890"}?text=${encodeURIComponent(waText)}`;
+  const whatsappHref = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waText)}`
+    : null;
 
   return (
     <div className="space-y-5">
@@ -75,7 +77,7 @@ export function StepReview({
       )}
 
       {config?.revisionPolicy && (
-        <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-4 text-xs">
+        <div className="space-y-2 rounded-lg border border-border bg-muted/40 p-4 text-sm">
           <div>
             <p className="font-semibold text-foreground">Jatah Revisi Gratis</p>
             <p className="text-muted-foreground">
@@ -103,7 +105,7 @@ export function StepReview({
             value={notes}
             onChange={(e) => onNotesChange(e.target.value)}
             placeholder="Jelaskan kebutuhan khusus, referensi desain, atau ekspektasi arsitektur sistem Anda..."
-            className="resize-none text-sm"
+            className="resize-none text-base"
           />
         </div>
 
@@ -116,7 +118,7 @@ export function StepReview({
             type="date"
             value={deadline}
             onChange={(e) => onDeadlineChange(e.target.value)}
-            className="max-w-xs text-sm"
+            className="max-w-xs text-base"
           />
         </div>
       </div>
@@ -151,25 +153,31 @@ export function StepReview({
                 <LogIn className="size-4" /> Masuk & Ajukan
               </Link>
             </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="gap-2 border-emerald-500/40 text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400"
-            >
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
-                Konsultasi WhatsApp
-              </a>
-            </Button>
+            {whatsappHref && (
+              <Button
+                asChild
+                variant="outline"
+                className="gap-2 border-emerald-500/40 text-emerald-700 hover:bg-emerald-500/10 dark:text-emerald-400"
+              >
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="size-4 text-emerald-600 dark:text-emerald-400" />
+                  Konsultasi WhatsApp
+                </a>
+              </Button>
+            )}
           </div>
         )}
       </div>
 
       {!isAuthenticated && (
-        <p className="text-xs text-muted-foreground">
-          Belum login? Anda dapat langsung berkonsultasi via WhatsApp dengan
-          ringkasan estimasi yang telah dihitung, atau masuk ke akun Anda agar
-          estimasi ini tersimpan langsung di dashboard.
+        <p className="text-sm text-muted-foreground">
+          {whatsappHref
+            ? "Belum login? Anda dapat langsung berkonsultasi via WhatsApp dengan ringkasan estimasi yang telah dihitung, atau masuk ke akun Anda agar estimasi ini tersimpan langsung di dashboard."
+            : "Masuk ke akun Anda agar estimasi ini tersimpan langsung di dashboard."}
         </p>
       )}
     </div>

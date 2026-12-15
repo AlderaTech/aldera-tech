@@ -27,6 +27,7 @@ const session: Session = {
     image: null,
     role: "CLIENT",
     roles: ["CLIENT"],
+    mustChangePassword: false,
   },
   expires: "2027-01-01T00:00:00.000Z",
 };
