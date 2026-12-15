@@ -12,6 +12,14 @@ echo "[Entrypoint] Initializing Aldera Tech application..."
 
 # 1. Run database migration if AUTO_MIGRATE=true
 if [ "${AUTO_MIGRATE}" = "true" ]; then
+  echo "[Entrypoint] Applying safe contact-field migration..."
+  if bunx prisma db execute --file prisma/migrations/20261215124000_unify_contact_phone/migration.sql; then
+    echo "[Entrypoint] Contact-field migration succeeded."
+  else
+    echo "[Entrypoint] ERROR: Contact-field migration failed. Startup aborted."
+    exit 1
+  fi
+
   echo "[Entrypoint] AUTO_MIGRATE is enabled. Running prisma db push..."
   if bunx prisma db push; then
     echo "[Entrypoint] Database schema push succeeded."
