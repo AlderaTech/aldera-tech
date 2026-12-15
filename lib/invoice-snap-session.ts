@@ -1,7 +1,9 @@
 import { randomInt } from "node:crypto";
-import { Prisma } from "@prisma/client";
+import { Prisma, type Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { invoicePaymentError } from "@/lib/invoice-payment-policy";
+import { isServiceAvailable } from "@/lib/service-availability";
+import { isAdmin } from "@/lib/permissions";
 import type { SnapTransactionResult } from "@/lib/midtrans";
 
 const invoiceInclude = {
@@ -31,8 +33,23 @@ function object(value: Prisma.JsonValue | null): Prisma.JsonObject {
 /** Reserve under a row lock; network requests stay outside the transaction. */
 export async function reserveInvoiceSnap(
   invoiceId: string,
-  user: { id: string; role?: string }
+  user: { id: string; role?: Role; roles?: Role[] }
 ): Promise<ReservationResult> {
+  const invoiceAccess = await prisma.invoice.findUnique({
+    where: { id: invoiceId },
+    select: { clientId: true, purpose: true },
+  });
+  if (
+    invoiceAccess?.clientId === user.id &&
+    invoiceAccess.purpose === "AI_RELAY_TOPUP" &&
+    !isAdmin(user.roles ?? user.role) &&
+    !(await isServiceAvailable("ai_router"))
+  )
+    return {
+      kind: "error",
+      message: "Layanan AI Relay sedang dijeda atau tidak tersedia.",
+    };
+
   return prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT "id" FROM "Invoice" WHERE "id" = ${invoiceId} FOR UPDATE`;
     const invoice = await tx.invoice.findUnique({
@@ -40,7 +57,7 @@ export async function reserveInvoiceSnap(
       include: invoiceInclude,
     });
     if (!invoice) return { kind: "error", message: "Tagihan tidak ditemukan." };
-    if (invoice.clientId !== user.id && user.role !== "ADMIN")
+    if (invoice.clientId !== user.id && !isAdmin(user.roles ?? user.role))
       return {
         kind: "error",
         message: "Anda tidak memiliki hak akses untuk membayar tagihan ini.",

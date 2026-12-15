@@ -66,7 +66,7 @@
   gap: 0.625rem;
   margin-bottom: 1.125rem;
   color: var(--home-blue);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.11em;
   line-height: 1.5;
@@ -82,7 +82,7 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--home-paper) 76%, transparent);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.5625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   letter-spacing: 0;
 }
 
@@ -195,7 +195,7 @@
     ),
     linear-gradient(135deg, var(--home-sky), var(--home-slate));
   color: var(--home-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
 }
 
@@ -244,7 +244,7 @@
 
 .client {
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.5;
@@ -267,7 +267,7 @@
   gap: 0.375rem;
   margin-top: 1.125rem;
   color: var(--home-blue);
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 700;
 }
 
@@ -298,14 +298,14 @@
 
 .metaLabel {
   color: var(--home-ink);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
 }
 
 .metaCaption {
   margin-top: 0.25rem;
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.4;
 }
 

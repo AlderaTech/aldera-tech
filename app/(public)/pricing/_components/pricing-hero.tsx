@@ -1,15 +1,8 @@
 import Link from "next/link";
-import {
-  ArrowDown,
-  Calculator,
-  CalendarDays,
-  Layers3,
-  ListChecks,
-} from "lucide-react";
+import { ArrowDown, Calculator } from "lucide-react";
 import { PUBLIC_ROUTES } from "@/lib/routes";
 import mascot from "@/public/images/about/aldera-cat-vision.webp";
 import { StudioIllustratedHero } from "../../_components/studio-illustrated-hero";
-import heroStyles from "../../_components/studio-illustrated-hero.module.css";
 import shared from "../../_components/studio.module.css";
 
 export function PricingHero() {
@@ -24,21 +17,6 @@ export function PricingHero() {
       }
       description="Pilih paket yang cocok dengan fase bisnis Anda. Semua harga sudah mencakup pajak."
       illustration={mascot}
-      note="Harga final sesuai cakupan proyek."
-      panelTitle="Yang memengaruhi biaya"
-      panel={
-        <ul className={heroStyles.panelList}>
-          <li>
-            <Layers3 aria-hidden="true" /> Jenis proyek
-          </li>
-          <li>
-            <ListChecks aria-hidden="true" /> Fitur dan integrasi
-          </li>
-          <li>
-            <CalendarDays aria-hidden="true" /> Jadwal pengerjaan
-          </li>
-        </ul>
-      }
     >
       <a href="#pricing-plans" className={shared.blueButton}>
         Jelajahi Paket

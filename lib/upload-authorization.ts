@@ -2,6 +2,7 @@ import type { Role } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { isAdmin, isStaff } from "@/lib/permissions";
 import { queryRouter } from "@/lib/router-db";
+import { isServiceAvailable } from "@/lib/service-availability";
 import { uploadContextSchema } from "@/lib/validations/upload";
 
 type UploadAccess =
@@ -29,13 +30,23 @@ export async function authorizeUpload(
   if (invoiceId) {
     const invoice = await prisma.invoice.findUnique({
       where: { id: invoiceId },
-      select: { clientId: true, projectId: true, status: true },
+      select: { clientId: true, projectId: true, purpose: true, status: true },
     });
     if (
       !invoice ||
       (invoice.clientId !== user.id && !isAdmin(user.roles ?? user.role))
     )
       return { ok: false, status: 403, error: "Forbidden" };
+    if (
+      invoice.purpose === "AI_RELAY_TOPUP" &&
+      !isAdmin(user.roles ?? user.role) &&
+      !(await isServiceAvailable("ai_router"))
+    )
+      return {
+        ok: false,
+        status: 503,
+        error: "Layanan AI Relay sedang dijeda atau tidak tersedia.",
+      };
     if (!["SENT", "OVERDUE", "PENDING_VERIFICATION"].includes(invoice.status))
       return {
         ok: false,
@@ -45,6 +56,13 @@ export async function authorizeUpload(
     return { ok: true, projectId: invoice.projectId, proof: true };
   }
   if (topupId !== undefined) {
+    if (!(await isServiceAvailable("ai_router")))
+      return {
+        ok: false,
+        status: 503,
+        error: "Layanan AI Relay sedang dijeda atau tidak tersedia.",
+      };
+
     const result = await queryRouter<{ id: number }>(
       `SELECT t.id FROM topup_requests t JOIN users u ON u.id = t.user_id
        WHERE t.id = $1 AND u.web_user_id = $2 AND t.status = 'pending' LIMIT 1`,

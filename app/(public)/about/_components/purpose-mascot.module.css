@@ -81,23 +81,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
-  padding: 0.625rem 0.875rem;
-  border: 1px solid color-mix(in srgb, var(--home-blue) 16%, var(--home-line));
-  border-radius: 0.875rem;
-  background: color-mix(in srgb, var(--home-paper) 76%, transparent);
-  box-shadow: 0 12px 24px color-mix(in srgb, var(--home-blue) 12%, transparent);
   color: var(--home-ink);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 500;
-  backdrop-filter: blur(12px);
 }
 .directionBadge > span {
   display: grid;
   width: 1.75rem;
   height: 1.75rem;
   place-items: center;
+  border: 1px solid color-mix(in srgb, var(--home-blue) 18%, transparent);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--home-sky) 72%, transparent);
+  background: color-mix(in srgb, var(--home-paper) 45%, transparent);
   color: var(--home-blue);
 }
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -107,8 +102,7 @@
   .directionBadge {
     right: -0.5rem;
     gap: 0.5rem;
-    padding: 0.5rem 0.625rem;
-    font-size: 0.625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
 }
 @media (max-width: 767px) {
@@ -128,7 +122,6 @@
     right: 0;
     bottom: 10%;
     gap: 0.5rem;
-    padding: 0.5rem 0.625rem;
-    font-size: 0.625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
 }

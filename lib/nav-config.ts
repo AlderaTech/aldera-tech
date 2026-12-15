@@ -8,13 +8,10 @@ export type NavLink = {
 
 export const publicNavLinks: NavLink[] = [
   { href: PUBLIC_ROUTES.home, label: "Beranda" },
-  { href: PUBLIC_ROUTES.about, label: "Tentang" },
-  { href: PUBLIC_ROUTES.services, label: "Layanan" },
-  { href: PUBLIC_ROUTES.portfolio, label: "Portfolio" },
-  { href: PUBLIC_ROUTES.pricing, label: "Harga" },
-  { href: PUBLIC_ROUTES.aiRelay, label: "AI Relay" },
+  { href: PUBLIC_ROUTES.portfolio, label: "Portofolio" },
   { href: PUBLIC_ROUTES.blog, label: "Blog" },
-  { href: PUBLIC_ROUTES.contact, label: "Kontak" },
+  { href: PUBLIC_ROUTES.pricing, label: "Harga" },
+  { href: PUBLIC_ROUTES.about, label: "Tentang Kami" },
 ];
 
 export const footerSections: { title: string; links: NavLink[] }[] = [
@@ -22,7 +19,6 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
     title: "Perusahaan",
     links: [
       { href: PUBLIC_ROUTES.about, label: "Tentang Kami" },
-      { href: PUBLIC_ROUTES.services, label: "Layanan" },
       { href: PUBLIC_ROUTES.portfolio, label: "Portfolio" },
     ],
   },
@@ -36,8 +32,19 @@ export const footerSections: { title: string; links: NavLink[] }[] = [
       { href: PUBLIC_ROUTES.pricing, label: "Harga" },
     ],
   },
-  {
-    title: "Kontak",
-    links: [{ href: PUBLIC_ROUTES.contact, label: "Hubungi Kami" }],
-  },
 ];
+
+export function getPublicNavLinks() {
+  return publicNavLinks;
+}
+
+export function getFooterSections(aiRelayEnabled: boolean) {
+  return aiRelayEnabled
+    ? footerSections
+    : footerSections.map((section) => ({
+        ...section,
+        links: section.links.filter(
+          (link) => link.href !== PUBLIC_ROUTES.aiRelay
+        ),
+      }));
+}

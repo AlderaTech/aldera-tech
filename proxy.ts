@@ -9,12 +9,20 @@ import {
   PERMISSIONS,
 } from "@/lib/permissions";
 import { AUTH_ROUTES, DASHBOARD_ROUTES, ADMIN_ROUTES } from "@/lib/routes";
+import { requiresSeededPasswordChange } from "@/lib/seeded-accounts";
 
 const { auth } = NextAuth(authConfig);
 
 export function middlewareHandler(req: {
   nextUrl: URL;
-  auth?: { user?: { role?: Role; roles?: Role[] } } | null;
+  auth?: {
+    user?: {
+      role?: Role;
+      roles?: Role[];
+      email?: string | null;
+      mustChangePassword?: boolean;
+    };
+  } | null;
 }) {
   // Normalize pathname to collapse multiple slashes: e.g. /admin//ai-relay -> /admin/ai-relay
   const rawPathname = req.nextUrl.pathname;
@@ -25,6 +33,32 @@ export function middlewareHandler(req: {
     req.auth?.user?.roles ?? (req.auth?.user?.role ? [req.auth.user.role] : []);
   const userIsStaff = isStaff(roles);
   const userIsAdmin = isAdmin(roles);
+  const mustChangePassword = requiresSeededPasswordChange(
+    req.auth?.user?.email,
+    req.auth?.user?.mustChangePassword
+  );
+
+  const passwordChangeAllowedPaths: readonly string[] = [
+    AUTH_ROUTES.forcePasswordChange,
+    AUTH_ROUTES.forgotPassword,
+  ];
+  const passwordChangeAllowed =
+    passwordChangeAllowedPaths.includes(pathname) ||
+    pathname.startsWith("/reset-password") ||
+    pathname.startsWith("/api/auth");
+
+  if (isLoggedIn && mustChangePassword && !passwordChangeAllowed) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json(
+        { error: "Password harus diganti sebelum menggunakan aplikasi." },
+        { status: 403 }
+      );
+    }
+
+    const destination = new URL(AUTH_ROUTES.forcePasswordChange, req.nextUrl);
+    destination.searchParams.set("callbackUrl", `${pathname}${search}`);
+    return NextResponse.redirect(destination);
+  }
 
   // 1a. Guard AI Relay Admin API routes: strictly ADMIN only (reject DEVELOPER and CLIENT)
   if (pathname.startsWith("/api/admin/ai-relay")) {
@@ -146,11 +180,5 @@ export function middlewareHandler(req: {
 export default auth((req) => middlewareHandler(req));
 
 export const config = {
-  matcher: [
-    "/admin/:path*",
-    "/dashboard/:path*",
-    "/api/admin/:path*",
-    "/login",
-    "/register",
-  ],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|api/auth).*)"],
 };

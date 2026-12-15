@@ -12,9 +12,9 @@
   align-items: center;
   gap: 0.625rem;
   color: var(--home-blue);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 750;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -95,7 +95,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 75%, transparent);
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 650;
   transition:
     border-color 200ms,
@@ -133,8 +133,12 @@
 
 .search:focus-within {
   border-color: var(--home-blue);
-  outline: 2px solid var(--home-blue);
-  outline-offset: 3px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--home-blue) 16%, transparent);
+}
+
+.search :is(input, button):focus-visible {
+  outline: none;
+  outline-offset: 0;
 }
 
 .search input {
@@ -145,7 +149,11 @@
   outline: 0;
   background: transparent;
   color: var(--home-ink);
-  font-size: 0.8125rem;
+  font-size: 1rem;
+}
+
+.search input::placeholder {
+  color: var(--home-muted);
 }
 
 .search button {
@@ -155,7 +163,7 @@
   border-radius: 999px;
   background: var(--home-blue);
   color: var(--home-paper);
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 700;
   cursor: pointer;
   transition: background-color 200ms;
@@ -234,7 +242,7 @@
 }
 
 .imageFallback span {
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 750;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -251,7 +259,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 88%, transparent);
   color: var(--home-blue);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -298,7 +306,7 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.68;
 }
 
@@ -309,7 +317,7 @@
   margin-top: auto;
   padding-top: 1.25rem;
   color: var(--home-muted);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.5;
 }
 
@@ -337,38 +345,6 @@
   font-weight: 700;
 }
 
-.emptyState {
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-  padding: 4rem 1.5rem;
-  border: 1px solid var(--home-line);
-  border-radius: 1.5rem;
-  background: var(--home-soft);
-  text-align: center;
-}
-
-.emptyState > svg {
-  color: var(--home-blue);
-}
-
-.emptyState h3 {
-  font-size: 1.25rem;
-  font-weight: 750;
-}
-
-.emptyState p {
-  color: var(--home-muted);
-  font-size: 0.875rem;
-}
-
-.emptyState a {
-  margin-top: 0.5rem;
-  color: var(--home-blue);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
 .pagination {
   display: flex;
   flex-wrap: wrap;
@@ -390,7 +366,7 @@
   border-radius: 999px;
   background: var(--home-paper);
   color: var(--home-ink);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 650;
 }
 

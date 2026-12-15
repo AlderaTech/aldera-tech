@@ -65,13 +65,6 @@ const challengeCards: ChallengeCard[] = [
   },
 ];
 
-const deliverables = [
-  "Brief & Prioritas Fitur Jelas",
-  "Roadmap Sprint Mingguan",
-  "Dashboard Progres Real-Time",
-  "Dokumentasi & Handoff Rapi",
-];
-
 const cardLayouts = [
   "lg:col-span-7",
   "lg:col-span-5",
@@ -89,7 +82,7 @@ export function FeaturesSection() {
         <FadeUp className={featureStyles.intro}>
           <div className={featureStyles.introCopy}>
             <p className={featureStyles.eyebrow}>
-              <span aria-hidden="true">01</span>
+              <span aria-hidden="true">02</span>
               Cara Kami Merekayasa Produk Digital
             </p>
             <h2
@@ -119,21 +112,27 @@ export function FeaturesSection() {
                 className={cn(
                   styles.bentoCard,
                   featureStyles.challengeCard,
-                  index === 0
-                    ? featureStyles.cardRelease
-                    : index === 2
-                      ? featureStyles.cardScope
-                      : featureStyles.cardNeutral,
+                  featureStyles.cardRelease,
                   "group flex h-full flex-col rounded-2xl border p-5 sm:p-6"
                 )}
               >
                 <div className="flex items-start justify-between gap-4">
-                  <div className={featureStyles.challengeIcon}>
-                    <card.icon
-                      className="size-5"
-                      strokeWidth={1.7}
-                      aria-hidden="true"
-                    />
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className={featureStyles.challengeIcon}>
+                      <card.icon
+                        className="size-5"
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className={featureStyles.challengeBadge}>
+                        {card.badge}
+                      </div>
+                      <h3 className={featureStyles.challengeTitle}>
+                        {card.title}
+                      </h3>
+                    </div>
                   </div>
                   <span
                     className={featureStyles.challengeIndex}
@@ -141,13 +140,6 @@ export function FeaturesSection() {
                   >
                     / 0{index + 1}
                   </span>
-                </div>
-
-                <div className="mt-4">
-                  <div className={featureStyles.challengeBadge}>
-                    {card.badge}
-                  </div>
-                  <h3 className={featureStyles.challengeTitle}>{card.title}</h3>
                 </div>
 
                 <ul className="mt-4 space-y-2.5">
@@ -165,19 +157,6 @@ export function FeaturesSection() {
             </StaggerItem>
           ))}
         </StaggerContainer>
-
-        <FadeUp delay={0.15} className={featureStyles.deliverablesWrap}>
-          <div className={featureStyles.deliverablesGrid}>
-            {deliverables.map((item) => (
-              <div key={item} className={featureStyles.deliverable}>
-                <div className={featureStyles.deliverableIcon}>
-                  <CheckCircle2 className="size-4" aria-hidden="true" />
-                </div>
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-        </FadeUp>
       </div>
     </section>
   );

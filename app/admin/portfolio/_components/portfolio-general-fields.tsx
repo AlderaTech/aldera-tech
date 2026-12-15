@@ -58,6 +58,30 @@ export function PortfolioGeneralFields({
         </div>
       </div>
 
+      <div className="space-y-2">
+        <Label htmlFor="project-url">URL Website Proyek (opsional)</Label>
+        <Input
+          id="project-url"
+          type="url"
+          inputMode="url"
+          placeholder="https://contoh.com"
+          value={form.projectUrl}
+          onChange={(e) => form.setProjectUrl(e.target.value)}
+          aria-invalid={Boolean(form.errors.projectUrl)}
+          aria-describedby={
+            form.errors.projectUrl ? "project-url-error" : "project-url-hint"
+          }
+        />
+        <p id="project-url-hint" className="text-xs text-muted-foreground">
+          Jika diisi, tombol kunjungan akan tampil pada halaman detail proyek.
+        </p>
+        {form.errors.projectUrl && (
+          <p id="project-url-error" className="text-xs text-destructive">
+            {form.errors.projectUrl}
+          </p>
+        )}
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="industry">Sektor Industri *</Label>

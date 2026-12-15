@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, PanelsTopLeft } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/shared/motion";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import shared from "../../_components/studio.module.css";
+import { PublicEmptyState } from "../../_components/public-empty-state";
 import type { PortfolioItem } from "../_data/portfolio";
 import { PortfolioCard } from "./portfolio-card";
 import styles from "./portfolio-grid.module.css";
@@ -31,19 +32,31 @@ export function PortfolioGrid({ items }: PortfolioGridProps) {
               Telusuri proyek yang telah dipublikasikan dan lihat solusi di
               balik setiap karya.
             </p>
-            <Link href={PUBLIC_ROUTES.contact} className={styles.contactLink}>
+            <Link href={DASHBOARD_ROUTES.home} className={styles.contactLink}>
               Diskusikan proyek Anda
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
-        <StaggerContainer className={styles.grid}>
-          {items.map((item) => (
-            <StaggerItem key={item.slug} className={styles.gridItem}>
-              <PortfolioCard item={item} />
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
+        {items.length === 0 ? (
+          <PublicEmptyState
+            icon={PanelsTopLeft}
+            title="Belum ada proyek yang dipublikasikan"
+            description="Studi kasus terbaru akan tampil di sini setelah dipublikasikan."
+            action={{
+              href: DASHBOARD_ROUTES.home,
+              label: "Diskusikan proyek Anda",
+            }}
+          />
+        ) : (
+          <StaggerContainer className={styles.grid}>
+            {items.map((item) => (
+              <StaggerItem key={item.slug} className={styles.gridItem}>
+                <PortfolioCard item={item} />
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        )}
       </div>
     </section>
   );

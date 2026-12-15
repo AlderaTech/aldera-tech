@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Check, Layers3, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import type { PublicPricingPlan } from "@/lib/public-settings";
 import { cn, formatCurrency } from "@/lib/utils";
 import styles from "./pricing-plans.module.css";
@@ -62,7 +63,7 @@ export function PricingPlanCard({
         variant={plan.featured ? "default" : "outline"}
         className={styles.planCta}
       >
-        <Link href={plan.ctaHref}>
+        <Link href={DASHBOARD_ROUTES.home}>
           {plan.ctaLabel}
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </Link>

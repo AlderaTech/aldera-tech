@@ -7,19 +7,15 @@ export function AboutStoryStep({
   icon: Icon,
   title,
   children,
-  emphasized = false,
   className,
 }: {
   icon: LucideIcon;
   title: string;
   children: ReactNode;
-  emphasized?: boolean;
   className?: string;
 }) {
   return (
-    <article
-      className={cn(styles.step, emphasized && styles.solution, className)}
-    >
+    <article className={cn(styles.step, className)}>
       <span className={styles.stepIcon}>
         <Icon className="size-5" strokeWidth={1.5} aria-hidden="true" />
       </span>

@@ -76,19 +76,22 @@ Gaya komunikasi Aldera Tech ditujukan kepada para pengambil keputusan (founder, 
 
 Direktori `public/logo/` berisi aset identitas visual resmi Aldera Tech yang telah dioptimasi untuk berbagai media dan format:
 
-| Berkas                      | Format & Latar Belakang         | Deskripsi & Komposisi                                                                             | Rekomendasi Penggunaan Utama                                                                                                                                                                           |
-| :-------------------------- | :------------------------------ | :------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `logo-transparent.png`      | PNG (Latar Belakang Transparan) | Ikon / simbol logo mandiri (_isolated logo mark_) tanpa teks brand.                               | • Favicon & Apple Touch Icon (`app/layout.tsx`)<br>• Ikon manifest web browser (`app/manifest.ts`)<br>• Komponen `Logo` navbar/header (`components/shared/logo.tsx`)<br>• Avatar brand & badge ringkas |
-| `logo-full-transparent.png` | PNG (Latar Belakang Transparan) | Lockup horizontal lengkap (ikon logo di sebelah kiri + tipografi "Aldera Tech" di sebelah kanan). | • Header landing page / public navigation bar<br>• Footer brand banner di atas latar kontras<br>• Presentasi & media kit dengan background transparan                                                  |
-| `logo.jpg`                  | JPG (Latar Belakang Solid)      | Ikon logo bujur sangkar (_square icon_) di atas latar belakang solid.                             | • Foto profil media sosial (LinkedIn, GitHub, Instagram)<br>• Ikon katalog aplikasi/listing platform yang tidak mendukung transparansi                                                                 |
-| `logo-text.jpg`             | JPG (Latar Belakang Solid)      | Tipografi brand "Aldera Tech" (_wordmark_) mandiri di atas latar solid putih/terang.              | • Header cetak dokumen resmi & proposal PDF formal<br>• Banner email marketing di atas latar belakang netral                                                                                           |
-| `logo-text-transparent.png` | PNG (Latar Belakang Transparan) | Tipografi brand "Aldera Tech" (_wordmark_) tanpa ikon, dengan transparansi latar belakang.        | • Watermark dokumen & mockup presentasi produk<br>• Footer inline typography lockup pada background gelap maupun terang                                                                                |
-| `logo-full.jpg`             | JPG (Latar Belakang Solid)      | Lockup lengkap (ikon + nama brand) di atas latar belakang solid putih/terang.                     | • Gambar pratinjau media sosial (fallback OpenGraph / Twitter Card)<br>• Header invoice cetak & dokumen formal cetak                                                                                   |
+| Berkas                      | Format & Latar Belakang          | Deskripsi & Komposisi                                                                             | Rekomendasi Penggunaan Utama                                                                                                                          |
+| :-------------------------- | :------------------------------- | :------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `logo-mark-blue.png`        | PNG (Latar Belakang Transparan)  | Ikon / simbol logo mandiri (_isolated logo mark_) dengan aksen biru tema.                         | • Komponen `Logo` navbar/header (`components/shared/logo.tsx`)<br>• Avatar brand & badge ringkas<br>• Pratinjau OpenGraph dan Twitter                 |
+| `favicon.png`               | PNG persegi 512 × 512 transparan | Ikon Aldera untuk metadata halaman, Apple Touch Icon, dan ikon manifest.                          | • Metadata di `app/layout.tsx`<br>• Ikon manifest web browser (`app/manifest.ts`)                                                                     |
+| `logo-full-transparent.png` | PNG (Latar Belakang Transparan)  | Lockup horizontal lengkap (ikon logo di sebelah kiri + tipografi "Aldera Tech" di sebelah kanan). | • Header landing page / public navigation bar<br>• Footer brand banner di atas latar kontras<br>• Presentasi & media kit dengan background transparan |
+| `logo.jpg`                  | JPG (Latar Belakang Solid)       | Ikon logo bujur sangkar (_square icon_) di atas latar belakang solid.                             | • Foto profil media sosial (LinkedIn, GitHub, Instagram)<br>• Ikon katalog aplikasi/listing platform yang tidak mendukung transparansi                |
+| `logo-text.jpg`             | JPG (Latar Belakang Solid)       | Tipografi brand "Aldera Tech" (_wordmark_) mandiri di atas latar solid putih/terang.              | • Header cetak dokumen resmi & proposal PDF formal<br>• Banner email marketing di atas latar belakang netral                                          |
+| `logo-text-transparent.png` | PNG (Latar Belakang Transparan)  | Tipografi brand "Aldera Tech" (_wordmark_) tanpa ikon, dengan transparansi latar belakang.        | • Watermark dokumen & mockup presentasi produk<br>• Footer inline typography lockup pada background gelap maupun terang                               |
+| `logo-full.jpg`             | JPG (Latar Belakang Solid)       | Lockup lengkap (ikon + nama brand) di atas latar belakang solid putih/terang.                     | • Gambar pratinjau media sosial (fallback OpenGraph / Twitter Card)<br>• Header invoice cetak & dokumen formal cetak                                  |
 
 ### Aturan Khusus Integritas Aset Visual:
 
+Aksen biru pada seluruh varian logo yang memuat simbol mengikuti warna tema beranda `--home-blue` (`#245FE5`).
+
 - **Dilarang menggunakan berkas logo lama di root `public/`** karena telah dihapus dan digantikan oleh keluarga varian aset di dalam folder `public/logo/`.
-- Komponen web dan metadata wajib mereferensikan aset logo baru dengan path relatif/root: `/logo/logo-transparent.png` atau varian yang sesuai.
+- Komponen web dan metadata wajib mereferensikan aset logo dengan path relatif/root: `/logo/logo-mark-blue.png` atau varian yang sesuai.
 
 ---
 
@@ -98,19 +101,19 @@ Beranda memakai komposisi terpusat dengan maskot, tipografi besar, gradasi biru 
 
 ### Palet Bersama Beranda dan Tentang
 
-| Token               | Nilai     | Penggunaan                             |
-| :------------------ | :-------- | :------------------------------------- |
-| `--home-ink`        | `#102651` | Headline, panel konsultasi, teks utama |
-| `--home-blue`       | `#245FE5` | Wordmark besar, tombol, garis dekorasi |
-| `--home-blue-hover` | `#174DC7` | Hover tombol biru                      |
-| `--home-sky`        | `#E6F0FC` | Dasar navbar Beranda dan Hero          |
-| `--home-ice`        | `#E7ECF3` | Transisi biru muda ke abu-abu          |
-| `--home-slate`      | `#DCE4ED` | Akhir gradasi banner konsultasi        |
-| `--home-slate-deep` | `#CFD9E6` | Aksen slate dan kartu rekayasa         |
-| `--home-paper`      | `#FFFFFF` | Kanvas, kartu, cekungan, teks footer   |
-| `--home-soft`       | `#F5F8FD` | Latar bagian layanan dan portfolio     |
-| `--home-muted`      | `#5C6D86` | Deskripsi dan label sekunder           |
-| `--home-line`       | `#DCE5F2` | Border dan pemisah ringan              |
+| Token               | Nilai     | Penggunaan                                                                     |
+| :------------------ | :-------- | :----------------------------------------------------------------------------- |
+| `--home-ink`        | `#102651` | Headline, panel konsultasi, teks utama                                         |
+| `--home-blue`       | `#245FE5` | Wordmark besar, tombol, garis dekorasi                                         |
+| `--home-blue-hover` | `#174DC7` | Hover tombol biru                                                              |
+| `--home-sky`        | `#E6F0FC` | Dasar navbar Beranda dan Hero                                                  |
+| `--home-ice`        | `#E7ECF3` | Transisi biru muda ke abu-abu                                                  |
+| `--home-slate`      | `#DCE4ED` | Akhir gradasi banner konsultasi                                                |
+| `--home-slate-deep` | `#CFD9E6` | Aksen slate dan kartu rekayasa                                                 |
+| `--home-paper`      | `#FFFFFF` | Kanvas, kartu, cekungan, teks footer                                           |
+| `--home-soft`       | `#F5F8FD` | Latar bagian layanan dan portfolio                                             |
+| `--home-muted`      | `#465872` | Deskripsi dan label sekunder dengan kontras AA pada permukaan terang dan slate |
+| `--home-line`       | `#DCE5F2` | Border dan pemisah ringan                                                      |
 
 Token brand dan primary diwariskan dari palet studio hanya di dalam wrapper Beranda dan Tentang tersebut. Tombol biru memakai teks putih; navigasi, CTA, dan tautan detail memiliki indikator fokus keyboard.
 
@@ -140,16 +143,16 @@ Mengadopsi hierarki tipografi sans-serif modern dengan headline tegas dan keterb
 
 1. **Beranda & Public Shell**:
    - Font: **Plus Jakarta Sans** untuk headline, body text, navigasi, dan footer.
-   - Headline menggunakan bobot 700–800; body text memakai bobot 400–600 untuk menjaga hierarki dan keterbacaan.
+   - Skala bersama tersedia sebagai token `--public-type-*` di `public-shell.module.css`: judul hero, judul bagian, lead, judul kartu, body 16 px, teks sekunder 14 px, navigasi 15 px, dan metadata 12 px.
+   - Headline memakai bobot 700–800; subjudul 600–700; body 400–500; label dan navigasi 600–650. Bobot 800 dipakai untuk headline utama, bukan paragraf atau label.
+   - Body utama berukuran minimal 16 px dengan line-height 1.65–1.8; teks sekunder 14 px; metadata yang tetap berguna minimal 12 px. Teks input dan textarea pada halaman publik minimal 16 px agar tetap nyaman dibaca saat mengetik di ponsel.
+   - Headline memakai line-height 1.05–1.2 dan letter-spacing negatif secukupnya. Jangan memakai `word-spacing` positif untuk membentuk komposisi judul; atur lebar kontainer dan line wrapping.
    - Warna teks menggunakan Deep Navy pada latar terang dan putih pada panel Deep Navy.
 
 2. **Technical Data & Telemetry**:
    - Font: **Geist Mono** (`font-mono`) untuk kode program, metrik token, ID sistem, dan log terminal.
 
-3. **Ringkasan Layanan Beranda**:
-   - `HomeSummary` menampilkan badge studio, judul sentence case "Dari ide menjadi pengalaman digital" dengan aksen biru, serta deskripsi asli yang menekankan website, aplikasi mobile, dan pengalaman digital. Deskripsi dipasangkan dengan tiga keunggulan: rekayasa yang terarah, proses yang terstruktur, serta kolaborasi transparan.
-   - Tiga keunggulan disajikan sebagai kartu berikon dengan nomor urut dekoratif; kartu rekayasa memakai gradasi biru es ke slate lebih pekat (`--home-sky`, `--home-ice`, `--home-slate-deep`) dengan teks navy, dua lainnya putih dengan glow biru lembut. Judul bagian memakai `h2`, judul keunggulan `h3`, dan kartu merupakan artikel tanpa focus stop atau perilaku tombol tambahan. Konten keunggulan mengikuti daftar asli pada `home-summary.tsx`.
-   - `home-summary.module.css` hanya diimpor oleh bagian ringkasan Beranda. Desktop memakai teks di kiri dan kartu di kanan dengan indent ringan bergantian; tablet menempatkan judul/deskripsi berdampingan di atas tiga kartu sejajar, sedangkan mobile menumpuk teks dan kartu. Reveal memakai komponen motion bersama; hover dinonaktifkan saat reduced motion aktif. Bagian layanan berikutnya serta halaman lain memakai styling masing-masing.
+3. **Integritas Klaim Numerik Beranda**:
    - Angka proyek, kepuasan, dan retensi tidak ditampilkan karena tidak berasal dari data bisnis terverifikasi. Klaim numerik baru harus memiliki sumber sebelum ditampilkan.
 
 ---

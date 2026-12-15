@@ -34,6 +34,7 @@ import {
   ensureRouterUser,
   getUserBalance,
   createTopupRequest,
+  uploadTopupProof,
   getBalanceTransactions,
   listApiKeys,
   createApiKey,
@@ -565,6 +566,61 @@ describe("AI Relay Action Utilities & Calculations (F4 - F10)", () => {
       for (const inv of invariants) {
         expect(inv.status).toBe("PASS");
         expect(inv.violation_count).toBe(0);
+      }
+    });
+
+    it("blocks client relay actions while AI Relay is paused", async () => {
+      const availability = await queryRouter<{ enabled: boolean }>(
+        "SELECT enabled FROM service_availability WHERE service = 'ai_router'"
+      );
+      await queryRouter(
+        "UPDATE service_availability SET enabled = false WHERE service = 'ai_router'"
+      );
+      try {
+        await expect(getUserBalance()).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(createTopupRequest(50000)).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(uploadTopupProof(1, "fixture-proof")).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(getBalanceTransactions()).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(listApiKeys()).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(createApiKey("Paused Key")).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(revokeApiKey(1)).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(getUsageLogs()).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(getUsageAnalytics()).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(getModelCatalog()).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(getModelHealthMetrics()).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(ensureRouterUser(testWebUserId)).rejects.toThrow(
+          /dijeda atau tidak tersedia/
+        );
+        await expect(
+          executePlaygroundChat({ model: "gpt-4o-mini", prompt: "Hello" })
+        ).resolves.toEqual({ success: false, code: "router_paused" });
+      } finally {
+        await queryRouter(
+          "UPDATE service_availability SET enabled = $1 WHERE service = 'ai_router'",
+          [availability.rows[0]?.enabled ?? true]
+        );
       }
     });
 

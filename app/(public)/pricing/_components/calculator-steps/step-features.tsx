@@ -53,7 +53,7 @@ export function StepFeatures({
       </div>
 
       {config?.featureDisclaimer && (
-        <div className="flex gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-800 dark:text-amber-300">
+        <div className="flex gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-sm text-amber-800 dark:text-amber-300">
           <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <p className="leading-relaxed whitespace-pre-line">
             {config.featureDisclaimer}
@@ -86,7 +86,7 @@ export function StepFeatures({
                     {f.name}
                   </span>
                   {f.isMajor && (
-                    <Badge className="gap-1 bg-amber-500 px-1.5 py-0 text-[10px] text-white hover:bg-amber-600">
+                    <Badge className="gap-1 bg-amber-500 px-1.5 py-0 text-xs text-white hover:bg-amber-600">
                       <Star className="size-2.5 fill-white" /> Major
                     </Badge>
                   )}
@@ -95,7 +95,7 @@ export function StepFeatures({
                   </span>
                 </div>
                 {f.disclaimer && (
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-1 text-sm text-muted-foreground">
                     {f.disclaimer}
                   </p>
                 )}
@@ -111,7 +111,7 @@ export function StepFeatures({
           <h4 className="text-sm font-semibold text-foreground">
             Fitur Custom
           </h4>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Butuh integrasi atau alur unik yang belum ada di daftar di atas?
             Tambahkan di sini.
           </p>

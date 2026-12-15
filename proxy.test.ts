@@ -19,6 +19,67 @@ describe("proxy.ts route security & guard unit test suite", () => {
     });
   });
 
+  describe("Mandatory seeded-password rotation", () => {
+    it("redirects seeded users to password change before any page can load", () => {
+      const req = {
+        nextUrl: new URL(`${baseUrl}/dashboard/projects?status=ACTIVE`),
+        auth: {
+          user: {
+            email: "gading-client@gmail.com",
+            role: "CLIENT",
+            roles: ["CLIENT"],
+            mustChangePassword: true,
+          },
+        },
+      };
+      const res = middlewareHandler(req);
+      expect(res.status).toBe(307);
+      expect(res.headers.get("location")).toContain("/change-password?");
+      expect(res.headers.get("location")).toContain(
+        "callbackUrl=%2Fdashboard%2Fprojects%3Fstatus%3DACTIVE"
+      );
+    });
+
+    it("blocks API access but allows the mandatory password page", async () => {
+      const auth = {
+        user: {
+          email: "gading@gmail.com",
+          role: "ADMIN",
+          roles: ["ADMIN"],
+          mustChangePassword: true,
+        },
+      };
+      const api = middlewareHandler({
+        nextUrl: new URL(`${baseUrl}/api/admin/users`),
+        auth,
+      });
+      expect(api.status).toBe(403);
+      expect(await api.json()).toMatchObject({ error: expect.any(String) });
+
+      expect(
+        middlewareHandler({
+          nextUrl: new URL(`${baseUrl}/change-password`),
+          auth,
+        }).status
+      ).toBe(200);
+    });
+
+    it("forces legacy seeded sessions with no password flag to rotate", () => {
+      const res = middlewareHandler({
+        nextUrl: new URL(`${baseUrl}/admin`),
+        auth: {
+          user: {
+            email: "dery@gmail.com",
+            role: "ADMIN",
+            roles: ["ADMIN"],
+          },
+        },
+      });
+      expect(res.status).toBe(307);
+      expect(res.headers.get("location")).toContain("/change-password");
+    });
+  });
+
   describe("2. Protected Admin API Routes (/api/admin/*)", () => {
     it("rejects unauthenticated requests to /api/admin/ai-relay with 401", async () => {
       const req = {

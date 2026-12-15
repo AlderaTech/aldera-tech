@@ -27,7 +27,7 @@ export function CalculatorSuccessScreen({
         menghubungi Anda dalam 1×24 jam untuk finalisasi penawaran teknis.
       </p>
       <div className="mt-6 rounded-lg border border-border bg-muted/50 px-6 py-3">
-        <p className="text-xs font-medium text-muted-foreground">
+        <p className="text-sm font-medium text-muted-foreground">
           Total Estimasi Proyek
         </p>
         <p className="text-xl font-bold text-primary tabular-nums">

@@ -104,6 +104,24 @@ export const clientNavConfig: DashboardNavConfig = {
   ],
 };
 
+export function getClientNavConfig(
+  aiRelayEnabled: boolean
+): DashboardNavConfig {
+  if (aiRelayEnabled) return clientNavConfig;
+
+  return {
+    ...clientNavConfig,
+    groups: clientNavConfig.groups
+      .map((group) => ({
+        ...group,
+        items: group.items.filter(
+          (item) => item.href !== DASHBOARD_ROUTES.aiRelay
+        ),
+      }))
+      .filter((group) => group.items.length > 0),
+  };
+}
+
 const adminNavGroups: DashboardNavGroup[] = [
   {
     label: "Ringkasan",

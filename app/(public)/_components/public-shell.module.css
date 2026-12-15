@@ -1,4 +1,18 @@
 .studioTheme {
+  --public-type-hero: clamp(2.25rem, 4.5vw, 4rem);
+  --public-type-heading: clamp(1.875rem, 3.4vw, 2.75rem);
+  --public-type-lead: 1.125rem;
+  --public-type-card-title: 1.125rem;
+  --public-type-body: 1rem;
+  --public-type-secondary: 0.875rem;
+  --public-type-meta: 0.75rem;
+  --public-type-nav: 0.9375rem;
+  --public-weight-heading: 750;
+  --public-weight-subheading: 700;
+  --public-weight-body: 400;
+  --public-weight-label: 600;
+  --public-leading-heading: 1.12;
+  --public-leading-copy: 1.7;
   --home-ink: #102651;
   --home-blue: #245fe5;
   --home-blue-hover: #174dc7;
@@ -8,7 +22,7 @@
   --home-slate-deep: #cfd9e6;
   --home-paper: #ffffff;
   --home-soft: #f5f8fd;
-  --home-muted: #5c6d86;
+  --home-muted: #465872;
   --home-line: #dce5f2;
   --brand-navy: var(--home-ink);
   --brand-navy-light: #1b396c;
@@ -22,6 +36,11 @@
   --ring: var(--home-blue);
   background: var(--home-paper);
   color: var(--home-ink);
+  font-size: var(--public-type-body);
+  font-weight: var(--public-weight-body);
+  line-height: var(--public-leading-copy);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 .homeLayout {

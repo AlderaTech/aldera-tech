@@ -17,14 +17,14 @@ export const siteSettingsSchema = z.object({
     .optional()
     .or(z.literal("")),
   phone: z.string().trim().max(40).optional().or(z.literal("")),
-  whatsapp: z.string().trim().max(40).optional().or(z.literal("")),
   address: z.string().trim().max(240).optional().or(z.literal("")),
   mapsUrl: optionalUrl,
   operatingHours: z.string().trim().max(300).optional().or(z.literal("")),
   responseTime: z.string().trim().min(2).max(80),
   githubUrl: optionalUrl,
-  linkedinUrl: optionalUrl,
   instagramUrl: optionalUrl,
+  threadsUrl: optionalUrl,
+  tiktokUrl: optionalUrl,
   seoTitle: z.string().trim().min(10).max(120),
   seoDescription: z.string().trim().min(30).max(240),
 });

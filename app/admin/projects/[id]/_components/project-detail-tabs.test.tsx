@@ -73,6 +73,7 @@ const mockSession: Session = {
     name: "Admin User",
     email: "admin@test.com",
     role: "ADMIN",
+    mustChangePassword: false,
   },
   expires: "2099-01-01",
 };

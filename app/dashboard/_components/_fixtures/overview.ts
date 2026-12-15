@@ -12,6 +12,7 @@ export const user: ComponentProps<typeof OverviewWelcome>["user"] = {
   image: null,
   role: "CLIENT",
   roles: ["CLIENT"],
+    mustChangePassword: false,
 };
 
 export const projects: ComponentProps<typeof OverviewProjects>["projects"] = [

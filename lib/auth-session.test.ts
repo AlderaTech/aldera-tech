@@ -7,23 +7,44 @@ describe("Account authorization refresh", () => {
     expect(
       await refreshSessionToken(
         { id: "fixture", securityVersion: 0 },
-        async () => ({ isActive: true, roles: ["CLIENT"], securityVersion: 1 })
+        async () => ({
+          isActive: true,
+          roles: ["CLIENT"],
+          securityVersion: 1,
+          mustChangePassword: true,
+        })
       )
     ).toBeNull();
   });
   it("refreshes revoked roles instead of trusting an old ADMIN token", async () => {
     const token = await refreshSessionToken(
       { id: "fixture", role: "ADMIN", roles: ["ADMIN"] },
-      async () => ({ securityVersion: 0, isActive: true, roles: ["CLIENT"] })
+      async () => ({
+        securityVersion: 0,
+        isActive: true,
+        roles: ["CLIENT"],
+        mustChangePassword: true,
+      })
     );
     expect(token?.roles).toEqual(["CLIENT"]);
     expect(token?.role).toBe("CLIENT");
+    expect(token?.mustChangePassword).toBe(true);
   });
   it("rejects disabled, deleted, or roleless accounts", async () => {
     for (const account of [
       null,
-      { securityVersion: 0, isActive: false, roles: ["ADMIN"] as Role[] },
-      { securityVersion: 0, isActive: true, roles: [] as Role[] },
+      {
+        securityVersion: 0,
+        isActive: false,
+        roles: ["ADMIN"] as Role[],
+        mustChangePassword: false,
+      },
+      {
+        securityVersion: 0,
+        isActive: true,
+        roles: [] as Role[],
+        mustChangePassword: false,
+      },
     ]) {
       expect(
         await refreshSessionToken({ id: "fixture" }, async () => account)
@@ -40,6 +61,7 @@ describe("Account authorization refresh", () => {
       securityVersion: 0,
       isActive: true,
       roles: ["CLIENT"] as Role[],
+      mustChangePassword: false,
     }));
     expect(await refreshSessionToken({}, lookup)).toBeNull();
     expect(lookup).not.toHaveBeenCalled();
@@ -49,6 +71,7 @@ describe("Account authorization refresh", () => {
       email: "invite@example.invalid",
       roles: ["CLIENT"] as Role[],
       securityVersion: 0,
+      mustChangePassword: false,
       isActive: true,
       invitedAt: new Date(),
       phoneVerified: null,

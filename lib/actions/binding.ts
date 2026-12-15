@@ -2,7 +2,11 @@
 
 import { auth } from "@/auth";
 import { queryRouter } from "@/lib/router-db";
-import { getServiceAvailability } from "@/lib/service-availability";
+import {
+  getServiceAvailability,
+  isServiceAvailable,
+  requireAiRelayAvailable,
+} from "@/lib/service-availability";
 import { ensureRouterUser } from "@/lib/actions/ai-relay";
 import {
   generateBindingToken,
@@ -60,6 +64,9 @@ export async function generateBindingTokenAction(): Promise<GenerateBindingResul
         error: "Unauthorized: Silakan login terlebih dahulu.",
       };
     }
+    if (!(await isServiceAvailable("ai_router"))) {
+      return { success: false, availability: "paused" };
+    }
     if (!(await getServiceAvailability("telegram_bot"))) {
       return { success: false, availability: "paused" };
     }
@@ -110,6 +117,10 @@ export async function getBindingStatusAction(): Promise<BindingStatusResult> {
       return { isBound: false };
     }
     const webUserId = session.user.id;
+
+    if (!(await isServiceAvailable("ai_router"))) {
+      return { isBound: false, availability: "paused" };
+    }
 
     // Check user table in aldera_router
     const [enabled, userRes] = await Promise.all([
@@ -190,6 +201,7 @@ export async function unlinkTelegramAccountAction(): Promise<UnlinkResult> {
         error: "Unauthorized: Silakan login terlebih dahulu.",
       };
     }
+    await requireAiRelayAvailable();
     const webUserId = session.user.id;
 
     await queryRouter(

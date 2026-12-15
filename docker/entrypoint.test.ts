@@ -16,7 +16,13 @@ describe("Container schema readiness", () => {
       . "$ENTRY"`;
     const result = Bun.spawnSync(["sh", "-c", script, "fixture", path]);
     expect(result.exitCode).toBe(0);
+    expect(result.stdout.toString()).toContain(
+      "BUNX:prisma db execute --file prisma/migrations/20261215124000_unify_contact_phone/migration.sql"
+    );
     expect(result.stdout.toString()).toContain("BUNX:prisma db push");
+    expect(result.stdout.toString().indexOf("BUNX:prisma db execute")).toBeLessThan(
+      result.stdout.toString().indexOf("BUNX:prisma db push")
+    );
     expect(result.stdout.toString()).toContain("APP_STARTED");
     expect(readFileSync(path, "utf8")).not.toMatch(
       /--accept-data-loss|--force-reset/
@@ -50,6 +56,7 @@ describe("Container schema readiness", () => {
     );
     expect(result.exitCode).toBe(1);
     expect(result.stdout.toString()).toContain("Startup aborted");
+    expect(result.stdout.toString()).not.toContain("BUNX:prisma db push");
     expect(result.stdout.toString()).not.toContain(
       "Starting application on port"
     );

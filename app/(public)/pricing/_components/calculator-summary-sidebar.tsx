@@ -48,7 +48,7 @@ export function CalculatorSummarySidebar({
 }: Props) {
   const Container = dashboard ? "aside" : "div";
   const emptyMessage = (
-    <p className="text-xs text-muted-foreground">
+    <p className="text-sm text-muted-foreground">
       Pilih jenis proyek pada langkah pertama untuk melihat rincian estimasi
       biaya secara otomatis.
     </p>
@@ -223,7 +223,7 @@ export function CalculatorSummarySidebar({
                 </span>
               </div>
             ) : null}
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               *Estimasi transparan, finalisasi ruang lingkup disesuaikan saat
               konsultasi tim.
             </p>

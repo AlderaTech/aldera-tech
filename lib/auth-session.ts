@@ -7,6 +7,7 @@ type SessionAccount = {
   isActive: boolean;
   roles: Role[];
   securityVersion: number;
+  mustChangePassword: boolean;
 };
 type AccountLookup = (id: string) => Promise<SessionAccount | null>;
 
@@ -35,7 +36,12 @@ export async function refreshSessionToken(
   lookup: AccountLookup = (id) =>
     prisma.user.findUnique({
       where: { id },
-      select: { isActive: true, roles: true, securityVersion: true },
+      select: {
+        isActive: true,
+        roles: true,
+        securityVersion: true,
+        mustChangePassword: true,
+      },
     })
 ): Promise<JWT | null> {
   const id = typeof token.id === "string" ? token.id : token.sub;
@@ -50,6 +56,7 @@ export async function refreshSessionToken(
       roles: account.roles,
       role: getPrimaryRole(account.roles),
       securityVersion: account.securityVersion,
+      mustChangePassword: account.mustChangePassword,
     };
   } catch {
     console.error("Session account verification failed; access denied.");

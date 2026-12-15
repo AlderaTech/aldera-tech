@@ -156,6 +156,7 @@ model User {
   phoneVerified   DateTime?
   invitedAt       DateTime?
   securityVersion Int       @default(0)
+  mustChangePassword Boolean @default(false)
   isActive        Boolean   @default(true)
   emailVerified   DateTime?
   createdAt       DateTime  @default(now())
@@ -527,6 +528,7 @@ model CaseStudy {
   solution      String   @db.Text
   result        String   @db.Text
   featuredImage String?
+  projectUrl    String?
   techStack     String[]
   published     Boolean  @default(true)
   order         Int      @default(0)
@@ -544,7 +546,6 @@ model SiteSetting {
   footerDescription String   @db.Text
   email             String?
   phone             String?
-  whatsapp          String?
   address           String?
   mapsUrl           String?
   operatingHours    String?  @db.Text
@@ -554,6 +555,7 @@ model SiteSetting {
   githubUrl         String?
   linkedinUrl       String?
   instagramUrl      String?
+  threadsUrl        String?
   twitterUrl        String?
   youtubeUrl        String?
   tiktokUrl         String?

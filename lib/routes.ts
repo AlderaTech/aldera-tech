@@ -5,17 +5,20 @@
  * WAJIB menggunakan konstanta ini untuk meminimalkan typo dan memudahkan refactoring.
  */
 
+const aboutRoute = "/about";
+const dashboardHomeRoute = "/dashboard";
+
 export const PUBLIC_ROUTES = {
   home: "/",
-  about: "/about",
-  services: "/services",
+  about: aboutRoute,
+  contactSection: `${aboutRoute}#kontak`,
+  contactWithService: (_slug: string) => dashboardHomeRoute,
   portfolio: "/portfolio",
   pricing: "/pricing",
   calculator: "/pricing#calculator",
   faq: "/faq",
   blog: "/blog",
   testimonials: "/testimonials",
-  contact: "/contact",
   blogDetail: (slug: string) => `/blog/${slug}`,
   blogPost: (slug: string) => `/blog/${slug}`,
   blogCategory: (slug: string) => `/blog?category=${encodeURIComponent(slug)}`,
@@ -28,20 +31,18 @@ export const PUBLIC_ROUTES = {
     return `/blog?${searchParams.toString()}`;
   },
   portfolioDetail: (slug: string) => `/portfolio/${slug}`,
-  contactWithService: (slug: string) =>
-    `/contact?service=${encodeURIComponent(slug)}`,
-  contactWithPlan: (slug: string) =>
-    `/contact?plan=${encodeURIComponent(slug)}`,
   aiRelay: "/ai-relay",
 } as const;
 
 export const AUTH_ROUTES = {
   login: "/login",
   register: "/register",
+  forcePasswordChange: "/change-password",
+  forcePasswordChangeWithCallback: (callbackUrl: string) =>
+    `/change-password?callbackUrl=${encodeURIComponent(callbackUrl)}`,
   verifyOtpWithPhone: (phone: string) =>
     `/verify-otp?phone=${encodeURIComponent(phone)}`,
   forgotPassword: "/forgot-password",
-  resetPassword: "/reset-password",
   loginWithCallback: (callbackUrl: string) =>
     `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`,
   resetPasswordWithToken: (token: string) =>
@@ -49,7 +50,7 @@ export const AUTH_ROUTES = {
 } as const;
 
 export const DASHBOARD_ROUTES = {
-  home: "/dashboard",
+  home: dashboardHomeRoute,
   projects: "/dashboard/projects",
   calculator: "/dashboard/calculator",
   orders: "/dashboard/orders",
@@ -59,19 +60,6 @@ export const DASHBOARD_ROUTES = {
   projectDetail: (id: string) => `/dashboard/projects/${id}`,
   projectDetailTab: (id: string, tab: string) =>
     `/dashboard/projects/${id}?tab=${encodeURIComponent(tab)}`,
-  projectsWithParams: (params: {
-    q?: string;
-    status?: string;
-    page?: number;
-  }) => {
-    const sp = new URLSearchParams();
-    if (params.q) sp.set("q", params.q);
-    if (params.status && params.status !== "ALL")
-      sp.set("status", params.status);
-    if (params.page && params.page > 1) sp.set("page", String(params.page));
-    const qs = sp.toString();
-    return qs ? `/dashboard/projects?${qs}` : "/dashboard/projects";
-  },
   invoicesWithParams: (params: { status?: string; page?: number }) => {
     const sp = new URLSearchParams();
     if (params.status && params.status !== "ALL")
@@ -119,7 +107,6 @@ export const ADMIN_ROUTES = {
   proposals: "/admin/proposals",
   proposalNew: "/admin/proposals/new",
   settings: "/admin/settings",
-  team: "/admin/users?role=DEVELOPER&view=workload",
   testimonials: "/admin/testimonials",
   timesheet: "/admin/timesheet",
   users: "/admin/users",
@@ -249,7 +236,6 @@ export const ADMIN_ROUTES = {
 
 export const API_ROUTES = {
   health: "/api/health",
-  cronReconcileIntegrations: "/api/cron/reconcile-integrations",
   fileDownload: (id: string, filename?: string) =>
     `/api/files/${encodeURIComponent(id)}${filename ? `?filename=${encodeURIComponent(filename)}` : ""}`,
   publicUpload: (path: string) => `/uploads/${path}`,
@@ -258,19 +244,14 @@ export const API_ROUTES = {
   exportAnalytics: "/api/admin/export/analytics",
   exportInvoices: "/api/admin/export/invoices",
   exportProjects: "/api/admin/export/projects",
-  exportTimesheet: "/api/admin/export/timesheet",
   exportTimesheetWithRange: (from: string, to: string) =>
     `/api/admin/export/timesheet?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
   adminRelayTopupProof: (id: number) =>
     `/api/admin/ai-relay/topups/${id}/proof`,
   invoicePdf: (id: string) => `/api/invoices/${id}/pdf`,
-  paymentWebhook: "/api/webhooks/payment",
   upload: "/api/upload",
   search: (query?: string) =>
     query ? `/api/search?q=${encodeURIComponent(query)}` : "/api/search",
-  cronInvoiceReminder: "/api/cron/invoice-reminder",
-  cronIssueRecurring: "/api/cron/issue-recurring",
-  cronPublishScheduled: "/api/cron/publish-scheduled",
 } as const;
 
 export const SITE_ORIGINS = {

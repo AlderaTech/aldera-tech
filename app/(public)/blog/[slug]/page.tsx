@@ -85,7 +85,7 @@ export default async function BlogDetail({ params }: PageProps) {
             name: "Aldera Tech",
             logo: {
               "@type": "ImageObject",
-              url: `${appUrl}/logo/logo-transparent.png`,
+              url: `${appUrl}/logo/logo-mark-blue.png`,
             },
           },
           mainEntityOfPage: {

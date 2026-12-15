@@ -13,6 +13,7 @@ export function installAdminPageMocks(pathname: string = ADMIN_ROUTES.home) {
       email: "operator@example.test",
       role: "ADMIN",
       roles: ["ADMIN"],
+      mustChangePassword: false,
     },
     expires: "2027-01-01T00:00:00Z",
   };

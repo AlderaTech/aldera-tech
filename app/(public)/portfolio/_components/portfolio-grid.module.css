@@ -39,9 +39,9 @@
 .eyebrow {
   margin-bottom: 0.9rem;
   color: var(--home-blue);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -52,7 +52,6 @@
   font-weight: 800;
   line-height: 1.07;
   letter-spacing: -0.035em;
-  word-spacing: 0.16em;
   text-wrap: balance;
 }
 
@@ -88,7 +87,7 @@
   border-radius: 999px;
   background: var(--home-paper);
   color: var(--home-ink);
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 650;
   transition:
     border-color 200ms,
@@ -146,11 +145,8 @@
 }
 
 .image {
-  padding: 1.1rem 1.1rem 0;
-  object-fit: contain;
-  filter: drop-shadow(
-    0 15px 14px color-mix(in srgb, var(--home-ink) 10%, transparent)
-  );
+  padding: 0;
+  object-fit: cover;
   transition: transform 350ms;
 }
 
@@ -163,7 +159,7 @@
   justify-content: center;
   gap: 0.6rem;
   color: var(--home-blue);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
 }
 
@@ -179,7 +175,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 85%, transparent);
   color: var(--home-ink);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -214,7 +210,7 @@
 
 .client {
   color: var(--home-blue);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -233,7 +229,7 @@
 .summary {
   margin-top: 0.65rem;
   color: var(--home-muted);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.7;
 }
 
@@ -251,7 +247,7 @@
   border-radius: 0.55rem;
   background: var(--home-soft);
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   line-height: 1.2;
 }

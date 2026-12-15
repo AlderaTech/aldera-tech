@@ -35,7 +35,7 @@
   margin-top: 1.75rem;
 }
 .actions a {
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
 }
 .heroNote {
   display: flex;
@@ -43,7 +43,7 @@
   gap: 0.625rem;
   margin-top: 1.5rem;
   color: var(--home-muted);
-  font-size: 0.675rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.7;
 }
 .heroNote > span {
@@ -85,7 +85,7 @@
   border-bottom: 1px solid var(--home-line);
   color: var(--home-muted);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.6rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .windowDots {
   display: flex;
@@ -122,12 +122,12 @@
 .relayNode small {
   display: block;
   margin-bottom: 0.2rem;
-  font-size: 0.5rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   letter-spacing: 0.1em;
 }
 .flowSource strong {
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
 }
 .nodeIcon,
 .relayIcon {
@@ -145,7 +145,7 @@
   max-width: 7rem;
   margin-left: auto;
   color: var(--home-muted);
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.5;
   text-align: right;
 }
@@ -183,7 +183,7 @@
   color: var(--home-muted);
 }
 .relayNode strong {
-  font-size: 1rem;
+  font-size: var(--public-type-body, 1rem);
   letter-spacing: -0.02em;
 }
 .relayIcon {
@@ -199,7 +199,7 @@
   gap: 0.3rem;
   margin-left: auto;
   color: var(--home-blue-hover);
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
   white-space: nowrap;
 }
 .modelNodes {
@@ -214,7 +214,7 @@
   border: 1px solid var(--home-line);
   border-radius: 0.75rem;
   background: color-mix(in srgb, var(--home-paper) 85%, transparent);
-  font-size: 0.675rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .modelNodes svg {
   color: var(--home-blue);
@@ -223,10 +223,10 @@
 .modelNodes small {
   margin-left: auto;
   color: var(--home-muted);
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .modelNodes > p {
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   color: var(--home-muted);
 }
 .endpoint {
@@ -235,11 +235,11 @@
   gap: 0.4rem 0.75rem;
   padding: 0.875rem 1.25rem;
   border-top: 1px solid var(--home-line);
-  font-size: 0.6rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .endpoint span {
   color: var(--home-muted);
-  font-size: 0.5rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -255,7 +255,7 @@
   padding: 0.875rem 1.25rem;
   border-top: 1px solid var(--home-line);
   color: var(--home-blue);
-  font-size: 0.675rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 650;
 }
 .catalogLink:hover {
@@ -264,7 +264,7 @@
 .diagramCaption {
   margin-top: 0.875rem;
   color: var(--home-muted);
-  font-size: 0.55rem;
+  font-size: var(--public-type-meta, 0.75rem);
   text-align: center;
 }
 .features {
@@ -298,7 +298,7 @@
 }
 .featureTop > small {
   color: var(--home-muted);
-  font-size: 0.6rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .feature h2 {
   font-size: 0.9375rem;
@@ -308,7 +308,7 @@
 .feature p {
   margin-top: 0.45rem;
   color: var(--home-muted);
-  font-size: 0.8rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.7;
 }
 .heroDivider {

@@ -1,6 +1,6 @@
 import { expect, it, mock } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 
 mock.module("@/components/shared/motion", () => ({
   FadeUp: ({ children }: { children: React.ReactNode }) => (
@@ -17,6 +17,6 @@ it("renders the landing hero with its project CTA", () => {
   const html = renderToStaticMarkup(<HomeHero />);
 
   expect(html).toContain("WUJUDKAN SOLUSI DIGITAL.");
-  expect(html).toContain(`href="${PUBLIC_ROUTES.contact}"`);
+  expect(html).toContain(`href="${DASHBOARD_ROUTES.home}"`);
   expect(html).toContain("Mulai Proyek");
 });

@@ -1,6 +1,7 @@
 import type { NextAuthConfig } from "next-auth";
 import type { Role } from "@prisma/client";
 import { getPrimaryRole } from "@/lib/permissions";
+import { isSeededAccountEmail } from "@/lib/seeded-accounts";
 
 /**
  * Edge-compatible NextAuth configuration.
@@ -21,12 +22,14 @@ export const authConfig = {
         id: string;
         role: Role;
         roles: Role[];
+        mustChangePassword: boolean;
       };
       if (user) {
         appToken.id = user.id as string;
         appToken.roles = user.roles ?? ["CLIENT"];
         appToken.role = user.role ?? getPrimaryRole(appToken.roles);
         appToken.securityVersion = user.securityVersion ?? 0;
+        appToken.mustChangePassword = user.mustChangePassword ?? false;
       }
       return appToken;
     },
@@ -35,11 +38,15 @@ export const authConfig = {
         id?: string;
         role?: Role;
         roles?: Role[];
+        mustChangePassword?: boolean;
       };
       if (token && session.user) {
         session.user.id = appToken.id ?? "";
         session.user.roles = appToken.roles ?? ["CLIENT"];
         session.user.role = appToken.role ?? getPrimaryRole(session.user.roles);
+        session.user.mustChangePassword =
+          appToken.mustChangePassword ??
+          isSeededAccountEmail(session.user.email);
       }
       return session;
     },

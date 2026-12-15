@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Ghost } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
 
 export default function NotFound() {
   return (
@@ -19,7 +19,7 @@ export default function NotFound() {
             <Link href={PUBLIC_ROUTES.home}>Kembali ke Beranda</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href={PUBLIC_ROUTES.contact}>Hubungi Kami</Link>
+            <Link href={DASHBOARD_ROUTES.home}>Hubungi Kami</Link>
           </Button>
         </div>
       </div>
