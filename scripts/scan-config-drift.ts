@@ -32,6 +32,14 @@ const DEFAULT_ALLOWLIST = new Set([
   "AUTO_MIGRATE",
 ]);
 
+// The shared deployment template still declares these retired seeder variables.
+// The application no longer reads them; allow only their template-only drift
+// until the infrastructure repository removes the stale declarations.
+const LEGACY_TEMPLATE_ONLY_KEYS = new Set([
+  "SEED_ADMIN_EMAIL",
+  "SEED_ADMIN_PASSWORD",
+]);
+
 // Sensitive keys that must be securely parameterized in Ansible templates
 const SENSITIVE_KEYS = new Set([
   "AUTH_SECRET",
@@ -216,7 +224,11 @@ export function runConfigDriftScan(options?: {
   // Check for undeclared keys in aldera.env.j2 not in .env.example
   const undeclaredInTemplate: string[] = [];
   for (const key of templateKeySet) {
-    if (!exampleKeySet.has(key) && !allowlist.has(key)) {
+    if (
+      !exampleKeySet.has(key) &&
+      !allowlist.has(key) &&
+      !LEGACY_TEMPLATE_ONLY_KEYS.has(key)
+    ) {
       undeclaredInTemplate.push(key);
     }
   }
