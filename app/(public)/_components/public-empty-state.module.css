@@ -1,0 +1,96 @@
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+  border: 1px solid var(--home-line);
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    145deg,
+    var(--home-paper),
+    color-mix(in srgb, var(--home-sky) 44%, var(--home-paper))
+  );
+  color: var(--home-ink);
+  text-align: center;
+}
+
+.compact {
+  padding: 1.5rem 1.25rem;
+  border-radius: 1rem;
+}
+
+.icon {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--home-blue) 18%, var(--home-line));
+  border-radius: 1.125rem;
+  background: color-mix(in srgb, var(--home-paper) 82%, transparent);
+  color: var(--home-blue);
+}
+
+.compact .icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+}
+
+.state h3 {
+  font-size: 1.125rem;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.compact h3 {
+  font-size: var(--public-type-body, 1rem);
+}
+
+.state p {
+  max-width: 44ch;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.compact p {
+  font-size: var(--public-type-secondary, 0.875rem);
+}
+
+.action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.25rem;
+  padding: 0.7rem 1.125rem;
+  border: 1px solid var(--home-blue);
+  border-radius: 999px;
+  background: var(--home-blue);
+  color: var(--home-paper);
+  font-size: var(--public-type-secondary, 0.875rem);
+  font-weight: 700;
+  transition:
+    background-color 180ms,
+    border-color 180ms,
+    transform 180ms;
+}
+
+.action:hover {
+  border-color: var(--home-blue-hover);
+  background: var(--home-blue-hover);
+  transform: translateY(-1px);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--home-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .action {
+    transition: none;
+  }
+}

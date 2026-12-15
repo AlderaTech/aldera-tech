@@ -21,24 +21,35 @@ function AiRelayPublicContent({
   initialCatalog,
   routerEnabled,
 }: RelayPublicProps) {
-  const state = useRelayShowcase(initialCatalog);
-  return (
-    <div className={styles.page}>
-      {routerEnabled ? (
-        <RelayHero models={initialCatalog} />
-      ) : (
+  if (!routerEnabled) {
+    return (
+      <div className={styles.page}>
         <div className={styles.section}>
           <div className={shared.container}>
             <RelayPauseCard view="public" />
           </div>
         </div>
-      )}
-      <RelayCatalog state={state} routerEnabled={routerEnabled} />
-      {routerEnabled && (
-        <RelayQuickstart models={initialCatalog} state={state} />
-      )}
+      </div>
+    );
+  }
+
+  return <AiRelayPublicExperience initialCatalog={initialCatalog} />;
+}
+
+function AiRelayPublicExperience({
+  initialCatalog,
+}: {
+  initialCatalog: ModelCatalogItem[];
+}) {
+  const state = useRelayShowcase(initialCatalog);
+
+  return (
+    <div className={styles.page}>
+      <RelayHero models={initialCatalog} />
+      <RelayCatalog state={state} routerEnabled />
+      <RelayQuickstart models={initialCatalog} state={state} />
       <RelaySimulator models={initialCatalog} state={state} />
-      {routerEnabled && <RelayCta />}
+      <RelayCta />
     </div>
   );
 }

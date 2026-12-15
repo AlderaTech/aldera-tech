@@ -18,7 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { AUTH_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
+import { AUTH_ROUTES, DASHBOARD_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import studioStyles from "./studio-navbar.module.css";
 import { usesStudioPublicChrome } from "@/lib/studio-public-routes";
@@ -28,10 +28,8 @@ export function Navbar({ session }: { session: Session | null }) {
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const isServicesPage = pathname === PUBLIC_ROUTES.services;
   const isAiRelayPage = pathname === PUBLIC_ROUTES.aiRelay;
   const isPricingPage = pathname === PUBLIC_ROUTES.pricing;
-  const isContactPage = pathname === PUBLIC_ROUTES.contact;
   const isBlogPage =
     pathname === PUBLIC_ROUTES.blog ||
     pathname.startsWith(`${PUBLIC_ROUTES.blog}/`);
@@ -53,20 +51,13 @@ export function Navbar({ session }: { session: Session | null }) {
       className={cn(
         "tech-playful sticky top-4 z-40 mx-auto mt-4 w-[calc(100%-2rem)] max-w-[90rem] rounded-2xl border border-brand-divider/80 font-jakarta text-brand-navy backdrop-blur-md transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none lg:w-[calc(100%-4rem)]",
         usesStudioChrome && studioStyles.navbar,
-        isServicesPage && studioStyles.servicesNavbar,
         isPortfolioPage && studioStyles.portfolioNavbar,
         isAiRelayPage && studioStyles.aiRelayNavbar,
         isPricingPage && studioStyles.pricingNavbar,
         isBlogPage && studioStyles.blogNavbar,
-        isContactPage && studioStyles.contactNavbar,
         usesStudioChrome && scrolled && studioStyles.scrolled,
         transparent
-          ? isServicesPage ||
-            isPortfolioPage ||
-            isAiRelayPage ||
-            isPricingPage ||
-            isBlogPage ||
-            isContactPage
+          ? isPortfolioPage || isAiRelayPage || isPricingPage || isBlogPage
             ? "bg-transparent"
             : "bg-brand-surface/80"
           : "bg-brand-surface/90",
@@ -104,7 +95,7 @@ export function Navbar({ session }: { session: Session | null }) {
                   usesStudioChrome && studioStyles.consultation
                 )}
               >
-                <Link href={PUBLIC_ROUTES.contact}>Konsultasi</Link>
+                <Link href={DASHBOARD_ROUTES.home}>Konsultasi</Link>
               </Button>
               <div className="hidden items-center gap-2 sm:flex">
                 <Button
@@ -126,7 +117,7 @@ export function Navbar({ session }: { session: Session | null }) {
                     usesStudioChrome && studioStyles.consultation
                   )}
                 >
-                  <Link href={PUBLIC_ROUTES.contact}>
+                  <Link href={DASHBOARD_ROUTES.home}>
                     Konsultasi
                     {usesStudioChrome && (
                       <span className={studioStyles.consultationIcon}>
@@ -188,7 +179,7 @@ export function Navbar({ session }: { session: Session | null }) {
                       asChild
                       className="h-10 rounded-full bg-brand-cyan font-bold text-brand-navy hover:bg-brand-cyan-hover motion-reduce:active:scale-100"
                     >
-                      <Link href={PUBLIC_ROUTES.contact}>Konsultasi</Link>
+                      <Link href={DASHBOARD_ROUTES.home}>Konsultasi</Link>
                     </Button>
                   </SheetClose>
                 </div>

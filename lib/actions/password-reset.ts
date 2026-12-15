@@ -141,7 +141,11 @@ export async function resetPasswordAction(
     if (!claimed.count) return false;
     await tx.user.update({
       where: { id: record.user.id },
-      data: { password: hashed, securityVersion: { increment: 1 } },
+      data: {
+        password: hashed,
+        mustChangePassword: false,
+        securityVersion: { increment: 1 },
+      },
     });
     await tx.passwordResetToken.updateMany({
       where: { userId: record.user.id, usedAt: null },

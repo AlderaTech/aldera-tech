@@ -21,6 +21,7 @@ export interface ClientInvoicesTableProps {
   totalItems?: number;
   currentPage?: number;
   pageSize?: number;
+  aiRelayEnabled?: boolean;
 }
 
 export function ClientInvoicesTable({
@@ -28,6 +29,7 @@ export function ClientInvoicesTable({
   totalItems,
   currentPage = 1,
   pageSize = 10,
+  aiRelayEnabled = true,
 }: ClientInvoicesTableProps) {
   const {
     selectedInvoice,
@@ -66,8 +68,16 @@ export function ClientInvoicesTable({
           />
         ) : (
           <>
-            <InvoiceDesktopTable invoices={invoices} onPay={openUpload} />
-            <InvoiceMobileCards invoices={invoices} onPay={openUpload} />
+            <InvoiceDesktopTable
+              invoices={invoices}
+              onPay={openUpload}
+              aiRelayEnabled={aiRelayEnabled}
+            />
+            <InvoiceMobileCards
+              invoices={invoices}
+              onPay={openUpload}
+              aiRelayEnabled={aiRelayEnabled}
+            />
             {totalItems !== undefined ? (
               <DataPagination
                 className={styles.pagination}

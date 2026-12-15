@@ -9,6 +9,7 @@ export type PortfolioCaseStudyItem = {
   solution: string;
   result: string;
   featuredImage: string | null;
+  projectUrl?: string | null;
   techStack: string[];
   published: boolean;
   order: number;
@@ -27,6 +28,7 @@ export type PortfolioFormInitial = {
   solution: string;
   result: string;
   featuredImage?: string | null;
+  projectUrl?: string | null;
   techStack: string[];
   published: boolean;
   order: number;

@@ -1,20 +1,38 @@
-import Link from "next/link";
-import { BookOpenText } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/components/shared/motion";
 import { PUBLIC_ROUTES } from "@/lib/routes";
 import type { BlogListItem } from "../_data/blog-list";
+import { PublicEmptyState } from "../../_components/public-empty-state";
 import { BlogCard } from "./blog-card";
 import styles from "./blog.module.css";
 
-export function BlogGrid({ posts }: { posts: BlogListItem[] }) {
+export function BlogGrid({
+  posts,
+  query,
+  category,
+}: {
+  posts: BlogListItem[];
+  query?: string;
+  category?: string;
+}) {
   if (posts.length === 0) {
     return (
-      <div className={styles.emptyState} role="status">
-        <BookOpenText className="size-7" aria-hidden="true" />
-        <h3>Belum ada artikel untuk pilihan ini.</h3>
-        <p>Coba kategori atau kata kunci lain untuk menjelajahi Blog.</p>
-        <Link href={PUBLIC_ROUTES.blog}>Lihat semua artikel</Link>
-      </div>
+      <PublicEmptyState
+        title={
+          query || category
+            ? "Tidak ada artikel yang cocok"
+            : "Belum ada artikel"
+        }
+        description={
+          query || category
+            ? "Coba ubah kata kunci atau kategori untuk menemukan artikel lain."
+            : "Artikel baru akan muncul di sini setelah dipublikasikan."
+        }
+        action={
+          query || category
+            ? { href: PUBLIC_ROUTES.blog, label: "Lihat semua artikel" }
+            : { href: PUBLIC_ROUTES.home, label: "Kembali ke beranda" }
+        }
+      />
     );
   }
 

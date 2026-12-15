@@ -13,8 +13,8 @@ async function main() {
   const defaultPassword = "password";
   const hashedPassword = await bcrypt.hash(defaultPassword, 10);
 
-  // Clean up legacy seeded users that may linger from older seed runs.
-  await prisma.user.deleteMany({
+  // Disable legacy seeded users without deleting their related records.
+  await prisma.user.updateMany({
     where: {
       email: {
         in: [
@@ -25,61 +25,18 @@ async function main() {
         ],
       },
     },
+    data: { isActive: false, securityVersion: { increment: 1 } },
   });
 
   // ----------------------------------------------------------------
   // 1. Staff Users (ADMIN & DEVELOPER)
   // ----------------------------------------------------------------
-  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@aldera.tech";
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD || "password";
-  const hashedAdminPassword = await bcrypt.hash(adminPassword, 10);
-
-  await prisma.user.upsert({
-    where: { email: adminEmail },
-    update: {
-      name: "Aldera Admin",
-      roles: ["ADMIN"],
-      isActive: true,
-      phoneVerified: new Date(),
-    },
-    create: {
-      email: adminEmail,
-      name: "Aldera Admin",
-      roles: ["ADMIN"],
-      password: hashedAdminPassword,
-      isActive: true,
-      emailVerified: new Date(),
-      phoneVerified: new Date(),
-    },
-  });
-
-  await prisma.user.upsert({
-    where: { email: "dev@aldera.tech" },
-    update: {
-      name: "Aldera Developer",
-      roles: ["DEVELOPER"],
-      isActive: true,
-      phoneVerified: new Date(),
-    },
-    create: {
-      email: "dev@aldera.tech",
-      name: "Aldera Developer",
-      roles: ["DEVELOPER"],
-      password: hashedPassword,
-      isActive: true,
-      emailVerified: new Date(),
-      phoneVerified: new Date(),
-    },
-  });
-
   const staffGading = await prisma.user.upsert({
     where: { email: "gading@gmail.com" },
     update: {
       name: "Alfian Gading Saputra",
       phone: "0895363116378",
       roles: ["ADMIN", "DEVELOPER"],
-      password: hashedPassword,
-      isActive: true,
       phoneVerified: new Date(),
     },
     create: {
@@ -88,6 +45,7 @@ async function main() {
       phone: "0895363116378",
       roles: ["ADMIN", "DEVELOPER"],
       password: hashedPassword,
+      mustChangePassword: true,
       isActive: true,
       emailVerified: new Date(),
       phoneVerified: new Date(),
@@ -100,8 +58,6 @@ async function main() {
       name: "Dery Wahyu Perdana",
       phone: "082377341268",
       roles: ["ADMIN", "DEVELOPER"],
-      password: hashedPassword,
-      isActive: true,
       phoneVerified: new Date(),
     },
     create: {
@@ -110,6 +66,7 @@ async function main() {
       phone: "082377341268",
       roles: ["ADMIN", "DEVELOPER"],
       password: hashedPassword,
+      mustChangePassword: true,
       isActive: true,
       emailVerified: new Date(),
       phoneVerified: new Date(),
@@ -122,8 +79,6 @@ async function main() {
       name: "Rafli Maulana",
       phone: "085367271303",
       roles: ["ADMIN", "DEVELOPER"],
-      password: hashedPassword,
-      isActive: true,
       phoneVerified: new Date(),
     },
     create: {
@@ -132,6 +87,7 @@ async function main() {
       phone: "085367271303",
       roles: ["ADMIN", "DEVELOPER"],
       password: hashedPassword,
+      mustChangePassword: true,
       isActive: true,
       emailVerified: new Date(),
       phoneVerified: new Date(),
@@ -147,8 +103,6 @@ async function main() {
       name: "Gading",
       phone: "0895363116378",
       roles: ["CLIENT"],
-      password: hashedPassword,
-      isActive: true,
       phoneVerified: new Date(),
     },
     create: {
@@ -157,6 +111,7 @@ async function main() {
       phone: "0895363116378",
       roles: ["CLIENT"],
       password: hashedPassword,
+      mustChangePassword: true,
       isActive: true,
       emailVerified: new Date(),
       phoneVerified: new Date(),
@@ -169,8 +124,6 @@ async function main() {
       name: "Dery",
       phone: "082377341268",
       roles: ["CLIENT"],
-      password: hashedPassword,
-      isActive: true,
       phoneVerified: new Date(),
     },
     create: {
@@ -179,6 +132,7 @@ async function main() {
       phone: "082377341268",
       roles: ["CLIENT"],
       password: hashedPassword,
+      mustChangePassword: true,
       isActive: true,
       emailVerified: new Date(),
       phoneVerified: new Date(),
@@ -191,8 +145,6 @@ async function main() {
       name: "Rafli",
       phone: "085367271303",
       roles: ["CLIENT"],
-      password: hashedPassword,
-      isActive: true,
       phoneVerified: new Date(),
     },
     create: {
@@ -201,25 +153,7 @@ async function main() {
       phone: "085367271303",
       roles: ["CLIENT"],
       password: hashedPassword,
-      isActive: true,
-      emailVerified: new Date(),
-      phoneVerified: new Date(),
-    },
-  });
-
-  await prisma.user.upsert({
-    where: { email: "client@aldera.tech" },
-    update: {
-      name: "Aldera Client",
-      roles: ["CLIENT"],
-      isActive: true,
-      phoneVerified: new Date(),
-    },
-    create: {
-      email: "client@aldera.tech",
-      name: "Aldera Client",
-      roles: ["CLIENT"],
-      password: hashedPassword,
+      mustChangePassword: true,
       isActive: true,
       emailVerified: new Date(),
       phoneVerified: new Date(),
@@ -241,22 +175,21 @@ async function main() {
     update: {
       brandName: defaultSiteSettings.brandName,
       footerDescription: defaultSiteSettings.footerDescription,
-      email: defaultSiteSettings.email || "hello@aldera.tech",
-      phone: "+62 21 5150888",
-      whatsapp: "081288880000",
-      address:
-        "Treasury Tower Lt. 18, District 8 SCBD, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan 12190",
-      mapsUrl: "https://maps.google.com/?q=District+8+SCBD+Jakarta",
+      email: defaultSiteSettings.email,
+      phone: defaultSiteSettings.phone,
+      address: defaultSiteSettings.address,
+      mapsUrl: defaultSiteSettings.mapsUrl,
       operatingHours: "Senin - Jumat, 09:00 - 18:00 WIB",
       responseTime: "< 2 jam",
-      githubUrl: "https://github.com/aldera-tech",
-      linkedinUrl: "https://linkedin.com/company/aldera-tech",
-      instagramUrl: "https://instagram.com/aldera.tech",
-      twitterUrl: "https://x.com/alderatech",
-      youtubeUrl: "https://youtube.com/@alderatech",
-      tiktokUrl: "https://tiktok.com/@alderatech",
-      facebookUrl: "https://facebook.com/alderatech",
-      discordUrl: "https://discord.gg/alderatech",
+      githubUrl: "https://github.com/AlderaTech",
+      linkedinUrl: null,
+      instagramUrl: "https://www.instagram.com/aldera.tech/",
+      threadsUrl: "https://www.threads.com/@aldera.tech",
+      twitterUrl: null,
+      youtubeUrl: null,
+      tiktokUrl: "https://www.tiktok.com/@aldera.tech",
+      facebookUrl: null,
+      discordUrl: null,
       seoTitle: defaultSiteSettings.seoTitle,
       seoDescription: defaultSiteSettings.seoDescription,
     },
@@ -264,22 +197,21 @@ async function main() {
       id: SITE_SETTING_ID,
       brandName: defaultSiteSettings.brandName,
       footerDescription: defaultSiteSettings.footerDescription,
-      email: defaultSiteSettings.email || "hello@aldera.tech",
-      phone: "+62 21 5150888",
-      whatsapp: "081288880000",
-      address:
-        "Treasury Tower Lt. 18, District 8 SCBD, Jl. Jend. Sudirman Kav. 52-53, Jakarta Selatan 12190",
-      mapsUrl: "https://maps.google.com/?q=District+8+SCBD+Jakarta",
+      email: defaultSiteSettings.email,
+      phone: defaultSiteSettings.phone,
+      address: defaultSiteSettings.address,
+      mapsUrl: defaultSiteSettings.mapsUrl,
       operatingHours: "Senin - Jumat, 09:00 - 18:00 WIB",
       responseTime: "< 2 jam",
-      githubUrl: "https://github.com/aldera-tech",
-      linkedinUrl: "https://linkedin.com/company/aldera-tech",
-      instagramUrl: "https://instagram.com/aldera.tech",
-      twitterUrl: "https://x.com/alderatech",
-      youtubeUrl: "https://youtube.com/@alderatech",
-      tiktokUrl: "https://tiktok.com/@alderatech",
-      facebookUrl: "https://facebook.com/alderatech",
-      discordUrl: "https://discord.gg/alderatech",
+      githubUrl: "https://github.com/AlderaTech",
+      linkedinUrl: null,
+      instagramUrl: "https://www.instagram.com/aldera.tech/",
+      threadsUrl: "https://www.threads.com/@aldera.tech",
+      twitterUrl: null,
+      youtubeUrl: null,
+      tiktokUrl: "https://www.tiktok.com/@aldera.tech",
+      facebookUrl: null,
+      discordUrl: null,
       seoTitle: defaultSiteSettings.seoTitle,
       seoDescription: defaultSiteSettings.seoDescription,
     },
@@ -916,33 +848,135 @@ async function main() {
       slug: "kenapa-bisnis-anda-butuh-website-modern",
       title: "Kenapa Bisnis Anda Butuh Website Modern di 2026",
       excerpt:
-        "Website bukan sekedar etalase digital. Ini adalah mesin pertumbuhan yang bekerja 24/7 untuk bisnis Anda.",
-      content:
-        "<h2>Website sebagai Aset Bisnis</h2><p>Di era digital, kehadiran online bukan lagi opsional. Pelanggan mencari informasi, membandingkan harga, dan mengambil keputusan pembelian, semuanya online.</p><p>Website modern bukan sekedar tampil cantik. Ia perlu <strong>cepat</strong>, <strong>mobile-friendly</strong>, dan <strong>SEO-optimized</strong> agar ditemukan oleh audiens yang tepat.</p><h3>Manfaat Konkret</h3><ul><li>Meningkatkan kredibilitas brand.</li><li>Menghasilkan leads otomatis.</li><li>Mengurangi beban customer service.</li></ul><p>Aldera Tech membantu bisnis Indonesia membangun website yang bukan sekedar ada, tapi <em>bekerja</em>.</p>",
+        "Website modern bukan sekadar etalase digital. Pelajari bagaimana website membangun kepercayaan, menarik prospek, dan mendukung proses bisnis secara terukur.",
+      content: `
+        <p>Calon pelanggan sering mengenal sebuah bisnis lewat pencarian, rekomendasi, atau media sosial sebelum menghubungi timnya. Di momen itu, mereka ingin memastikan siapa Anda, apa yang ditawarkan, dan bagaimana cara memulai. Website yang dirancang dengan tujuan jelas dapat menjawab pertanyaan tersebut kapan saja, sekaligus mengarahkan pengunjung menuju langkah berikutnya.</p>
+
+        <h2>Website adalah kanal yang Anda kendalikan</h2>
+        <p>Media sosial berguna untuk menjangkau audiens, tetapi jangkauan dan formatnya mengikuti aturan platform. Website memberi bisnis ruang yang lebih konsisten untuk menjelaskan layanan, menampilkan portofolio, menerbitkan panduan, serta mengumpulkan permintaan penawaran. Kanal-kanal itu dapat saling mendukung: konten sosial menarik perhatian, sementara website memberi konteks dan membantu pengunjung mengambil keputusan.</p>
+        <p>Artinya, website bukan otomatis menjadi mesin penjualan hanya karena sudah online. Hasilnya bergantung pada kecocokan antara kebutuhan pelanggan, informasi yang disediakan, dan tindakan yang diminta dari mereka.</p>
+
+        <h2>Mulai dari pekerjaan yang harus diselesaikan</h2>
+        <p>Sebelum memilih desain atau teknologi, tentukan hasil utama yang diharapkan. Apakah website perlu menghasilkan prospek, menjual produk, menerima reservasi, menjelaskan layanan yang kompleks, atau membantu pelanggan yang sudah ada? Tujuan ini membantu menentukan struktur halaman dan fitur yang benar-benar dibutuhkan.</p>
+        <ul>
+          <li><strong>Kenali pengunjung utama.</strong> Catat pertanyaan, kekhawatiran, dan informasi yang mereka perlukan sebelum menghubungi bisnis Anda.</li>
+          <li><strong>Susun jalur yang sederhana.</strong> Buat pengunjung mudah memahami penawaran, bukti kerja, harga atau proses, lalu cara menghubungi Anda.</li>
+          <li><strong>Pilih satu tindakan utama.</strong> Gunakan ajakan yang jelas seperti meminta konsultasi, melihat katalog, atau membuat akun.</li>
+        </ul>
+
+        <h2>Pengalaman yang baik harus terasa cepat dan mudah</h2>
+        <p>Banyak kunjungan berasal dari ponsel dan koneksi yang beragam. Karena itu, halaman perlu terbaca tanpa zoom, tombolnya nyaman disentuh, gambar tidak memperlambat pemuatan, dan formulir meminta informasi secukupnya. Navigasi yang konsisten juga mengurangi kebingungan saat pengunjung berpindah dari satu halaman ke halaman lain.</p>
+        <p>Aksesibilitas termasuk dalam kualitas dasar tersebut. Kontras teks, ukuran huruf, label formulir, fokus keyboard, dan deskripsi gambar membantu lebih banyak orang menggunakan website dengan nyaman. Praktik ini juga membuat antarmuka lebih jelas bagi semua pengunjung.</p>
+
+        <h2>Bangun kepercayaan dengan bukti yang relevan</h2>
+        <p>Pernyataan promosi saja sulit membantu pelanggan menilai risiko. Tampilkan contoh pekerjaan, studi kasus, proses kerja, testimoni yang dapat dipertanggungjawabkan, serta informasi kontak yang aktif. Jelaskan batas layanan dan apa yang akan terjadi setelah formulir dikirim. Detail ini membuat pengalaman terasa transparan sebelum percakapan dimulai.</p>
+        <p>Untuk bisnis yang menerima transaksi atau data pelanggan, keamanan dan privasi harus ikut direncanakan. Batasi data yang dikumpulkan, gunakan koneksi aman, atur hak akses, dan siapkan prosedur untuk memperbarui maupun mencadangkan sistem.</p>
+
+        <h2>Hubungkan website dengan proses operasional</h2>
+        <p>Nilai website dapat meningkat ketika informasi dari formulir mengalir ke alat yang memang digunakan tim, misalnya CRM, sistem tiket, inventori, atau layanan pembayaran. Integrasi mengurangi entri data berulang dan membantu permintaan pelanggan ditindaklanjuti. Namun, setiap integrasi menambah biaya dan kebutuhan perawatan, jadi pilih berdasarkan masalah nyata, bukan sekadar daftar fitur.</p>
+
+        <h2>Ukur hasilnya, lalu perbaiki</h2>
+        <p>Tetapkan ukuran yang terkait dengan tujuan bisnis: jumlah prospek berkualitas, tingkat penyelesaian pembelian, permintaan demo, atau waktu yang dibutuhkan untuk merespons pelanggan. Pantau perjalanan dari sumber kunjungan hingga tindakan yang selesai. Jika banyak pengunjung berhenti pada langkah tertentu, gunakan data itu untuk menguji perubahan pada konten, navigasi, atau formulir.</p>
+        <p>Performa teknis dan kemudahan penggunaan juga perlu diperiksa secara berkala. Gambar baru, perubahan katalog, dan skrip pihak ketiga dapat memperlambat halaman. Pembaruan rutin menjaga konten tetap akurat serta membantu tim mengetahui masalah sebelum berdampak luas.</p>
+
+        <h2>Mulai secukupnya dan kembangkan berdasarkan kebutuhan</h2>
+        <p>Website yang efektif tidak harus memuat semua kemungkinan fitur sejak hari pertama. Mulailah dengan halaman, konten, dan alur utama yang paling mendukung tujuan bisnis. Setelah digunakan oleh pelanggan, prioritaskan perbaikan berdasarkan pertanyaan yang berulang dan data penggunaan. Pendekatan bertahap membantu investasi tetap fokus dan mengurangi pekerjaan ulang.</p>
+        <p>Website modern adalah bagian dari layanan dan operasi bisnis, bukan proyek desain yang selesai saat diluncurkan. Ketika informasi jelas, pengalaman nyaman, dan proses di belakangnya siap menindaklanjuti, website dapat menjadi fondasi pertumbuhan yang lebih terukur.</p>
+      `,
       categoryId: catBiz.id,
-      featuredImage: "/images/blog/modern-website-strategy.webp",
+      featuredImage: "/images/blog/website-strategy-business-owner.webp",
       published: true,
     },
     {
       slug: "next-js-16-apa-yang-baru",
       title: "Next.js 16: Apa yang Baru dan Kenapa Penting?",
       excerpt:
-        "Turbopack default, async request APIs, dan proxy menggantikan middleware. Inilah yang perlu Anda tahu.",
-      content:
-        "<h2>Turbopack Stable</h2><p>Di Next.js 16, Turbopack telah menjadi bundler default yang menghadirkan kompilasi instan dan Hot Module Replacement yang jauh lebih responsif.</p><h2>Async Request APIs & React 19</h2><p>Semua request API seperti <code>cookies()</code>, <code>headers()</code>, dan dynamic route params kini sepenuhnya asinkron (Promises), terintegrasi mulus dengan fitur React 19 Server Actions.</p><h2>Proteksi Route Terstandarisasi</h2><p>Proteksi rute sensitif diimplementasikan melalui <code>middleware.ts</code> standar untuk mengamankan area dashboard, admin, dan endpoint API secara konsisten.</p>",
+        "Next.js 16 menstabilkan Turbopack, mengubah middleware menjadi proxy, dan menuntaskan migrasi API request asinkron. Ini ringkasan perubahan dan cara menilainya saat upgrade.",
+      content: `
+        <p>Next.js 16 membawa perubahan pada cara aplikasi dikembangkan, dirutekan, dan di-cache. Sebagian perubahan memperbaiki alur kerja, sebagian lain memerlukan migrasi kode. Memahami batas masing-masing fitur membantu tim menghindari anggapan bahwa setiap aplikasi otomatis menjadi lebih cepat atau aman hanya dengan mengganti versi.</p>
+
+        <h2>Turbopack menjadi bundler default</h2>
+        <p>Turbopack kini stabil dan digunakan secara default oleh <code>next dev</code> dan <code>next build</code>. Tim tidak perlu lagi menambahkan flag khusus untuk memilihnya. Proyek dapat merasakan proses development yang lebih responsif, tetapi hasil aktual tetap bergantung pada ukuran aplikasi, plugin, konfigurasi, dan karakteristik build.</p>
+        <p>Periksa konfigurasi kustom sebelum upgrade. Jika proyek memiliki konfigurasi Webpack, build dengan Turbopack dapat meminta penyesuaian. Dokumentasi menyediakan opsi untuk memigrasikan konfigurasi atau sementara memilih Webpack dengan flag <code>--webpack</code>.</p>
+
+        <h2>Middleware berganti nama menjadi Proxy</h2>
+        <p>Konvensi file <code>middleware.ts</code> bergeser ke <code>proxy.ts</code>, termasuk perubahan nama fungsi ekspor yang disarankan. Tujuannya memperjelas peran kode yang berjalan di batas jaringan untuk memeriksa atau mengubah request sebelum diteruskan. Pada Next.js 16, Proxy berjalan di runtime Node.js.</p>
+        <p>Proxy cocok untuk pemeriksaan awal, redirect, rewrite, dan pengaturan header. Jangan menjadikannya satu-satunya lapisan otorisasi. Validasi izin tetap harus dilakukan dekat dengan data dan operasi yang dilindungi, misalnya di Server Actions, route handlers, atau fungsi akses database. Dengan begitu, request yang melewati jalur lain tetap diperiksa.</p>
+
+        <h2>API request harus diakses secara asinkron</h2>
+        <p>Next.js 15 memperkenalkan API request asinkron dengan masa transisi kompatibilitas. Pada versi 16, akses sinkron yang lama sudah dihapus. Ini berlaku untuk <code>cookies()</code>, <code>headers()</code>, <code>draftMode()</code>, serta <code>params</code> dan <code>searchParams</code> di lokasi yang mendukungnya.</p>
+        <p>Audit komponen, layout, halaman, dan route handler untuk menemukan pemanggilan yang belum menggunakan <code>await</code>. Perubahan ini membuat ketergantungan pada data request lebih jelas dan perlu diperhitungkan ketika menyusun pemuatan data.</p>
+        <pre><code>const { slug } = await params;
+const cookieStore = await cookies();
+const requestHeaders = await headers();</code></pre>
+
+        <h2>Cache Components memberi pilihan caching yang lebih eksplisit</h2>
+        <p>Next.js 16 memperkenalkan model Cache Components yang dapat diaktifkan melalui konfigurasi <code>cacheComponents</code>. Model ini menggabungkan bagian halaman yang bisa dipra-render dengan bagian yang membutuhkan data saat request, serta menyediakan direktif <code>use cache</code> untuk menandai hasil yang ingin disimpan dan digunakan kembali.</p>
+        <p>Caching bukan pengaturan yang sebaiknya diterapkan tanpa memahami umur data. Tentukan data mana yang aman dipakai ulang, kapan ia kedaluwarsa, dan bagaimana perubahan harus terlihat bagi pengguna. Untuk data personal atau transaksi, kebijakan cache harus ditinjau dengan hati-hati.</p>
+
+        <h2>Prefetching dan navigasi ikut diperbarui</h2>
+        <p>Router mengurangi unduhan layout yang sama ketika beberapa tautan berbagi struktur halaman, dan dapat melakukan prefetch secara bertahap sesuai kebutuhan. Perubahan ini ditujukan untuk membuat navigasi lebih efisien tanpa banyak perubahan kode aplikasi. Saat mengukur dampaknya, lihat ukuran data yang benar-benar diterima dan pengalaman pengguna, bukan hanya jumlah request jaringan.</p>
+
+        <h2>Checklist upgrade yang praktis</h2>
+        <ol>
+          <li>Pastikan lingkungan memenuhi persyaratan versi, termasuk Node.js 20.9 atau lebih baru dan TypeScript 5.1 atau lebih baru.</li>
+          <li>Jalankan codemod resmi, lalu tinjau perubahan yang dibuat secara manual.</li>
+          <li>Ubah akses API request dan evaluasi penggunaan <code>middleware.ts</code>.</li>
+          <li>Uji konfigurasi bundler, proses autentikasi, route dinamis, gambar, dan caching.</li>
+          <li>Jalankan pemeriksaan tipe, lint, build, serta pengujian alur utama sebelum deploy.</li>
+        </ol>
+        <p>Upgrade yang baik dimulai dengan inventaris perubahan, bukan sekadar menaikkan nomor dependensi. Lakukan pada branch terpisah, catat masalah yang muncul, lalu ukur perubahan performa pada kondisi yang mendekati produksi.</p>
+
+        <h2>Bacaan resmi</h2>
+        <ul>
+          <li><a href="https://nextjs.org/blog/next-16" target="_blank" rel="noopener noreferrer">Pengumuman Next.js 16</a></li>
+          <li><a href="https://nextjs.org/docs/app/guides/upgrading/version-16" target="_blank" rel="noopener noreferrer">Panduan upgrade ke Next.js 16</a></li>
+          <li><a href="https://nextjs.org/docs/app/getting-started/proxy" target="_blank" rel="noopener noreferrer">Panduan Proxy</a></li>
+        </ul>
+      `,
       categoryId: catDev.id,
-      featuredImage: "/images/blog/nextjs-16-development.webp",
+      featuredImage: "/images/blog/nextjs-16-engineer-workspace.webp",
       published: true,
     },
     {
       slug: "micro-interactions-yang-meningkatkan-ux",
       title: "5 Micro-interactions yang Bikin UX Anda Menonjol",
       excerpt:
-        "Detail kecil yang membuat produk digital terasa premium. Dari hover feedback sampai loading state yang elegan.",
-      content:
-        "<h2>Apa itu Micro-interactions?</h2><p>Animasi kecil yang memberikan feedback atau guidance ke user, tombol yang 'menekan', progress bar yang halus, toast yang slide-in.</p><h3>Top 5 Pilihan</h3><ol><li>Hover scale pada card (scale: 1.02).</li><li>Progress bar dengan easing smooth.</li><li>Skeleton loading menggantikan spinner.</li><li>Stagger animation pada list items.</li><li>Active state yang spring-based.</li></ol>",
+        "Micro-interaction membantu antarmuka merespons tindakan pengguna dengan jelas. Berikut lima pola praktis, cara merancangnya, dan batas agar animasi tetap membantu.",
+      content: `
+        <p>Produk digital terasa lebih mudah dipahami ketika antarmuka segera memberi tahu apa yang terjadi setelah seseorang melakukan tindakan. Tombol yang menunjukkan status proses, formulir yang menjelaskan kesalahan, atau transisi yang menandai perubahan keadaan dapat mengurangi keraguan. Respons kecil seperti ini sering disebut micro-interaction.</p>
+
+        <h2>Mulai dari respons, bukan dari animasi</h2>
+        <p>Micro-interaction bukan sekadar efek hover. Ia menghubungkan pemicu, aturan, respons antarmuka, dan hasil yang bisa dipahami pengguna. Pemicu dapat berupa klik, pengetikan, atau perubahan data. Responsnya bisa visual, berupa pesan singkat, atau kombinasi keduanya. Sebelum menambahkan gerakan, tanyakan informasi apa yang perlu diketahui pengguna pada momen itu.</p>
+
+        <h2>1. Beri umpan balik langsung pada tombol</h2>
+        <p>Perubahan warna, bayangan ringan, atau pergeseran kecil saat tombol ditekan membuat aksi terasa diterima. Saat pointer meninggalkan tombol, hover membantu menandakan bahwa elemen bisa dipilih. Pada perangkat sentuh, pastikan juga ada keadaan pressed yang jelas karena tidak ada hover.</p>
+        <p>Gunakan animasi singkat dan tidak berlebihan. Tombol utama perlu tetap mudah dibaca dalam keadaan normal, hover, fokus keyboard, disabled, dan ditekan. Jangan mengandalkan warna saja untuk membedakan status.</p>
+
+        <h2>2. Jelaskan kesalahan formulir di tempatnya</h2>
+        <p>Validasi yang muncul setelah pengguna menekan tombol tanpa menunjuk kolom terkait membuat perbaikan terasa sulit. Tampilkan pesan dekat field, jelaskan cara memperbaiki kesalahan, dan pertahankan nilai yang sudah diketik. Untuk masalah yang baru bisa dipastikan server, tampilkan hasil setelah proses selesai, bukan menebak terlalu dini.</p>
+        <p>Label dan pesan harus terbaca oleh teknologi bantu. Tandai field yang bermasalah secara semantik, pindahkan fokus dengan bijak pada error penting, dan sediakan ringkasan jika formulir panjang.</p>
+
+        <h2>3. Tunjukkan status saat pekerjaan berlangsung</h2>
+        <p>Ketika pengguna mengirim permintaan, menyimpan perubahan, atau mengunggah berkas, tombol dapat berganti menjadi status memproses dan mencegah pengiriman ganda. Untuk tugas singkat, indikator sederhana cukup. Untuk tugas yang memakan waktu, tampilkan progres jika durasinya bisa diukur atau jelaskan bahwa pekerjaan sedang berlangsung.</p>
+        <p>Skeleton berguna saat struktur konten sudah diketahui tetapi datanya belum tersedia. Ia memberi gambaran bentuk halaman, tetapi tidak tepat untuk semua operasi. Gunakan pesan atau indikator yang sesuai dengan pekerjaan, dan sediakan pembatalan ketika proses memang bisa dihentikan.</p>
+
+        <h2>4. Tandai perubahan keadaan dengan transisi</h2>
+        <p>Menu yang terbuka, tab aktif, item yang dipilih, atau panel yang diperluas perlu memberi petunjuk visual yang konsisten. Transisi pendek dapat membantu pengguna mengikuti perubahan tanpa mengganggu pembacaan. Pastikan state yang sama bisa dicapai dengan keyboard dan ditandai melalui atribut aksesibilitas yang tepat.</p>
+        <p>Efek gerak tidak boleh menjadi satu-satunya petunjuk. Sertakan label, ikon yang bermakna, batas, atau perubahan teks bila diperlukan. Hormati preferensi <code>prefers-reduced-motion</code> agar antarmuka dapat mengurangi gerakan bagi orang yang membutuhkannya.</p>
+
+        <h2>5. Beri hasil yang jelas setelah aksi selesai</h2>
+        <p>Pesan sukses membantu pengguna memastikan perubahan tersimpan, sedangkan empty state dapat menunjukkan cara memulai ketika belum ada data. Pesan error sebaiknya menyebut masalah yang terjadi dan langkah berikutnya, bukan hanya mengatakan bahwa sesuatu gagal. Untuk notifikasi yang menghilang otomatis, beri cukup waktu untuk membacanya dan jangan menutup informasi penting terlalu cepat.</p>
+
+        <h2>Rancang dengan aturan yang konsisten</h2>
+        <p>Buat daftar keadaan untuk setiap komponen penting: normal, hover, fokus, ditekan, memproses, berhasil, gagal, dan disabled jika relevan. Gunakan durasi, kurva gerak, warna, dan gaya pesan yang seragam di seluruh produk. Konsistensi membantu pengguna belajar sekali lalu memakai pola yang sama di tempat lain.</p>
+        <p>Uji micro-interaction pada perangkat dan koneksi yang berbeda. Pastikan halaman tidak bergeser tanpa alasan, gerakan tidak memperlambat tindakan, dan status tetap jelas saat animasi dimatikan. Jika sebuah efek tidak membantu pengguna memahami atau menyelesaikan tugas, hilangkan efek tersebut.</p>
+
+        <h2>Detail kecil harus mendukung tujuan pengguna</h2>
+        <p>Micro-interaction yang baik membuat tindakan terasa terhubung dengan hasilnya. Ia tidak perlu mencuri perhatian atau membuat antarmuka selalu bergerak. Pilih beberapa momen penting, rancang respons yang berguna, lalu periksa apakah pengguna dapat menyelesaikan tugas dengan lebih yakin dan lebih sedikit kebingungan.</p>
+      `,
       categoryId: catDesign.id,
-      featuredImage: "/images/blog/micro-interactions-ux.webp",
+      featuredImage: "/images/blog/micro-interactions-touch.webp",
       published: true,
     },
   ];
@@ -969,65 +1003,69 @@ async function main() {
   // ----------------------------------------------------------------
   // Testimonials
   // ----------------------------------------------------------------
-  await prisma.testimonial.deleteMany();
-  await prisma.testimonial.createMany({
-    data: [
-      {
-        clientName: "Andi Wijaya",
-        clientRole: "CEO, PT Finansial Nusantara",
-        content:
-          "Aldera Tech benar-benar mengerti visi bisnis kami. Dashboard dan arsitektur AI Relay yang mereka rancang memangkas latensi sistem hingga 40% dan membuat kontrol anggaran API menjadi sangat transparan.",
-        rating: 5,
-        published: true,
-        order: 1,
-      },
-      {
-        clientName: "Linda Kusuma",
-        clientRole: "Head of Product, RetailGo",
-        content:
-          "Tim yang sangat profesional, responsif, dan terorganisir. Dari fase discovery hingga launching mobile app di App Store & Play Store, semuanya on time dan on budget.",
-        rating: 5,
-        published: true,
-        order: 2,
-      },
-      {
-        clientName: "Ridho Pratama",
-        clientRole: "VP of Engineering, Logistics Pro",
-        content:
-          "Kualitas arsitektur cloud dan pipeline CI/CD yang dibangun Aldera Tech sangat solid. Downtime sistem kami terpangkas drastis dan skalabilitas traffic peak season aman terkendali.",
-        rating: 5,
-        published: true,
-        order: 3,
-      },
-      {
-        clientName: "Maya Lestari",
-        clientRole: "Marketing Director, Kopi Kita",
-        content:
-          "Mereka bukan sekadar ngoding, melainkan partner strategis. Storefront baru kami meningkatkan conversion rate hingga 2.5x lipat dalam kurun waktu tiga bulan pertama.",
-        rating: 5,
-        published: true,
-        order: 4,
-      },
-      {
-        clientName: "Bambang Sudiro",
-        clientRole: "CTO, Medika Digital Solusi",
-        content:
-          "Implementasi sistem keamanan data pasien dan audit trail sesuai standar kepatuhan regulasi diselesaikan dengan cermat dan tepat waktu. Kerja sama yang luar biasa.",
-        rating: 5,
-        published: true,
-        order: 5,
-      },
-      {
-        clientName: "Jessica Tan",
-        clientRole: "Founder, EduKits EdTech",
-        content:
-          "Design system di Figma sangat konsisten dan langsung match dengan kode komponen frontend. Sangat mempercepat tim internal kami saat merilis modul pembelajaran baru.",
-        rating: 5,
-        published: true,
-        order: 6,
-      },
-    ],
-  });
+  // Add initial homepage content only on an empty table so seed reruns
+  // preserve testimonials curated by admins.
+  const testimonialCount = await prisma.testimonial.count();
+  if (testimonialCount === 0) {
+    await prisma.testimonial.createMany({
+      data: [
+        {
+          clientName: "Andi Wijaya",
+          clientRole: "CEO, PT Finansial Nusantara",
+          content:
+            "Aldera Tech benar-benar mengerti visi bisnis kami. Dashboard dan arsitektur AI Relay yang mereka rancang memangkas latensi sistem hingga 40% dan membuat kontrol anggaran API menjadi sangat transparan.",
+          rating: 5,
+          published: true,
+          order: 1,
+        },
+        {
+          clientName: "Linda Kusuma",
+          clientRole: "Head of Product, RetailGo",
+          content:
+            "Tim yang sangat profesional, responsif, dan terorganisir. Dari fase discovery hingga launching mobile app di App Store & Play Store, semuanya on time dan on budget.",
+          rating: 5,
+          published: true,
+          order: 2,
+        },
+        {
+          clientName: "Ridho Pratama",
+          clientRole: "VP of Engineering, Logistics Pro",
+          content:
+            "Kualitas arsitektur cloud dan pipeline CI/CD yang dibangun Aldera Tech sangat solid. Downtime sistem kami terpangkas drastis dan skalabilitas traffic peak season aman terkendali.",
+          rating: 5,
+          published: true,
+          order: 3,
+        },
+        {
+          clientName: "Maya Lestari",
+          clientRole: "Marketing Director, Kopi Kita",
+          content:
+            "Mereka bukan sekadar ngoding, melainkan partner strategis. Storefront baru kami meningkatkan conversion rate hingga 2.5x lipat dalam kurun waktu tiga bulan pertama.",
+          rating: 5,
+          published: true,
+          order: 4,
+        },
+        {
+          clientName: "Bambang Sudiro",
+          clientRole: "CTO, Medika Digital Solusi",
+          content:
+            "Implementasi sistem keamanan data pasien dan audit trail sesuai standar kepatuhan regulasi diselesaikan dengan cermat dan tepat waktu. Kerja sama yang luar biasa.",
+          rating: 5,
+          published: true,
+          order: 5,
+        },
+        {
+          clientName: "Jessica Tan",
+          clientRole: "Founder, EduKits EdTech",
+          content:
+            "Design system di Figma sangat konsisten dan langsung match dengan kode komponen frontend. Sangat mempercepat tim internal kami saat merilis modul pembelajaran baru.",
+          rating: 5,
+          published: true,
+          order: 6,
+        },
+      ],
+    });
+  }
 
   console.log("✔ Testimonials seeded");
 
@@ -1036,94 +1074,101 @@ async function main() {
   // ----------------------------------------------------------------
   const caseStudies = [
     {
-      slug: "technova-b2b-platform",
-      title: "TechNova: Platform B2B Enterprise Multi-Tenant & Billing Relay",
-      client: "TechNova Enterprise",
-      industry: "B2B SaaS & Cloud",
+      slug: "ruang-tenang-refleksi-mahasiswa",
+      title: "Ruang Tenang: Platform Refleksi Diri Mahasiswa",
+      client: "Ruang Tenang",
+      industry: "Mental Wellness & Pendidikan",
       summary:
-        "Membangun platform B2B lengkap dengan AI relay proxy yang menaikkan konversi enterprise lead hingga 300%.",
+        "Platform refleksi diri yang menyatukan check-in suasana hati, jurnal, percakapan AI, latihan napas, musik relaksasi, dan dukungan komunitas.",
       challenge:
-        "TechNova mengalami bottleneck pada proses sales enterprise dan biaya konsumsi LLM yang tidak terkontrol karena model pricing yang kaku.",
+        "Ruang Tenang perlu menyatukan beragam aktivitas perawatan diri ke dalam pengalaman yang ringan dan mudah dijelajahi. Batas penggunaan juga perlu dijelaskan dengan lembut: platform ini mendukung refleksi diri dan bukan pengganti bantuan profesional.",
       solution:
-        "Aldera Tech merancang arsitektur web platform terintegrasi dengan AI Relay router, kuota ledger berkecepatan tinggi, serta sistem billing multi-tenant otomatis.",
+        "Menyusun perjalanan dari pengenalan fitur hingga aktivitas refleksi harian. Pengunjung dapat menjelajahi check-in suasana hati, menulis jurnal, berbincang dengan pendamping AI, mengambil jeda lewat latihan napas atau musik, lalu melihat progres dan cerita komunitas.",
       result:
-        "Konversi lead ke deal naik 300%. Onboarding turun dari 14 hari menjadi 2 hari. Penghematan biaya operasional AI mencapai 38%.",
-      featuredImage: "/images/portfolio/technova-b2b-platform.webp",
-      techStack: [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL",
-        "Docker",
-        "Tailwind CSS",
-      ],
+        "Satu platform publik kini memperkenalkan aktivitas refleksi, perjalanan bertahap, komunitas, dan bacaan dalam alur yang saling terhubung. Pengunjung dapat memahami pendekatannya sebelum memulai, termasuk penjelasan bahwa layanan ini bukan pengganti bantuan profesional.",
+      featuredImage: "/images/portfolio/ruang-tenang.webp",
+      projectUrl: "https://ruang-tenang.my.id/",
+      techStack: ["Next.js", "AI Companion"],
       published: true,
       order: 1,
     },
     {
-      slug: "kopi-kita-ecommerce",
-      title: "Kopi Kita: E-Commerce Omnichannel dengan Payment Gateway Terpadu",
-      client: "Kopi Kita Group",
-      industry: "F&B Retail & E-Commerce",
+      slug: "guardian-lab-keamanan-digital",
+      title: "Guardian Lab: Platform Analisis URL, QR, dan APK",
+      client: "Guardian Lab",
+      industry: "Cybersecurity & Edukasi Digital",
       summary:
-        "Storefront modern dengan integrasi pembayaran Midtrans, kalkulator ongkir dinamis, dan sistem loyalty pelanggan.",
+        "Platform keamanan digital untuk meninjau pola tautan dan QR, memeriksa APK secara statis, serta membuka situs melalui browser terisolasi di server.",
       challenge:
-        "Hanya mengandalkan marketplace pihak ketiga yang memakan margin komisi tinggi dan hilangnya data kepemilikan konsumen langsung.",
+        "Pengguna perlu memahami alasan sebuah tautan atau berkas patut diperiksa tanpa harus langsung membukanya di perangkat. Hasil analisis juga harus menyampaikan bukti dan batasannya agar indikator tidak disalahartikan sebagai jaminan keamanan.",
       solution:
-        "Membangun storefront D2C independen berkecepatan tinggi dengan auto-checkout QRIS, WhatsApp order notification, dan inventory sync.",
+        "Menyatukan pemeriksaan URL dan gambar QR, analisis statis APK, opsi browser sandbox terisolasi, serta Share Card untuk membagikan hasil yang sudah lengkap. Academy dan komunitas melengkapi alur dengan materi belajar dan contoh kasus.",
       result:
-        "Penjualan direct channel melonjak 200% dalam 90 hari, repeat order mencapai 42%, dan margin laba bersih meningkat 22%.",
-      featuredImage: "/images/portfolio/kopi-kita-ecommerce.webp",
-      techStack: ["Next.js", "Prisma", "PostgreSQL", "Midtrans", "Fonnte"],
+        "Pengunjung dapat melihat satu alur pemeriksaan dari input sampai langkah lanjutan, disertai penjelasan tentang bukti dan keterbatasan analisis. Situs membedakan indikator pola URL dari jaminan keamanan dan menjelaskan bahwa sandbox merupakan tindakan terpisah yang dipilih pengguna.",
+      featuredImage: "/images/portfolio/guardian-lab.webp",
+      projectUrl: "https://guardian-lab.alfian-gading.my.id/",
+      techStack: ["Next.js", "AI URL Analysis", "Browser Sandbox"],
       published: true,
       order: 2,
     },
     {
-      slug: "finsmart-mobile-app",
-      title:
-        "FinSmart: Aplikasi Personal Finance & Wealth Tracker 100K+ Pengguna",
-      client: "FinSmart Asia",
-      industry: "FinTech & Wealth Management",
+      slug: "satu-platform-kolaborasi-mahasiswa",
+      title: "SATU Platform: Kolaborasi Proyek dan Portofolio Mahasiswa",
+      client: "SATU Platform",
+      industry: "EdTech & Kolaborasi Mahasiswa",
       summary:
-        "Aplikasi mobile iOS & Android dengan visualisasi keuangan interaktif dan keamanan standar perbankan.",
+        "Platform kolaborasi mahasiswa untuk menemukan peran dalam proyek, bekerja bersama tim, memperoleh tinjauan kampus, dan menyusun portofolio dengan kendali privasi.",
       challenge:
-        "Aplikasi versi sebelumnya lambat, sering crash pada perangkat low-end, dan memiliki tingkat retensi pengguna 30 hari yang rendah.",
+        "Mahasiswa membutuhkan jalur untuk menemukan kesempatan berkontribusi dan menunjukkan hasil kerja, sementara kampus perlu meninjau bukti kontribusi. Karya dan percakapan tim juga tidak seharusnya otomatis terbuka untuk publik.",
       solution:
-        "Refactoring penuh menggunakan React Native dengan engine Hermes, enkripsi data lokal tingkat lanjut, dan UX micro-interactions intuitif.",
+        "Membangun alur dari pencarian peran, pengajuan minat, kerja tim, dan pengajuan kontribusi untuk ditinjau hingga pengaturan jangkauan portofolio. Demo interaktif memakai data sintetis agar pengunjung dapat mencoba alurnya tanpa mengubah izin akun.",
       result:
-        "100.000+ unduhan organik, crash-free session 99.8%, rating 4.8 di App Store & Play Store, dan waktu muat berkurang 65%.",
-      featuredImage: "/images/portfolio/finsmart-mobile-app.webp",
-      techStack: [
-        "React Native",
-        "TypeScript",
-        "Node.js",
-        "Redis",
-        "Framer Motion",
-      ],
+        "Pengunjung dapat menelusuri simulasi dari rekomendasi proyek hingga kontribusi, tinjauan, dan pilihan berbagi karya. Situs menjelaskan bahwa bukti privat serta percakapan tim tidak ikut dipublikasikan, dan mahasiswa tetap mengendalikan jangkauan portofolionya.",
+      featuredImage: "/images/portfolio/satu-platform.webp",
+      projectUrl: "https://satu-platform.my.id/",
+      techStack: ["PHP 8.5", "Inertia.js"],
       published: true,
       order: 3,
     },
     {
-      slug: "medikare-cloud-hospital",
-      title:
-        "Medikare: Sistem Informasi Rumah Sakit & Telekonsultasi Terintegrasi",
-      client: "Medikare Hospital Network",
-      industry: "Healthcare & MedTech",
+      slug: "ciks-coffee-point-of-sales",
+      title: "CIKS Coffee: Point of Sales dan Operasional Kedai",
+      client: "CIKS Coffee",
+      industry: "Food & Beverage / Point of Sales",
       summary:
-        "Infrastruktur cloud terdistribusi untuk rekam medis elektronik (RME) dan telekonsultasi dokter berkeamanan tinggi.",
+        "Aplikasi operasional kedai yang menghubungkan kasir, katalog produk, varian minuman, stok bahan, antrean pesanan, dan pengelolaan meja.",
       challenge:
-        "Sistem legacy sering downtime saat jam sibuk dan belum terhubung ke sistem SatuSehat Kementerian Kesehatan.",
+        "Kasir perlu mencari produk, mengatur varian, menyusun pesanan, dan memproses pembayaran sambil menjaga pemakaian bahan tetap tercatat. Pesanan dari pelanggan mobile juga perlu diteruskan ke antrean karyawan, sementara pemilik membutuhkan data stok, transaksi, dan meja yang saling terhubung.",
       solution:
-        "Implementasi arsitektur cloud mikro di AWS, interoperabilitas FHIR / SatuSehat API, serta modul reservasi online berkecepatan tinggi.",
+        "Membangun POS web dengan pencarian dan filter kategori, keranjang, pilihan varian Base/Lite untuk kopi, serta checkout tunai dan QRIS. Aplikasi menghitung kebutuhan resep dan memperbarui stok bahan saat transaksi diproses. Alur ini dilengkapi antrean pesanan realtime, verifikasi QRIS mobile, pengelolaan meja, dan laporan operasional.",
       result:
-        "Waktu tunggu pasien di klinik berkurang 50%, uptime sistem mencapai 99.98%, dan sertifikasi kepatuhan data kesehatan lulus 100%.",
-      featuredImage: "/images/portfolio/medikare-hospital.webp",
-      techStack: ["Next.js", "Go", "PostgreSQL", "AWS ECS", "Kubernetes"],
+        "Kasir dapat menangani transaksi dari satu layar, sedangkan pesanan mobile masuk ke antrean karyawan dan perubahan statusnya diperbarui tanpa memuat ulang halaman. Data resep, stok, meja, dan transaksi dikelola dalam aplikasi yang sama tanpa mengandalkan klaim metrik yang tidak dipublikasikan.",
+      featuredImage: "/images/portfolio/ciks-coffee-point-of-sales.webp",
+      projectUrl: "https://github.com/DeryWahyu/ciks_coffee_web",
+      techStack: [
+        "Laravel 13",
+        "PHP 8.3+",
+        "MySQL",
+        "Tailwind CSS",
+        "Laravel Reverb",
+      ],
       published: true,
       order: 4,
     },
   ];
 
-  await prisma.caseStudy.deleteMany();
+  await prisma.caseStudy.deleteMany({
+    where: {
+      slug: {
+        in: [
+          "technova-b2b-platform",
+          "kopi-kita-ecommerce",
+          "finsmart-mobile-app",
+          "medikare-cloud-hospital",
+        ],
+      },
+    },
+  });
   for (const cs of caseStudies) {
     await prisma.caseStudy.upsert({
       where: { slug: cs.slug },
@@ -1485,26 +1530,9 @@ async function main() {
   console.log("✔ Calculator config & data seeded");
 
   console.log("\n✅ Seeding complete!");
-  console.log("\n--- Akun Staf (ADMIN & DEVELOPER) ---");
-  console.log(`0. Aldera Admin          : ${adminEmail} / ${adminPassword}`);
+  console.log("Six static seeded accounts are ready.");
   console.log(
-    "1. Alfian Gading Saputra : gading@gmail.com / password (0895363116378)"
-  );
-  console.log(
-    "2. Dery Wahyu Perdana    : dery@gmail.com / password (082377341268)"
-  );
-  console.log(
-    "3. Rafli Maulana         : rafli@gmail.com / password (085367271303)"
-  );
-  console.log("\n--- Akun Klien (CLIENT) ---");
-  console.log(
-    "1. Gading                : gading-client@gmail.com / password (0895363116378)"
-  );
-  console.log(
-    "2. Dery                  : dery-client@gmail.com / password (082377341268)"
-  );
-  console.log(
-    "3. Rafli                 : rafli-client@gmail.com / password (085367271303)"
+    "Each account must change its password before using the application."
   );
 }
 

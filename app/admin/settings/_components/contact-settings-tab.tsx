@@ -26,7 +26,7 @@ export function ContactSettingsTab({
         <SettingsSection
           icon={Mail}
           title="Kontak publik"
-          description="Data yang tampil di footer, halaman kontak, dan CTA WhatsApp."
+          description="Nomor yang sama digunakan untuk telepon dan WhatsApp."
         >
           <div className="grid gap-3 lg:grid-cols-2">
             <Field
@@ -37,15 +37,9 @@ export function ContactSettingsTab({
               placeholder="hello@aldera.tech"
             />
             <Field
-              label="Nomor telepon"
+              label="Telepon & WhatsApp"
               name="phone"
               defaultValue={settings.phone}
-              placeholder="+62 812 3456 7890"
-            />
-            <Field
-              label="WhatsApp"
-              name="whatsapp"
-              defaultValue={settings.whatsapp}
               placeholder="+62 812 3456 7890"
             />
             <Field
@@ -81,29 +75,36 @@ export function ContactSettingsTab({
         <SettingsSection
           icon={Globe2}
           title="Sosial media"
-          description="Link eksternal yang dipakai oleh footer dan area sosial."
+          description="Akun akan tampil di footer jika URL diisi."
         >
-          <div className="grid gap-3 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <Field
               label="GitHub URL"
               name="githubUrl"
               defaultValue={settings.githubUrl}
               type="url"
-              placeholder="https://github.com/alderatech"
-            />
-            <Field
-              label="LinkedIn URL"
-              name="linkedinUrl"
-              defaultValue={settings.linkedinUrl}
-              type="url"
-              placeholder="https://linkedin.com/company/alderatech"
+              placeholder="https://github.com/AlderaTech"
             />
             <Field
               label="Instagram URL"
               name="instagramUrl"
               defaultValue={settings.instagramUrl}
               type="url"
-              placeholder="https://instagram.com/alderatech"
+              placeholder="https://www.instagram.com/aldera.tech/"
+            />
+            <Field
+              label="Threads URL"
+              name="threadsUrl"
+              defaultValue={settings.threadsUrl}
+              type="url"
+              placeholder="https://www.threads.com/@aldera.tech"
+            />
+            <Field
+              label="TikTok URL"
+              name="tiktokUrl"
+              defaultValue={settings.tiktokUrl}
+              type="url"
+              placeholder="https://www.tiktok.com/@aldera.tech"
             />
           </div>
         </SettingsSection>

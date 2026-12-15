@@ -7,9 +7,11 @@ import styles from "./invoices.module.css";
 export function InvoiceMobileCards({
   invoices,
   onPay,
+  aiRelayEnabled = true,
 }: {
   invoices: ClientInvoiceItem[];
   onPay: (invoice: ClientInvoiceItem) => void;
+  aiRelayEnabled?: boolean;
 }) {
   return (
     <div className={styles.mobileCards}>
@@ -38,7 +40,11 @@ export function InvoiceMobileCards({
               </dd>
             </div>
           </dl>
-          <InvoiceActions invoice={invoice} onPay={onPay} />
+          <InvoiceActions
+            invoice={invoice}
+            onPay={onPay}
+            aiRelayEnabled={aiRelayEnabled}
+          />
         </article>
       ))}
     </div>

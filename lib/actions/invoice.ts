@@ -15,6 +15,8 @@ import { notify } from "@/lib/notifications";
 import { waTemplates } from "@/lib/whatsapp-templates";
 import { calculateInvoiceTotals } from "@/lib/invoice-utils";
 import { verifyManualPayment } from "@/lib/manual-payment-verification";
+import { isServiceAvailable } from "@/lib/service-availability";
+import { isAdmin } from "@/lib/permissions";
 
 async function requireAdmin() {
   const session = await auth();
@@ -185,6 +187,7 @@ export async function submitPaymentProofAction(input: {
   if (!session?.user?.id) {
     return { ok: false, message: "Sesi tidak valid. Silakan login kembali." };
   }
+  const admin = isAdmin(session.user.roles ?? session.user.role);
 
   const invoice = await prisma.invoice.findUnique({
     where: { id: input.invoiceId },
@@ -195,8 +198,19 @@ export async function submitPaymentProofAction(input: {
     return { ok: false, message: "Invoice tidak ditemukan." };
   }
 
-  if (invoice.clientId !== session.user.id && session.user.role !== "ADMIN") {
+  if (invoice.clientId !== session.user.id && !admin) {
     return { ok: false, message: "Anda tidak memiliki akses ke invoice ini." };
+  }
+
+  if (
+    invoice.purpose === "AI_RELAY_TOPUP" &&
+    !admin &&
+    !(await isServiceAvailable("ai_router"))
+  ) {
+    return {
+      ok: false,
+      message: "Layanan AI Relay sedang dijeda atau tidak tersedia.",
+    };
   }
 
   if (invoice.status === "DRAFT") {
@@ -215,7 +229,7 @@ export async function submitPaymentProofAction(input: {
       url: input.proofUrl,
       invoiceId: invoice.id,
       scope: "INVOICE_PROOF",
-      ...(session.user.role !== "ADMIN" ? { uploaderId: session.user.id } : {}),
+      ...(!admin ? { uploaderId: session.user.id } : {}),
     },
     select: { id: true },
   });

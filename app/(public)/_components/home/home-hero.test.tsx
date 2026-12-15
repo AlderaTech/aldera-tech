@@ -17,6 +17,6 @@ it("renders the landing hero with its project CTA", () => {
   const html = renderToStaticMarkup(<HomeHero />);
 
   expect(html).toContain("WUJUDKAN SOLUSI DIGITAL.");
-  expect(html).toContain(`href="${PUBLIC_ROUTES.contact}"`);
+  expect(html).toContain(`href="${PUBLIC_ROUTES.contactSection}"`);
   expect(html).toContain("Mulai Proyek");
 });

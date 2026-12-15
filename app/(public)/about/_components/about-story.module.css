@@ -81,7 +81,7 @@
   align-items: center;
   gap: 0.625rem;
   color: var(--home-ink);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   letter-spacing: 0.025em;
 }
@@ -143,7 +143,7 @@
   justify-content: center;
   gap: 0.5rem;
   color: var(--home-muted);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.5;
 }
 .visualFooter > span + span {
@@ -185,12 +185,6 @@
   background: var(--home-soft);
   color: var(--home-blue);
 }
-.solution .stepIcon {
-  border-color: var(--home-ink);
-  background: var(--home-ink);
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--home-blue) 15%, transparent);
-  color: var(--home-paper);
-}
 .stepBody h3 {
   padding-top: 0.4375rem;
   color: var(--home-ink);
@@ -206,15 +200,6 @@
   font-size: 0.9375rem;
   line-height: 1.85;
   text-wrap: pretty;
-}
-.solution .stepBody {
-  padding: 1.25rem 1.5rem;
-  border-left: 2px solid var(--home-blue);
-  border-radius: 0 1rem 1rem 0;
-  background: var(--home-soft);
-}
-.solution .stepBody h3 {
-  padding-top: 0;
 }
 .stepBody strong {
   color: var(--home-blue);
@@ -256,7 +241,7 @@
   }
   .visualFooter > span {
     gap: 0.375rem;
-    font-size: 0.5625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .visualFooter svg {
     width: 0.875rem;
@@ -276,12 +261,9 @@
   }
   .stepBody h3 {
     padding-top: 0.3125rem;
-    font-size: 1rem;
+    font-size: var(--public-type-body, 1rem);
   }
   .stepBody p {
     font-size: 0.875rem;
-  }
-  .solution .stepBody {
-    padding: 1rem;
   }
 }

@@ -94,7 +94,7 @@
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 1.1rem;
-  font-size: 0.65rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .stepMeta > h2 {
   font-weight: 750;
@@ -115,7 +115,7 @@
   align-items: center;
   gap: 0.5rem;
   color: var(--overview-muted);
-  font-size: 0.7rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
 }
 .stepper li:not(:last-child)::after {
@@ -135,7 +135,7 @@
   border: 1px solid var(--overview-line);
   border-radius: 0.7rem;
   background: var(--overview-paper);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
 }
 .stepNumber svg {
@@ -185,7 +185,7 @@
 }
 .stage h3 + p {
   margin-top: 0.4rem;
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.75;
 }
 .stage h4 {
@@ -199,7 +199,7 @@
   height: auto;
   padding-block: 0.65rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 650;
   line-height: 1.5;
 }
@@ -215,7 +215,7 @@
   border-color: var(--overview-line);
   border-radius: 0.75rem;
   background: var(--overview-paper);
-  font-size: 0.8125rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   box-shadow: inset 0 1px 2px
     color-mix(in srgb, var(--overview-ink) 3%, transparent);
 }
@@ -223,7 +223,7 @@
   min-height: 7rem;
 }
 .dashboard [data-slot="label"] {
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.6;
 }
 .dashboard .choice {
@@ -279,7 +279,7 @@
   letter-spacing: -0.02em;
 }
 .choice p {
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.75;
 }
 .choice h4 + p {
@@ -289,7 +289,7 @@
 }
 .choice h4 + p + p {
   margin-top: 0.8rem;
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .choice [data-choice-heading] {
   display: flex;
@@ -317,7 +317,7 @@
   align-items: center;
   gap: 0.25rem;
   color: var(--overview-muted);
-  font-size: 0.6rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
 }
 .choice[aria-pressed="true"] [data-choice-state] {
@@ -325,7 +325,7 @@
 }
 .dashboard [data-field-help] {
   color: var(--overview-muted);
-  font-size: 0.7rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.8;
 }
 .dashboard [data-scale-field] {
@@ -378,10 +378,10 @@
   padding-top: 0.5rem;
 }
 .dashboard [data-addon-duration] label {
-  font-size: 0.7rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .dashboard [data-addon-duration] span {
-  font-size: 0.65rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .dashboard [data-review-project] {
   display: grid;
@@ -397,7 +397,7 @@
 }
 .dashboard [data-review-project] > span {
   color: var(--overview-muted);
-  font-size: 0.65rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -408,13 +408,13 @@
 }
 .dashboard [data-review-project] p {
   color: var(--overview-muted);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.8;
 }
 .dashboard [data-review-project] a {
   justify-self: start;
   color: var(--overview-blue);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -497,7 +497,7 @@
 .summaryHeading p {
   margin-bottom: 0.15rem;
   color: var(--overview-muted);
-  font-size: 0.6rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .summaryHeading h3 {
   font-size: 0.95rem;
@@ -535,7 +535,7 @@
   margin-block: 0;
   padding-block: 0.65rem;
   border-bottom: 1px solid var(--overview-line);
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.8;
 }
 .summaryDetails > div:last-child {
@@ -550,7 +550,7 @@
 }
 .summaryDetails > div > span:last-child {
   flex-shrink: 0;
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
 }
 .dashboard .summaryFooter {
@@ -566,7 +566,7 @@
 }
 .summaryTotal > span:first-child {
   color: var(--overview-muted);
-  font-size: 0.65rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 650;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -581,11 +581,11 @@
 .summaryFooter > div:nth-child(2) {
   margin-top: 0.75rem;
   padding: 0.75rem 0 0;
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
 }
 .summaryFooter > p {
   margin-top: 0.75rem;
-  font-size: 0.65rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.85;
 }
 .success > [data-slot="card"] {
@@ -641,10 +641,10 @@
   }
   .stepMeta {
     padding-inline: 0.25rem;
-    font-size: 0.6rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .stepper li {
-    font-size: 0.6rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .dashboard .choice {
     padding: 1rem;

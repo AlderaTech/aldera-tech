@@ -69,7 +69,7 @@ export function CalculatorStepper({
           />
         ))}
       </div>
-      <div className="flex justify-between text-[11px] font-medium tracking-wider text-muted-foreground uppercase">
+      <div className="flex justify-between text-xs font-medium tracking-wide text-muted-foreground uppercase">
         {CALCULATOR_STEPS.map((label, i) => (
           <span
             key={label}

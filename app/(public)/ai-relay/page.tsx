@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getModelCatalog } from "@/lib/actions/ai-relay";
 import { PUBLIC_ROUTES } from "@/lib/routes";
-import { getServiceAvailability } from "@/lib/service-availability";
+import { isServiceAvailable } from "@/lib/service-availability";
 import { AiRelayPublicClientView } from "./client-view";
 
 export const metadata: Metadata = {
@@ -14,10 +14,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function AiRelayPublicPage() {
-  const [catalog, routerEnabled] = await Promise.all([
-    getModelCatalog(),
-    getServiceAvailability("ai_router"),
-  ]);
+  const routerEnabled = await isServiceAvailable("ai_router");
+  const catalog = routerEnabled ? await getModelCatalog() : [];
 
   return (
     <AiRelayPublicClientView

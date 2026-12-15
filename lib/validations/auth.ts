@@ -7,6 +7,19 @@ export const loginSchema = z.object({
   password: z.string().min(6, "Password minimal 6 karakter"),
 });
 
+export const mandatoryPasswordChangeSchema = z
+  .object({
+    password: z
+      .string()
+      .min(8, "Password minimal 8 karakter")
+      .max(100, "Password terlalu panjang"),
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "Konfirmasi password tidak sama",
+  });
+
 export const phoneSchema = z
   .string()
   .trim()

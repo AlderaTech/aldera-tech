@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MessagesSquare } from "lucide-react";
 import { FadeUp } from "@/components/shared/motion";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
 import shared from "../../../_components/studio.module.css";
 import styles from "./portfolio-detail.module.css";
 
@@ -26,7 +26,7 @@ export function PortfolioCta() {
               buatkan proposal dalam 1x24 jam.
             </p>
             <div className={styles.ctaActions}>
-              <Link href={PUBLIC_ROUTES.contact} className={shared.blueButton}>
+              <Link href={DASHBOARD_ROUTES.home} className={shared.blueButton}>
                 Konsultasi Gratis
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>

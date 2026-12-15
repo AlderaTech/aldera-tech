@@ -176,7 +176,19 @@ const clientQuickNav: QuickNavItem[] = [
   },
 ];
 
-export function CommandPalette({ role }: { role?: Role | null }) {
+export function getClientQuickNavItems(aiRelayEnabled: boolean) {
+  return clientQuickNav.filter(
+    (item) => aiRelayEnabled || item.href !== DASHBOARD_ROUTES.aiRelay
+  );
+}
+
+export function CommandPalette({
+  role,
+  aiRelayEnabled = true,
+}: {
+  role?: Role | null;
+  aiRelayEnabled?: boolean;
+}) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
@@ -209,7 +221,7 @@ export function CommandPalette({ role }: { role?: Role | null }) {
     ? adminQuickNav.filter(
         (item) => !item.permission || hasPermission(role, item.permission)
       )
-    : clientQuickNav;
+    : getClientQuickNavItems(aiRelayEnabled);
 
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>

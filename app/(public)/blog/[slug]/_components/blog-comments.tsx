@@ -2,7 +2,13 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { MessageSquare, Trash2, Send, Lock } from "lucide-react";
+import {
+  Lock,
+  MessageSquare,
+  MessageSquareQuote,
+  Send,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   createBlogCommentAction,
@@ -11,6 +17,7 @@ import {
 import { formatDate } from "@/lib/utils";
 import { AUTH_ROUTES } from "@/lib/routes";
 import type { BlogCommentItem } from "../_data/blog-detail";
+import { PublicEmptyState } from "../../../_components/public-empty-state";
 
 type BlogCommentsProps = {
   postId: string;
@@ -98,8 +105,8 @@ export function BlogComments({
     >
       <div className="mb-6 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <MessageSquare className="size-5 text-blue-600" />
-          <h2 className="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <MessageSquare className="size-5 text-[var(--home-blue)]" />
+          <h2 className="text-xl font-bold tracking-tight text-[var(--home-ink)]">
             Komentar ({comments.length})
           </h2>
         </div>
@@ -108,21 +115,21 @@ export function BlogComments({
       {/* Form Tambah Komentar / Banner Login */}
       {isAuthenticated ? (
         <form onSubmit={handleSubmit} className="mb-10">
-          <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white/70 shadow-xs focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 dark:border-zinc-800 dark:bg-zinc-900/70">
+          <div className="overflow-hidden rounded-xl border border-[var(--home-line)] bg-white/80 shadow-xs focus-within:border-[var(--home-blue)] focus-within:ring-2 focus-within:ring-blue-500/20">
             <textarea
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Tulis tanggapan atau pertanyaan Anda tentang artikel ini..."
               rows={3}
               maxLength={2000}
-              className="w-full resize-y border-0 bg-transparent p-4 text-sm text-zinc-800 placeholder-zinc-400 focus:outline-hidden dark:text-zinc-100 dark:placeholder-zinc-500"
+              className="w-full resize-y border-0 bg-transparent p-4 text-base text-[var(--home-ink)] placeholder:text-[var(--home-muted)] focus:outline-hidden"
             />
-            <div className="flex items-center justify-between border-t border-zinc-100 bg-zinc-50/50 px-4 py-2.5 dark:border-zinc-800 dark:bg-zinc-800/40">
+            <div className="flex items-center justify-between border-t border-[var(--home-line)] bg-[var(--home-soft)] px-4 py-2.5">
               <span
                 className={`text-xs ${
                   content.length > 2000
                     ? "font-semibold text-rose-500"
-                    : "text-zinc-400"
+                    : "text-[var(--home-muted)]"
                 }`}
               >
                 {content.length}/2000
@@ -130,7 +137,7 @@ export function BlogComments({
               <button
                 type="submit"
                 disabled={!isValidLength || isPending}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--home-blue)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--home-blue-hover)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Send className="size-3.5" />
                 <span>Kirim</span>
@@ -139,16 +146,16 @@ export function BlogComments({
           </div>
         </form>
       ) : (
-        <div className="mb-10 flex flex-col items-center justify-between gap-4 rounded-xl border border-dashed border-zinc-300 bg-zinc-50/70 p-6 text-center sm:flex-row sm:text-left dark:border-zinc-700 dark:bg-zinc-800/30">
+        <div className="mb-10 flex flex-col items-center justify-between gap-4 rounded-xl border border-dashed border-[var(--home-line)] bg-[var(--home-soft)] p-6 text-center sm:flex-row sm:text-left">
           <div className="flex items-center gap-3">
-            <div className="rounded-full bg-blue-100 p-2 text-blue-600 dark:bg-blue-950 dark:text-blue-400">
+            <div className="rounded-full bg-[var(--home-sky)] p-2 text-[var(--home-blue)]">
               <Lock className="size-4" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+              <p className="text-sm font-semibold text-[var(--home-ink)]">
                 Masuk untuk Berdiskusi
               </p>
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              <p className="text-sm text-[var(--home-muted)]">
                 Tulis tanggapan dan bagikan pemikiran Anda dengan komunitas
                 Aldera Tech.
               </p>
@@ -156,7 +163,7 @@ export function BlogComments({
           </div>
           <Link
             href={AUTH_ROUTES.login}
-            className="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-700"
+            className="inline-flex items-center rounded-lg bg-[var(--home-blue)] px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-[var(--home-blue-hover)]"
           >
             Masuk Sekarang
           </Link>
@@ -166,10 +173,12 @@ export function BlogComments({
       {/* Daftar Komentar */}
       <div className="space-y-4">
         {comments.length === 0 ? (
-          <div className="rounded-xl border border-zinc-200/60 bg-zinc-50/40 p-8 text-center text-xs text-zinc-500 dark:border-zinc-800/60 dark:bg-zinc-900/30 dark:text-zinc-400">
-            Belum ada komentar untuk artikel ini. Jadilah yang pertama berbagi
-            pendapat!
-          </div>
+          <PublicEmptyState
+            icon={MessageSquareQuote}
+            title="Belum ada komentar untuk artikel ini"
+            description="Jadilah yang pertama berbagi pendapat!"
+            compact
+          />
         ) : (
           comments.map((comment) => {
             const canDelete =
@@ -179,18 +188,18 @@ export function BlogComments({
             return (
               <div
                 key={comment.id}
-                className="group relative rounded-xl border border-zinc-200/80 bg-white/80 p-4 transition-all duration-200 hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900/80 dark:hover:border-zinc-700"
+                className="group relative rounded-xl border border-[var(--home-line)] bg-white/85 p-4 transition-all duration-200 hover:border-blue-300"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex size-7 items-center justify-center rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-xs font-bold text-white uppercase shadow-xs">
+                    <div className="flex size-8 items-center justify-center rounded-full bg-gradient-to-tr from-blue-600 to-indigo-500 text-xs font-bold text-white uppercase shadow-xs">
                       {comment.authorName ? comment.authorName[0] : "U"}
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-100">
+                      <span className="text-sm font-semibold text-[var(--home-ink)]">
                         {comment.authorName}
                       </span>
-                      <span className="ml-2 text-[11px] text-zinc-400">
+                      <span className="ml-2 text-xs text-[var(--home-muted)]">
                         {formatDate(comment.createdAt, {
                           day: "numeric",
                           month: "short",
@@ -206,14 +215,14 @@ export function BlogComments({
                       disabled={isPending}
                       onClick={() => handleDelete(comment.id)}
                       aria-label="Hapus komentar"
-                      className="p-1 text-zinc-400 opacity-70 transition hover:text-rose-600 hover:opacity-100 dark:text-zinc-500 dark:hover:text-rose-400"
+                      className="p-1 text-[var(--home-muted)] opacity-70 transition hover:text-rose-600 hover:opacity-100"
                     >
                       <Trash2 className="size-3.5" />
                     </button>
                   )}
                 </div>
 
-                <p className="mt-2 text-xs leading-relaxed whitespace-pre-wrap text-zinc-700 sm:text-sm dark:text-zinc-300">
+                <p className="mt-2 text-sm leading-relaxed whitespace-pre-wrap text-[var(--home-ink)]">
                   {comment.content}
                 </p>
               </div>

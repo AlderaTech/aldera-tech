@@ -7,19 +7,22 @@ import styles from "./invoices.module.css";
 export function InvoiceActions({
   invoice,
   onPay,
+  aiRelayEnabled = true,
 }: {
   invoice: ClientInvoiceItem;
   onPay: (invoice: ClientInvoiceItem) => void;
+  aiRelayEnabled?: boolean;
 }) {
   const canUpload =
     invoice.status === "SENT" ||
     invoice.status === "OVERDUE" ||
     invoice.status === "PENDING_VERIFICATION";
+  const aiRelayPaused = invoice.purpose === "AI_RELAY_TOPUP" && !aiRelayEnabled;
   const isVerification = invoice.status === "PENDING_VERIFICATION";
   const label = isVerification ? "Lihat Bukti" : "Bayar Tagihan";
   return (
     <div className={styles.actions}>
-      {canUpload && (
+      {canUpload && !aiRelayPaused && (
         <Button
           size="sm"
           variant={isVerification ? "outline" : "default"}
@@ -36,6 +39,14 @@ export function InvoiceActions({
           )}
           {label}
         </Button>
+      )}
+      {aiRelayPaused && (
+        <span
+          role="status"
+          className="self-center text-xs text-muted-foreground"
+        >
+          AI Relay dijeda
+        </span>
       )}
       <Button size="sm" variant="outline" className={styles.pdfAction} asChild>
         <a

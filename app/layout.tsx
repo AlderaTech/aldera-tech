@@ -64,7 +64,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: settings.seoDescription,
       images: [
         {
-          url: "/logo/logo-transparent.png",
+          url: "/logo/logo-mark-blue.png",
           width: 512,
           height: 512,
           alt: `${settings.brandName} Logo`,
@@ -75,11 +75,11 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: settings.brandName,
       description: settings.seoDescription,
-      images: ["/logo/logo-transparent.png"],
+      images: ["/logo/logo-mark-blue.png"],
     },
     icons: {
-      icon: "/logo/logo-transparent.png",
-      apple: "/logo/logo-transparent.png",
+      icon: "/logo/favicon.png",
+      apple: "/logo/favicon.png",
     },
     robots: {
       index: isProductionSite(appUrl),

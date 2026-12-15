@@ -85,7 +85,7 @@ export function StepProjectType({
                 </div>
               )}
               <h4 className="font-semibold text-foreground">{t.name}</h4>
-              <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+              <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
                 {t.description ||
                   "Solusi kustom dengan standar performa tinggi."}
               </p>

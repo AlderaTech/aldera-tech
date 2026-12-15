@@ -24,15 +24,9 @@ npm run dev
 
 Open http://localhost:3000.
 
-## Default Credentials (after seed)
+## Seeded Accounts
 
-| Role   | Email                   | Password |
-| ------ | ----------------------- | -------- |
-| Admin  | admin@aldera.tech       | password |
-| Admin  | gading@gmail.com        | password |
-| Client | gading-client@gmail.com | password |
-
-Override the admin credentials by setting `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env` before running `db:seed`.
+The seeder creates three admin and three client accounts with static bootstrap credentials. Each account must change its password before accessing the application. Seed runs preserve passwords that have already been changed.
 
 ## Available Scripts
 
@@ -72,7 +66,7 @@ Repositori ini menerapkan model percabangan 3-tingkat:
 
 ```
 app/
-├── (public)/             # landing pages, home, about, services, portfolio,
+├── (public)/             # landing pages, home, about, portfolio,
 │                         # pricing, testimonials, faq, blog, contact
 ├── (auth)/               # login, register
 ├── dashboard/            # client dashboard, overview, projects, invoices
@@ -116,9 +110,8 @@ prisma.config.ts          # Prisma 7 config (datasource.url lives here)
 
 ### Public
 
-- Home hero + animated sections, features, testimonials carousel, CTA
+- Home hero + animated sections, services (Keahlian studio), features, testimonials carousel, CTA
 - About with story, values, tech stack
-- Services grid (6 services)
 - Pricing (3 tiers) with FAQ accordion
 - Portfolio + detailed Case Studies
 - Testimonials grid

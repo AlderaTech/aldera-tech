@@ -55,4 +55,32 @@ describe("Proof upload ownership", () => {
       if (!result.ok) expect(result.status).toBe(400);
     }
   });
+
+  it("rejects top-up proof uploads while AI Relay is paused", async () => {
+    const availability = await queryRouter<{ enabled: boolean }>(
+      "SELECT enabled FROM service_availability WHERE service = 'ai_router'"
+    );
+    await queryRouter(
+      "UPDATE service_availability SET enabled = false WHERE service = 'ai_router'"
+    );
+    try {
+      const data = new FormData();
+      data.set("topupId", "123");
+      const result = await authorizeUpload(data, {
+        id: "relay-client",
+        roles: ["CLIENT"],
+      });
+
+      expect(result).toEqual({
+        ok: false,
+        status: 503,
+        error: "Layanan AI Relay sedang dijeda atau tidak tersedia.",
+      });
+    } finally {
+      await queryRouter(
+        "UPDATE service_availability SET enabled = $1 WHERE service = 'ai_router'",
+        [availability.rows[0]?.enabled ?? true]
+      );
+    }
+  });
 });

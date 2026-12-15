@@ -86,37 +86,11 @@
 .visionCopy {
   position: relative;
   z-index: 1;
-  isolation: isolate;
   display: flex;
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem;
-  overflow: hidden;
-  padding: clamp(1.25rem, 2.8vw, 2rem);
-  border: 1px solid color-mix(in srgb, var(--home-blue) 14%, var(--home-line));
-  border-radius: 1.5rem;
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--home-paper) 82%, transparent),
-    color-mix(in srgb, var(--home-sky) 52%, transparent)
-  );
-  box-shadow: 0 14px 32px color-mix(in srgb, var(--home-ink) 5%, transparent);
-}
-.visionCopy::before {
-  position: absolute;
-  z-index: -1;
-  top: -4rem;
-  right: -4rem;
-  width: 11rem;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--home-blue) 10%, transparent);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 1rem color-mix(in srgb, var(--home-blue) 2%, transparent),
-    0 0 0 2rem color-mix(in srgb, var(--home-blue) 1.5%, transparent);
-  content: "";
-  pointer-events: none;
 }
 .visionTop {
   display: flex;
@@ -136,9 +110,9 @@
   color: var(--home-paper);
 }
 .visionTop h3 {
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 .visionText {
@@ -171,7 +145,7 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--home-paper) 58%, transparent);
   color: var(--home-ink);
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   line-height: 1.5;
 }
 .principles > span::before {
@@ -198,7 +172,7 @@
   color: var(--home-blue);
 }
 .missionsHeading h3 {
-  font-size: 0.75rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -210,7 +184,7 @@
 }
 .missionCount {
   color: var(--home-muted);
-  font-size: 0.6875rem;
+  font-size: var(--public-type-meta, 0.75rem);
   white-space: nowrap;
 }
 .missionsGrid {
@@ -325,11 +299,11 @@
     border-radius: 0.75rem;
   }
   .step {
-    font-size: 0.75rem;
+    font-size: var(--public-type-meta, 0.75rem);
     color: var(--home-blue);
   }
   .missionCard h4 {
-    font-size: 1rem;
+    font-size: var(--public-type-body, 1rem);
   }
   .missionCard p {
     grid-column: 2;
@@ -355,7 +329,7 @@
     gap: 0.75rem;
   }
   .missionCount {
-    font-size: 0.625rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .missionCard {
     padding: 1.25rem;

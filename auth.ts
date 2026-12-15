@@ -15,6 +15,7 @@ import {
   setAuthHandler,
   type ExplicitSession,
 } from "@/lib/permissions";
+import { AUTH_ROUTES } from "@/lib/routes";
 
 /**
  * Extend the session type with our custom fields (roles, role, id).
@@ -25,6 +26,7 @@ declare module "next-auth" {
       id: string;
       role: Role;
       roles: Role[];
+      mustChangePassword: boolean;
     } & DefaultSession["user"];
   }
 
@@ -32,6 +34,7 @@ declare module "next-auth" {
     role: Role;
     roles: Role[];
     securityVersion?: number;
+    mustChangePassword?: boolean;
   }
 }
 
@@ -76,6 +79,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             phoneVerified: true,
             invitedAt: true,
             securityVersion: true,
+            mustChangePassword: true,
           },
         });
 
@@ -95,6 +99,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           roles: user.roles,
           image: user.avatar ?? null,
           securityVersion: user.securityVersion,
+          mustChangePassword: user.mustChangePassword,
         };
       },
     }),
@@ -105,12 +110,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         id: string;
         role: Role;
         roles: Role[];
+        mustChangePassword: boolean;
       };
       if (user) {
         appToken.id = user.id as string;
         appToken.roles = user.roles ?? ["CLIENT"];
         appToken.role = user.role ?? getPrimaryRole(appToken.roles);
         appToken.securityVersion = user.securityVersion ?? 0;
+        appToken.mustChangePassword = user.mustChangePassword ?? false;
         return appToken;
       }
       return refreshSessionToken(appToken);
@@ -120,11 +127,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         id?: string;
         role?: Role;
         roles?: Role[];
+        mustChangePassword?: boolean;
       };
       if (token && session.user) {
         session.user.id = appToken.id ?? "";
         session.user.roles = appToken.roles ?? ["CLIENT"];
         session.user.role = appToken.role ?? getPrimaryRole(session.user.roles);
+        session.user.mustChangePassword = appToken.mustChangePassword ?? false;
       }
       return session;
     },
@@ -138,6 +147,30 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const isAdminRoute = pathname.startsWith("/admin");
       const isAuthRoute =
         pathname.startsWith("/login") || pathname.startsWith("/register");
+
+      if (
+        auth?.user?.mustChangePassword &&
+        pathname !== AUTH_ROUTES.forcePasswordChange &&
+        pathname !== AUTH_ROUTES.forgotPassword &&
+        !pathname.startsWith("/reset-password") &&
+        !pathname.startsWith("/api/auth")
+      ) {
+        if (pathname.startsWith("/api/")) {
+          return Response.json(
+            { error: "Password harus diganti sebelum menggunakan aplikasi." },
+            { status: 403 }
+          );
+        }
+        const destination = new URL(
+          AUTH_ROUTES.forcePasswordChange,
+          request.nextUrl
+        );
+        destination.searchParams.set(
+          "callbackUrl",
+          `${pathname}${request.nextUrl.search}`
+        );
+        return Response.redirect(destination);
+      }
 
       const userIsStaff = isStaff(roles);
 

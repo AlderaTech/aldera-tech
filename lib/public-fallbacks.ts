@@ -9,6 +9,7 @@ export type PublicCaseStudy = {
   solution: string;
   result: string;
   featuredImage: string | null;
+  projectUrl: string | null;
   techStack: string[];
   published: boolean;
   order: number;
@@ -40,9 +41,10 @@ export type PublicBlogPost = {
 };
 
 const caseStudyImages: Record<string, string> = {
-  "technova-b2b-platform": "/images/portfolio/technova-b2b-platform.webp",
-  "kopi-kita-ecommerce": "/images/portfolio/kopi-kita-ecommerce.webp",
-  "finsmart-mobile-app": "/images/portfolio/finsmart-mobile-app.webp",
+  "ruang-tenang-refleksi-mahasiswa": "/images/portfolio/ruang-tenang.webp",
+  "guardian-lab-keamanan-digital": "/images/portfolio/guardian-lab.webp",
+  "satu-platform-kolaborasi-mahasiswa": "/images/portfolio/satu-platform.webp",
+  "ciks-coffee-point-of-sales": "/images/portfolio/ciks-coffee-point-of-sales.webp",
 };
 const blogImages: Record<string, string> = {
   "kenapa-bisnis-anda-butuh-website-modern":
@@ -53,13 +55,19 @@ const blogImages: Record<string, string> = {
 };
 // Image mappings only: publication, text and pagination always come from the database.
 export function resolveCaseStudyImage(slug: string, image: string | null) {
-  if (image && image !== "/logo/logo-transparent.png") return image;
+  if (
+    image &&
+    image !== "/logo/logo-transparent.png" &&
+    image !== "/logo/logo-mark-blue.png"
+  )
+    return image;
   return caseStudyImages[slug] ?? image;
 }
 export function resolveBlogPostImage(slug: string, image: string | null) {
   if (
     image &&
     image !== "/logo/logo-transparent.png" &&
+    image !== "/logo/logo-mark-blue.png" &&
     !image.startsWith("/images/portfolio/")
   )
     return image;

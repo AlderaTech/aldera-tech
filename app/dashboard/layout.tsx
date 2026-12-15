@@ -2,8 +2,9 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { DashboardSidebar } from "@/components/dashboard/sidebar";
-import { clientNavConfig } from "@/lib/dashboard-nav";
+import { getClientNavConfig } from "@/lib/dashboard-nav";
 import { AUTH_ROUTES, DASHBOARD_ROUTES } from "@/lib/routes";
+import { isServiceAvailable } from "@/lib/service-availability";
 import { OverviewShell } from "./_components/overview-shell";
 
 export default async function DashboardLayout({
@@ -14,6 +15,10 @@ export default async function DashboardLayout({
   const session = await auth();
   if (!session?.user)
     redirect(AUTH_ROUTES.loginWithCallback(DASHBOARD_ROUTES.home));
+
+  const clientNavConfig = getClientNavConfig(
+    await isServiceAvailable("ai_router")
+  );
 
   return (
     <OverviewShell>

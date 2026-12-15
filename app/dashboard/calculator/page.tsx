@@ -47,7 +47,7 @@ export default async function DashboardCalculatorPage() {
       <CalculatorWizard
         data={calculatorData}
         isAuthenticated={true}
-        whatsappNumber={siteSettings.whatsapp}
+        whatsappNumber={siteSettings.phone}
         appearance="dashboard"
       />
     </div>

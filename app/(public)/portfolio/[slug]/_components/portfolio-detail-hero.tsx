@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Building2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Building2 } from "lucide-react";
 import { FadeUp } from "@/components/shared/motion";
 import { PUBLIC_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -30,6 +30,17 @@ export function PortfolioDetailHero({
             <span className={styles.industry}>{item.industry}</span>
             <h1 id="case-study-heading">{item.title}</h1>
             <p className={styles.summary}>{item.summary}</p>
+            {item.projectUrl && (
+              <a
+                href={item.projectUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(shared.blueButton, styles.projectLink)}
+              >
+                Kunjungi proyek
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            )}
             <div className={styles.clientInfo}>
               <span className={styles.clientIcon} aria-hidden="true">
                 <Building2 className="size-5" strokeWidth={1.5} />

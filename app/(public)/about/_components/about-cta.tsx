@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, MessagesSquare } from "lucide-react";
 import { FadeUp } from "@/components/shared/motion";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES } from "@/lib/routes";
 import shared from "../../_components/studio.module.css";
 import styles from "./about.module.css";
 
@@ -37,7 +37,7 @@ export function AboutCta() {
                 01
               </span>
             </div>
-            <Link href={PUBLIC_ROUTES.contact} className={shared.outlineLink}>
+            <Link href={DASHBOARD_ROUTES.home} className={shared.outlineLink}>
               Konsultasi Gratis{" "}
               <ArrowUpRight className="size-4" aria-hidden="true" />
             </Link>

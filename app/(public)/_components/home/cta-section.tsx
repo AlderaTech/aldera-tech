@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { FadeUp } from "@/components/shared/motion";
-import { PUBLIC_ROUTES } from "@/lib/routes";
+import { DASHBOARD_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
 import { TechGlobe } from "./tech-globe";
 import shared from "../studio.module.css";
 import styles from "./consultation-banner.module.css";
@@ -26,7 +26,7 @@ export function CtaSection() {
               dan timeline produk Anda bersama tim engineering kami.
             </p>
             <div className={styles.actions}>
-              <Link href={PUBLIC_ROUTES.contact} className={shared.blueButton}>
+              <Link href={DASHBOARD_ROUTES.home} className={shared.blueButton}>
                 Diskusikan Proyek Anda{" "}
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>

@@ -66,7 +66,7 @@
   border-radius: 0.5rem;
   background: color-mix(in srgb, var(--home-paper) 65%, transparent);
   color: var(--home-ink);
-  font-size: 0.7rem;
+  font-size: var(--public-type-meta, 0.75rem);
   font-weight: 600;
   font-family: var(--font-geist-mono), monospace;
 }
@@ -93,7 +93,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   color: var(--home-muted);
   font-family: var(--font-geist-mono), monospace;
 }
@@ -108,7 +108,7 @@
   border-radius: 9999px;
   background: color-mix(in srgb, var(--home-paper) 75%, transparent);
   color: var(--home-blue-hover);
-  font-size: 0.7rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -182,7 +182,7 @@
   font-family:
     var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, monospace;
-  font-size: 0.775rem;
+  font-size: var(--public-type-secondary, 0.875rem);
   line-height: 1.95;
 }
 
@@ -278,7 +278,7 @@
   background: color-mix(in srgb, var(--home-paper) 28%, transparent);
   border-top: 1px solid var(--code-divider);
   font-family: var(--font-geist-mono), monospace;
-  font-size: 0.625rem;
+  font-size: var(--public-type-meta, 0.75rem);
   color: var(--home-muted);
 }
 
@@ -325,7 +325,7 @@
   }
   .canvas {
     padding: 1rem;
-    font-size: 0.7rem;
+    font-size: var(--public-type-meta, 0.75rem);
   }
   .codeBlock {
     gap: 0.75rem;
