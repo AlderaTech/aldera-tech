@@ -97,7 +97,7 @@ async function main() {
   // ----------------------------------------------------------------
   // 2. Client Users (CLIENT)
   // ----------------------------------------------------------------
-  const clientGading = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: "gading-client@gmail.com" },
     update: {
       name: "Gading",
@@ -118,7 +118,7 @@ async function main() {
     },
   });
 
-  const clientDery = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: "dery-client@gmail.com" },
     update: {
       name: "Dery",
@@ -139,7 +139,7 @@ async function main() {
     },
   });
 
-  const clientRafli = await prisma.user.upsert({
+  await prisma.user.upsert({
     where: { email: "rafli-client@gmail.com" },
     update: {
       name: "Rafli",
@@ -160,12 +160,7 @@ async function main() {
     },
   });
 
-  const admin = staffGading;
-  const client1 = clientGading;
-  const client2 = clientDery;
-  const client3 = clientRafli;
-
-  console.log("✔ Users seeded");
+  console.log("✔ Six static accounts seeded");
 
   // ----------------------------------------------------------------
   // Public website settings + pricing
@@ -580,239 +575,6 @@ async function main() {
   console.log("✔ Public settings and pricing seeded");
 
   // ----------------------------------------------------------------
-  // Projects + Milestones + Activity Logs
-  await prisma.activityLog.deleteMany();
-  await prisma.task.deleteMany();
-  await prisma.milestone.deleteMany();
-  await prisma.invoiceItem.deleteMany();
-  await prisma.invoice.deleteMany();
-  await prisma.project.deleteMany();
-
-  const project1 = await prisma.project.create({
-    data: {
-      title: "Website E-Commerce Kopi Kenangan",
-      description:
-        "Platform e-commerce lengkap untuk Kopi Kenangan Nusantara dengan integrasi pembayaran, manajemen inventory, dan dashboard admin.",
-      status: "IN_PROGRESS",
-      progress: 65,
-      clientId: client1.id,
-      deadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-      budget: "25000000",
-      milestones: {
-        create: [
-          {
-            title: "Discovery & Wireframing",
-            description: "Riset kebutuhan, persona, dan wireframe awal.",
-            status: "COMPLETED",
-            order: 1,
-            dueDate: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000),
-            completedAt: new Date(Date.now() - 22 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "UI/UX Design",
-            description:
-              "Desain high-fidelity di Figma, siap untuk development.",
-            status: "COMPLETED",
-            order: 2,
-            dueDate: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000),
-            completedAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Frontend Development",
-            description: "Implementasi halaman storefront dan product detail.",
-            status: "IN_PROGRESS",
-            order: 3,
-            dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Backend + Payment",
-            description: "API, integrasi Midtrans, dan order management.",
-            status: "PENDING",
-            order: 4,
-            dueDate: new Date(Date.now() + 20 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "QA & Launch",
-            description: "Testing, staging, deployment produksi.",
-            status: "PENDING",
-            order: 5,
-            dueDate: new Date(Date.now() + 28 * 24 * 60 * 60 * 1000),
-          },
-        ],
-      },
-    },
-  });
-
-  const project2 = await prisma.project.create({
-    data: {
-      title: "Mobile App Batik Nusantara",
-      description:
-        "Aplikasi mobile iOS & Android untuk showcase dan penjualan batik dengan fitur AR preview.",
-      status: "PENDING",
-      progress: 10,
-      clientId: client2.id,
-      deadline: new Date(Date.now() + 60 * 24 * 60 * 60 * 1000),
-      budget: "45000000",
-      milestones: {
-        create: [
-          {
-            title: "Riset & Prototype",
-            description: "Riset user, prototype interaktif, validasi konsep.",
-            status: "IN_PROGRESS",
-            order: 1,
-            dueDate: new Date(Date.now() + 10 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Desain Visual",
-            status: "PENDING",
-            order: 2,
-            dueDate: new Date(Date.now() + 25 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Development",
-            status: "PENDING",
-            order: 3,
-            dueDate: new Date(Date.now() + 50 * 24 * 60 * 60 * 1000),
-          },
-        ],
-      },
-    },
-  });
-
-  const project3 = await prisma.project.create({
-    data: {
-      title: "SaaS Dashboard & Analytics ERP",
-      description:
-        "Platform dashboard analitik dan manajemen operasional multi-cabang terintegrasi dengan laporan real-time dan export PDF otomatis.",
-      status: "IN_PROGRESS",
-      progress: 75,
-      clientId: client3.id,
-      deadline: new Date(Date.now() + 25 * 24 * 60 * 60 * 1000),
-      budget: "38500000",
-      milestones: {
-        create: [
-          {
-            title: "Discovery & Perancangan Arsitektur",
-            description:
-              "Riset kebutuhan, spesifikasi teknis, skema database, dan diagram arsitektur sistem.",
-            status: "COMPLETED",
-            order: 1,
-            dueDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
-            completedAt: new Date(Date.now() - 28 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Desain UI/UX & Design System",
-            description:
-              "Wireframing, prototyping di Figma, design system, dan usability testing antarmuka.",
-            status: "COMPLETED",
-            order: 2,
-            dueDate: new Date(Date.now() - 18 * 24 * 60 * 60 * 1000),
-            completedAt: new Date(Date.now() - 17 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Frontend & Integrasi Dashboard Analytics",
-            description:
-              "Implementasi chart visualisasi data real-time, filter tanggal, dan komponen interaktif.",
-            status: "COMPLETED",
-            order: 3,
-            dueDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-            completedAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Integrasi Pembayaran & Export Laporan PDF",
-            description:
-              "Payment gateway otomatis, background processing penjadwalan, dan generator PDF laporan bulanan.",
-            status: "IN_PROGRESS",
-            order: 4,
-            dueDate: new Date(Date.now() + 12 * 24 * 60 * 60 * 1000),
-          },
-          {
-            title: "Uji Keamanan & Peluncuran Produksi",
-            description:
-              "Security audit, stress test performa tinggi, staging deployment, dan migrasi DNS produksi.",
-            status: "PENDING",
-            order: 5,
-            dueDate: new Date(Date.now() + 25 * 24 * 60 * 60 * 1000),
-          },
-        ],
-      },
-    },
-  });
-
-  // Activity logs for project1 and project3
-  await prisma.activityLog.createMany({
-    data: [
-      {
-        projectId: project1.id,
-        userId: admin.id,
-        action: "PROJECT_CREATED",
-        description: "Proyek dibuat dan client di-assign.",
-      },
-      {
-        projectId: project1.id,
-        userId: admin.id,
-        action: "MILESTONE_COMPLETED",
-        description: "Milestone 'Discovery & Wireframing' selesai.",
-      },
-      {
-        projectId: project1.id,
-        userId: admin.id,
-        action: "MILESTONE_COMPLETED",
-        description: "Milestone 'UI/UX Design' selesai.",
-      },
-      {
-        projectId: project1.id,
-        userId: admin.id,
-        action: "PROGRESS_UPDATED",
-        description: "Progress diperbarui menjadi 65%.",
-      },
-      {
-        projectId: project1.id,
-        userId: admin.id,
-        action: "NOTE_ADDED",
-        description:
-          "Integrasi Midtrans terkonfirmasi, menunggu approval API key.",
-      },
-      {
-        projectId: project3.id,
-        userId: admin.id,
-        action: "PROJECT_CREATED",
-        description: "Proyek dibuat dan client di-assign.",
-      },
-      {
-        projectId: project3.id,
-        userId: admin.id,
-        action: "MILESTONE_COMPLETED",
-        description:
-          "Milestone 'Discovery & Perancangan Arsitektur' berhasil diselesaikan.",
-      },
-      {
-        projectId: project3.id,
-        userId: admin.id,
-        action: "MILESTONE_COMPLETED",
-        description:
-          "Milestone 'Desain UI/UX & Design System' disetujui oleh client.",
-      },
-      {
-        projectId: project3.id,
-        userId: admin.id,
-        action: "MILESTONE_COMPLETED",
-        description:
-          "Milestone 'Frontend & Integrasi Dashboard Analytics' selesai dikembangkan.",
-      },
-      {
-        projectId: project3.id,
-        userId: admin.id,
-        action: "PROGRESS_UPDATED",
-        description:
-          "Progress proyek diperbarui menjadi 75% sesuai pencapaian sprint 3.",
-      },
-    ],
-  });
-
-  console.log("✔ Projects + milestones + activity logs seeded");
-
-  // ----------------------------------------------------------------
   // Blog Categories + Posts
   // ----------------------------------------------------------------
   const catDev = await prisma.blogCategory.upsert({
@@ -992,82 +754,13 @@ const requestHeaders = await headers();</code></pre>
       },
       create: {
         ...post,
-        authorId: admin.id,
+        authorId: staffGading.id,
         publishedAt: new Date(),
       },
     });
   }
 
   console.log("✔ Blog posts seeded");
-
-  // ----------------------------------------------------------------
-  // Testimonials
-  // ----------------------------------------------------------------
-  // Add initial homepage content only on an empty table so seed reruns
-  // preserve testimonials curated by admins.
-  const testimonialCount = await prisma.testimonial.count();
-  if (testimonialCount === 0) {
-    await prisma.testimonial.createMany({
-      data: [
-        {
-          clientName: "Andi Wijaya",
-          clientRole: "CEO, PT Finansial Nusantara",
-          content:
-            "Aldera Tech benar-benar mengerti visi bisnis kami. Dashboard dan arsitektur AI Relay yang mereka rancang memangkas latensi sistem hingga 40% dan membuat kontrol anggaran API menjadi sangat transparan.",
-          rating: 5,
-          published: true,
-          order: 1,
-        },
-        {
-          clientName: "Linda Kusuma",
-          clientRole: "Head of Product, RetailGo",
-          content:
-            "Tim yang sangat profesional, responsif, dan terorganisir. Dari fase discovery hingga launching mobile app di App Store & Play Store, semuanya on time dan on budget.",
-          rating: 5,
-          published: true,
-          order: 2,
-        },
-        {
-          clientName: "Ridho Pratama",
-          clientRole: "VP of Engineering, Logistics Pro",
-          content:
-            "Kualitas arsitektur cloud dan pipeline CI/CD yang dibangun Aldera Tech sangat solid. Downtime sistem kami terpangkas drastis dan skalabilitas traffic peak season aman terkendali.",
-          rating: 5,
-          published: true,
-          order: 3,
-        },
-        {
-          clientName: "Maya Lestari",
-          clientRole: "Marketing Director, Kopi Kita",
-          content:
-            "Mereka bukan sekadar ngoding, melainkan partner strategis. Storefront baru kami meningkatkan conversion rate hingga 2.5x lipat dalam kurun waktu tiga bulan pertama.",
-          rating: 5,
-          published: true,
-          order: 4,
-        },
-        {
-          clientName: "Bambang Sudiro",
-          clientRole: "CTO, Medika Digital Solusi",
-          content:
-            "Implementasi sistem keamanan data pasien dan audit trail sesuai standar kepatuhan regulasi diselesaikan dengan cermat dan tepat waktu. Kerja sama yang luar biasa.",
-          rating: 5,
-          published: true,
-          order: 5,
-        },
-        {
-          clientName: "Jessica Tan",
-          clientRole: "Founder, EduKits EdTech",
-          content:
-            "Design system di Figma sangat konsisten dan langsung match dengan kode komponen frontend. Sangat mempercepat tim internal kami saat merilis modul pembelajaran baru.",
-          rating: 5,
-          published: true,
-          order: 6,
-        },
-      ],
-    });
-  }
-
-  console.log("✔ Testimonials seeded");
 
   // ----------------------------------------------------------------
   // Case Studies
@@ -1155,6 +848,44 @@ const requestHeaders = await headers();</code></pre>
       published: true,
       order: 4,
     },
+    {
+      slug: "vector-pemantauan-sawah",
+      title: "Vector: Platform Pemantauan Sawah",
+      client: "Vector",
+      industry: "AgriTech & Pertanian",
+      summary:
+        "Platform pemantauan sawah yang membantu pengguna mencatat gejala padi, menandai lokasi, dan mengikuti temuan yang telah diperiksa penyuluh di Karawang.",
+      challenge:
+        "Pengamatan sawah perlu menghubungkan gejala tanaman dengan lokasi dan tindak lanjut lapangan agar temuan dapat diperiksa bersama penyuluh.",
+      solution:
+        "Menyajikan alur untuk mencatat gejala padi, menandai lokasi temuan, dan mengikuti hasil pemeriksaan penyuluh melalui pengalaman web yang mudah dijelajahi.",
+      result:
+        "Satu alur produk memperlihatkan perjalanan dari pengamatan sawah hingga pencatatan lokasi dan temuan penyuluh, tanpa mengandalkan klaim hasil panen yang tidak dipublikasikan.",
+      featuredImage: "/images/portfolio/vector-agriculture.webp",
+      projectUrl: "http://vector.alfian-gading.my.id",
+      techStack: ["Next.js"],
+      published: true,
+      order: 5,
+    },
+    {
+      slug: "medisna-aplikasi-manajemen-kesehatan",
+      title: "Medisna: Aplikasi Manajemen Kesehatan",
+      client: "Medisna",
+      industry: "HealthTech & Kesehatan Personal",
+      summary:
+        "Aplikasi mobile untuk pengelolaan pengobatan, pengukuran kesehatan, dan aktivitas fisik dengan dukungan backend Supabase.",
+      challenge:
+        "Pengguna membutuhkan satu aplikasi mobile untuk mengelola pengobatan, mencatat pengukuran kesehatan, dan mendukung aktivitas fisik.",
+      solution:
+        "Mengembangkan aplikasi Flutter yang menyatukan pengelolaan pengobatan, pencatatan kesehatan, dan aktivitas fisik dengan Supabase sebagai layanan backend.",
+      result:
+        "Aplikasi menghimpun kebutuhan terkait pengobatan, pengukuran kesehatan, dan aktivitas fisik dalam satu pengalaman mobile; repositori menyediakan kode sumber dan panduan menjalankan proyek.",
+      featuredImage: "/images/portfolio/medisna-mobile-health.webp",
+      projectUrl: "https://github.com/AlderaTech/medisna",
+      techStack: ["Flutter", "Dart", "Supabase"],
+      published: true,
+      order: 6,
+    },
   ];
 
   await prisma.caseStudy.deleteMany({
@@ -1180,174 +911,6 @@ const requestHeaders = await headers();</code></pre>
   console.log("✔ Case studies seeded");
 
   // ----------------------------------------------------------------
-  // Invoices
-  // ----------------------------------------------------------------
-  const year = new Date().getFullYear();
-
-  // Paid invoice
-  await prisma.invoice.create({
-    data: {
-      number: `INV-${year}-0001`,
-      status: "PAID",
-      issueDate: new Date(Date.now() - 35 * 24 * 60 * 60 * 1000),
-      dueDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-      paidAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-      subtotal: "12500000",
-      taxRate: "11",
-      taxAmount: "1375000",
-      total: "13875000",
-      currency: "IDR",
-      clientId: client1.id,
-      projectId: project1.id,
-      notes: "Pembayaran termin 1, Discovery + Design.",
-      items: {
-        create: [
-          {
-            description: "Discovery & Wireframing",
-            quantity: "1",
-            price: "5000000",
-            total: "5000000",
-            order: 1,
-          },
-          {
-            description: "UI/UX Design (10 halaman)",
-            quantity: "10",
-            price: "750000",
-            total: "7500000",
-            order: 2,
-          },
-        ],
-      },
-    },
-  });
-
-  // Sent invoice
-  await prisma.invoice.create({
-    data: {
-      number: `INV-${year}-0002`,
-      status: "SENT",
-      issueDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-      dueDate: new Date(Date.now() + 11 * 24 * 60 * 60 * 1000),
-      subtotal: "8000000",
-      taxRate: "11",
-      taxAmount: "880000",
-      total: "8880000",
-      currency: "IDR",
-      clientId: client1.id,
-      projectId: project1.id,
-      notes: "Pembayaran termin 2, Frontend development.",
-      items: {
-        create: [
-          {
-            description: "Frontend Development (milestone 3)",
-            quantity: "1",
-            price: "8000000",
-            total: "8000000",
-            order: 1,
-          },
-        ],
-      },
-    },
-  });
-
-  // Draft invoice for client2
-  await prisma.invoice.create({
-    data: {
-      number: `INV-${year}-0003`,
-      status: "DRAFT",
-      issueDate: new Date(),
-      dueDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000),
-      subtotal: "7500000",
-      taxRate: "11",
-      taxAmount: "825000",
-      total: "8325000",
-      currency: "IDR",
-      clientId: client2.id,
-      projectId: project2.id,
-      notes: "Pembayaran awal, Riset & Prototype.",
-      items: {
-        create: [
-          {
-            description: "User Research & Prototype",
-            quantity: "1",
-            price: "7500000",
-            total: "7500000",
-            order: 1,
-          },
-        ],
-      },
-    },
-  });
-
-  // Invoices for client3 (project3)
-  await prisma.invoice.create({
-    data: {
-      number: `INV-${year}-0004`,
-      status: "PAID",
-      issueDate: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000),
-      dueDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
-      paidAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
-      subtotal: "19250000",
-      taxRate: "11",
-      taxAmount: "2117500",
-      total: "21367500",
-      currency: "IDR",
-      clientId: client3.id,
-      projectId: project3.id,
-      notes: "Pembayaran termin 1 (50%), Discovery, Arsitektur & UI/UX Design.",
-      items: {
-        create: [
-          {
-            description: "Discovery & Perancangan Arsitektur",
-            quantity: "1",
-            price: "8250000",
-            total: "8250000",
-            order: 1,
-          },
-          {
-            description: "Desain UI/UX & Design System",
-            quantity: "1",
-            price: "11000000",
-            total: "11000000",
-            order: 2,
-          },
-        ],
-      },
-    },
-  });
-
-  await prisma.invoice.create({
-    data: {
-      number: `INV-${year}-0005`,
-      status: "SENT",
-      issueDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
-      dueDate: new Date(Date.now() + 11 * 24 * 60 * 60 * 1000),
-      subtotal: "9625000",
-      taxRate: "11",
-      taxAmount: "1058750",
-      total: "10683750",
-      currency: "IDR",
-      clientId: client3.id,
-      projectId: project3.id,
-      notes:
-        "Pembayaran termin 2 (25%), Frontend & Integrasi Dashboard Analytics.",
-      items: {
-        create: [
-          {
-            description:
-              "Frontend & Integrasi Dashboard Analytics (Milestone 3)",
-            quantity: "1",
-            price: "9625000",
-            total: "9625000",
-            order: 1,
-          },
-        ],
-      },
-    },
-  });
-
-  console.log("✔ Invoices seeded");
-
   // --- Calculator Config & Data ---
   await prisma.calculatorConfig.upsert({
     where: { id: "calculator" },

@@ -44,7 +44,11 @@ const caseStudyImages: Record<string, string> = {
   "ruang-tenang-refleksi-mahasiswa": "/images/portfolio/ruang-tenang.webp",
   "guardian-lab-keamanan-digital": "/images/portfolio/guardian-lab.webp",
   "satu-platform-kolaborasi-mahasiswa": "/images/portfolio/satu-platform.webp",
-  "ciks-coffee-point-of-sales": "/images/portfolio/ciks-coffee-point-of-sales.webp",
+  "ciks-coffee-point-of-sales":
+    "/images/portfolio/ciks-coffee-point-of-sales.webp",
+  "vector-pemantauan-sawah": "/images/portfolio/vector-agriculture.webp",
+  "medisna-aplikasi-manajemen-kesehatan":
+    "/images/portfolio/medisna-mobile-health.webp",
 };
 const blogImages: Record<string, string> = {
   "kenapa-bisnis-anda-butuh-website-modern":
