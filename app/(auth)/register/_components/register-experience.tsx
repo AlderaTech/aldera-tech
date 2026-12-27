@@ -52,6 +52,7 @@ export function RegisterExperience({ children }: RegisterExperienceProps) {
         </aside>
 
         <section
+          data-auth-panel="centered"
           className={cn(authStyles.formPanel, authStyles.centeredFormPanel)}
           aria-labelledby="register-title"
         >

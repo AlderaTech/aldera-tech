@@ -38,7 +38,7 @@ describe("/register page", () => {
     );
     expect(html).not.toContain("Kembali ke Beranda");
     expect(html).not.toContain("bg-white ring-1");
-    expect(html).toContain("centeredFormPanel");
+    expect(html).toContain('data-auth-panel="centered"');
     expect(html).toContain("Buat akun Aldera Tech");
   });
 });

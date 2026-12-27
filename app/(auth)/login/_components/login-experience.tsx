@@ -45,6 +45,7 @@ export function LoginExperience({ children }: LoginExperienceProps) {
         </aside>
 
         <section
+          data-auth-panel="centered"
           className={cn(styles.formPanel, styles.centeredFormPanel)}
           aria-labelledby="login-title"
         >
