@@ -45,16 +45,3 @@ export async function getPortfolioItem(slug: string) {
     return item;
   }, null);
 }
-
-export async function getPortfolioStaticParams() {
-  const items = await safeDb(
-    async () =>
-      prisma.caseStudy.findMany({
-        where: { published: true },
-        select: { slug: true },
-      }),
-    []
-  );
-  const slugs = new Set([...items.map((item) => item.slug)]);
-  return [...slugs].map((slug) => ({ slug }));
-}
