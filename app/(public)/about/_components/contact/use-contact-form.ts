@@ -7,6 +7,7 @@ import {
   submitContactMessage,
   type ContactActionState,
 } from "@/lib/actions/contact";
+import { resolveToolSource } from "@/app/(public)/tools/_data/tool-attribution";
 
 const initialState: ContactActionState = { ok: false };
 
@@ -14,6 +15,7 @@ export function useContactForm() {
   const searchParams = useSearchParams();
   const prefilledService = searchParams.get("service");
   const prefilledPlan = searchParams.get("plan");
+  const toolSource = resolveToolSource(searchParams.get("source"));
   const [state, setState] = useState<ContactActionState>(initialState);
   const [isPending, startTransition] = useTransition();
   const [submitted, setSubmitted] = useState(false);
@@ -23,7 +25,7 @@ export function useContactForm() {
     ? `Tertarik dengan layanan: ${prefilledService}`
     : prefilledPlan
       ? `Tertarik dengan paket: ${prefilledPlan}`
-      : "";
+      : (toolSource?.contactSubject ?? "");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -62,6 +64,7 @@ export function useContactForm() {
     isPending,
     submitted,
     prefilledSubject,
+    toolSource,
     handleSubmit,
     resetForm,
   };

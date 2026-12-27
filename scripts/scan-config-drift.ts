@@ -123,9 +123,17 @@ function parseArgs(): {
     }
   }
 
-  // Resolve aldera.env.j2
+  // Resolve aldera-tech .env.j2 template
   const templateCandidates = [
     templateArg,
+    resolve(
+      process.cwd(),
+      ".server-infra/projects/alderatech/apps/aldera-tech/.env.j2"
+    ),
+    resolve(
+      process.cwd(),
+      "../server-infra-with-ansible/projects/alderatech/apps/aldera-tech/.env.j2"
+    ),
     resolve(
       process.cwd(),
       "../server-infra-with-ansible/roles/applications/portfolio-apps/templates/aldera.env.j2"

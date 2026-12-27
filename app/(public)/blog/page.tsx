@@ -5,6 +5,7 @@ import { BlogGrid } from "./_components/blog-grid";
 import { BlogHero } from "./_components/blog-hero";
 import { BlogPagination } from "./_components/blog-pagination";
 import { BlogSearch } from "./_components/blog-search";
+import { BlogToolsCallout } from "./_components/blog-tools-callout";
 import { CategoryFilter } from "./_components/category-filter";
 import { getBlogCategories, getBlogList } from "./_data/blog-list";
 import { filterBlogResults } from "./_utils/filter-blog-results";
@@ -71,6 +72,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
               q={q}
             />
           )}
+          <BlogToolsCallout />
         </div>
       </section>
     </div>

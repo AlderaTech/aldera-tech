@@ -32,6 +32,23 @@ export const PUBLIC_ROUTES = {
   },
   portfolioDetail: (slug: string) => `/portfolio/${slug}`,
   aiRelay: "/ai-relay",
+  tools: "/tools",
+  toolDetail: (slug: string) => `/tools/${slug}`,
+  toolsWithParams: (params: { category?: string; q?: string }) => {
+    const sp = new URLSearchParams();
+    if (params.category && params.category !== "all") {
+      sp.set("category", params.category);
+    }
+    if (params.q && params.q.trim()) {
+      sp.set("q", params.q.trim());
+    }
+    const qs = sp.toString();
+    return qs ? `/tools?${qs}` : "/tools";
+  },
+  calculatorWithSource: (source: string) =>
+    `/pricing?source=${encodeURIComponent(source)}#calculator`,
+  contactWithSource: (source: string) =>
+    `${aboutRoute}?source=${encodeURIComponent(source)}#kontak`,
 } as const;
 
 export const AUTH_ROUTES = {
@@ -88,6 +105,7 @@ export const PROPOSAL_ROUTES = {
 export const ADMIN_ROUTES = {
   home: "/admin",
   analytics: "/admin/analytics",
+  toolsUsage: "/admin/analytics/tools",
   audit: "/admin/audit",
   blog: "/admin/blog",
   blogCategories: "/admin/blog/categories",
@@ -232,6 +250,30 @@ export const ADMIN_ROUTES = {
     const qs = sp.toString();
     return qs ? `/admin/portfolio?${qs}` : "/admin/portfolio";
   },
+  toolsUsageWithParams: (params: {
+    q?: string;
+    tool?: string;
+    category?: string;
+    userType?: string;
+    event?: string;
+    range?: string;
+    sort?: string;
+    page?: number;
+  }) => {
+    const sp = new URLSearchParams();
+    if (params.q) sp.set("q", params.q);
+    if (params.tool && params.tool !== "ALL") sp.set("tool", params.tool);
+    if (params.category && params.category !== "ALL")
+      sp.set("category", params.category);
+    if (params.userType && params.userType !== "ALL")
+      sp.set("userType", params.userType);
+    if (params.event && params.event !== "ALL") sp.set("event", params.event);
+    if (params.range && params.range !== "30d") sp.set("range", params.range);
+    if (params.sort && params.sort !== "popular") sp.set("sort", params.sort);
+    if (params.page && params.page > 1) sp.set("page", String(params.page));
+    const qs = sp.toString();
+    return qs ? `/admin/analytics/tools?${qs}` : "/admin/analytics/tools";
+  },
 } as const;
 
 export const API_ROUTES = {
@@ -250,6 +292,8 @@ export const API_ROUTES = {
     `/api/admin/ai-relay/topups/${id}/proof`,
   invoicePdf: (id: string) => `/api/invoices/${id}/pdf`,
   upload: "/api/upload",
+  seoCheck: "/api/tools/seo-check",
+  toolUsage: "/api/tools/usage",
   search: (query?: string) =>
     query ? `/api/search?q=${encodeURIComponent(query)}` : "/api/search",
 } as const;

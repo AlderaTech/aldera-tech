@@ -10,10 +10,12 @@ export function usesStudioPublicChrome(pathname: string): boolean {
     PUBLIC_ROUTES.testimonials,
     PUBLIC_ROUTES.portfolio,
     PUBLIC_ROUTES.blog,
+    PUBLIC_ROUTES.tools,
   ];
   return (
     routes.includes(pathname) ||
     pathname.startsWith(`${PUBLIC_ROUTES.portfolio}/`) ||
-    pathname.startsWith(`${PUBLIC_ROUTES.blog}/`)
+    pathname.startsWith(`${PUBLIC_ROUTES.blog}/`) ||
+    pathname.startsWith(`${PUBLIC_ROUTES.tools}/`)
   );
 }

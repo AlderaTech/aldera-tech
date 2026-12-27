@@ -142,6 +142,11 @@ enum BlogReactionType {
   DISLIKE
 }
 
+enum ToolUsageEvent {
+  VIEW
+  USE
+}
+
 // ----------------------------------------------------------------
 // Models
 // ----------------------------------------------------------------
@@ -180,6 +185,7 @@ model User {
   testimonials        Testimonial[]        @relation("ClientTestimonials")
   blogComments        BlogComment[]
   blogReactions       BlogReaction[]
+  toolUsageLogs       ToolUsageLog[]
 
   @@index([email])
 }
@@ -1034,4 +1040,24 @@ model IntegrationSyncState {
   appliedRevision Int      @default(0)
   lastError       String?
   updatedAt       DateTime @updatedAt
+}
+
+model ToolUsageLog {
+  id           String         @id @default(cuid())
+  toolSlug     String
+  toolCategory String
+  eventType    ToolUsageEvent @default(VIEW)
+  userId       String?
+  user         User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  visitorId    String
+  ip           String?
+  userAgent    String?
+  createdAt    DateTime       @default(now())
+
+  @@index([toolSlug, createdAt])
+  @@index([toolCategory, createdAt])
+  @@index([userId, createdAt])
+  @@index([visitorId, createdAt])
+  @@index([createdAt])
+  @@map("tool_usage_logs")
 }

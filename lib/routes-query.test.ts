@@ -1,7 +1,32 @@
 import { describe, expect, it } from "bun:test";
-import { ADMIN_ROUTES, DASHBOARD_ROUTES, API_ROUTES } from "@/lib/routes";
+import {
+  ADMIN_ROUTES,
+  DASHBOARD_ROUTES,
+  API_ROUTES,
+  PUBLIC_ROUTES,
+} from "@/lib/routes";
 
 describe("Route builders for query parameters", () => {
+  it("generates free tools and source attribution URLs in PUBLIC_ROUTES", () => {
+    expect(PUBLIC_ROUTES.tools).toBe("/tools");
+    expect(PUBLIC_ROUTES.toolDetail("kalkulator-biaya-jualan")).toBe(
+      "/tools/kalkulator-biaya-jualan"
+    );
+    expect(PUBLIC_ROUTES.toolsWithParams({})).toBe("/tools");
+    expect(
+      PUBLIC_ROUTES.toolsWithParams({ category: "bisnis", q: "shopee" })
+    ).toBe("/tools?category=bisnis&q=shopee");
+    expect(PUBLIC_ROUTES.toolsWithParams({ category: "all", q: "  " })).toBe(
+      "/tools"
+    );
+    expect(PUBLIC_ROUTES.calculatorWithSource("tool-generator-invoice")).toBe(
+      "/pricing?source=tool-generator-invoice#calculator"
+    );
+    expect(PUBLIC_ROUTES.contactWithSource("tool-generator-invoice")).toBe(
+      "/about?source=tool-generator-invoice#kontak"
+    );
+    expect(API_ROUTES.seoCheck).toBe("/api/tools/seo-check");
+  });
   it("preserves canonical extensions on protected proof URLs without using filenames as IDs", () => {
     const url = API_ROUTES.fileDownload("private-id", "proof.pdf");
     expect(url).toBe("/api/files/private-id?filename=proof.pdf");

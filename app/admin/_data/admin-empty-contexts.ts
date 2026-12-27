@@ -166,6 +166,12 @@ export const ADMIN_EMPTY_CONTEXTS = {
     description:
       "Tambahkan rekening bank atau QRIS melalui pengaturan yang tersedia.",
   },
+  toolUsage: {
+    label: "PEMANTAUAN TOOLS GRATIS",
+    title: "Belum ada aktivitas penggunaan tools",
+    description:
+      "Riwayat pengunjung dan pemakaian alat gratis yang sesuai filter akan tampil otomatis di sini.",
+  },
 } as const;
 
 export type AdminEmptyContext = keyof typeof ADMIN_EMPTY_CONTEXTS;

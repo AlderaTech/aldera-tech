@@ -140,7 +140,7 @@ jobs:
           repository: Alfian57/server-infrastructure
           path: .server-infra
       - name: Config drift and secret leak scan
-        run: bun run scripts/scan-config-drift.ts --example .env.example --template .server-infra/roles/applications/portfolio-apps/templates/aldera.env.j2
+        run: bun run scripts/scan-config-drift.ts --example .env.example --template .server-infra/projects/alderatech/apps/aldera-tech/.env.j2
 
   test-suites:
     name: ${{ matrix.label }} (shard ${{ matrix.shard }}/${{ matrix.total }})
