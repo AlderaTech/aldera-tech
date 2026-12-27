@@ -28,7 +28,7 @@ export function AuthShell({
       <div className={frame.frame}>
         <aside className={frame.brandPanel}>
           <div className={frame.brandHeader}>
-            <Logo size="md" href={PUBLIC_ROUTES.home} />
+            <Logo size="md" href={PUBLIC_ROUTES.home} plainIcon />
           </div>
           <div className={frame.mascotStage} aria-hidden="true">
             <span className={frame.mascotGlow} />
@@ -36,7 +36,8 @@ export function AuthShell({
               src={variant === "reset" ? recoveryMascot : registerMascot}
               alt=""
               quality={90}
-              sizes="(min-width:1024px) 450px, (min-width:640px) 340px, 1px"
+              loading="eager"
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 360px, 1px"
               className={frame.mascot}
             />
           </div>

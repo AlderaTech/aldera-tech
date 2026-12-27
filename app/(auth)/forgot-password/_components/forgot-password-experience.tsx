@@ -27,7 +27,7 @@ export function ForgotPasswordExperience({
       <div className={cn(authStyles.frame, styles.frame)}>
         <aside className={cn(authStyles.brandPanel, styles.brandPanel)}>
           <div className={authStyles.brandHeader}>
-            <Logo size="md" href={PUBLIC_ROUTES.home} />
+            <Logo size="md" href={PUBLIC_ROUTES.home} plainIcon />
           </div>
           <div className={authStyles.mascotStage} aria-hidden="true">
             <span className={authStyles.mascotGlow} />
@@ -35,7 +35,8 @@ export function ForgotPasswordExperience({
               src={mascot}
               alt=""
               quality={90}
-              sizes="(min-width: 1024px) 450px, (min-width: 640px) 340px, 1px"
+              loading="eager"
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 360px, 1px"
               className={authStyles.mascot}
             />
           </div>

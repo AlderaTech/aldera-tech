@@ -27,6 +27,7 @@ import {
   TrendingUp,
   Users,
   Users2,
+  Wrench,
 } from "lucide-react";
 
 import { Logo } from "@/components/shared/logo";
@@ -63,6 +64,7 @@ const navIcons: Record<DashboardNavIcon, LucideIcon> = {
   trendingUp: TrendingUp,
   users: Users,
   users2: Users2,
+  wrench: Wrench,
 };
 
 export function isNavItemActive(

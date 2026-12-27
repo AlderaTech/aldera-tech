@@ -4,6 +4,7 @@ import { FeaturesSection } from "./_components/home/features-section";
 import { ServicesPreview } from "./_components/home/services-preview";
 import { PortfolioPreview } from "./_components/home/portfolio-preview";
 import { TestimonialsSection } from "./_components/home/testimonials-section";
+import { ToolsPreview } from "./_components/home/tools-preview";
 import { CtaSection } from "./_components/home/cta-section";
 import styles from "./_components/home/home-sections.module.css";
 import { OrganizationLd } from "@/components/seo/json-ld";
@@ -27,6 +28,7 @@ export default function HomePage() {
         <FeaturesSection />
         <PortfolioPreview />
         <TestimonialsSection />
+        <ToolsPreview />
         <CtaSection />
       </div>
     </>

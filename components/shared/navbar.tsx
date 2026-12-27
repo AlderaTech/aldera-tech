@@ -3,7 +3,6 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu } from "lucide-react";
 import type { Session } from "next-auth";
 
@@ -27,12 +26,14 @@ export function Navbar({ session }: { session: Session | null }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
-  const shouldReduceMotion = useReducedMotion();
   const isAiRelayPage = pathname === PUBLIC_ROUTES.aiRelay;
   const isPricingPage = pathname === PUBLIC_ROUTES.pricing;
   const isBlogPage =
     pathname === PUBLIC_ROUTES.blog ||
     pathname.startsWith(`${PUBLIC_ROUTES.blog}/`);
+  const isToolsPage =
+    pathname === PUBLIC_ROUTES.tools ||
+    pathname.startsWith(`${PUBLIC_ROUTES.tools}/`);
   const isPortfolioPage =
     pathname === PUBLIC_ROUTES.portfolio ||
     pathname.startsWith(`${PUBLIC_ROUTES.portfolio}/`);
@@ -54,10 +55,14 @@ export function Navbar({ session }: { session: Session | null }) {
         isPortfolioPage && studioStyles.portfolioNavbar,
         isAiRelayPage && studioStyles.aiRelayNavbar,
         isPricingPage && studioStyles.pricingNavbar,
-        isBlogPage && studioStyles.blogNavbar,
+        (isBlogPage || isToolsPage) && studioStyles.blogNavbar,
         usesStudioChrome && scrolled && studioStyles.scrolled,
         transparent
-          ? isPortfolioPage || isAiRelayPage || isPricingPage || isBlogPage
+          ? isPortfolioPage ||
+            isAiRelayPage ||
+            isPricingPage ||
+            isBlogPage ||
+            isToolsPage
             ? "bg-transparent"
             : "bg-brand-surface/80"
           : "bg-brand-surface/90",
@@ -76,11 +81,7 @@ export function Navbar({ session }: { session: Session | null }) {
           )}
         />
 
-        <NavbarLinks
-          pathname={pathname}
-          modern={usesStudioChrome}
-          reduceMotion={shouldReduceMotion ?? false}
-        />
+        <NavbarLinks pathname={pathname} modern={usesStudioChrome} />
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {session?.user ? (

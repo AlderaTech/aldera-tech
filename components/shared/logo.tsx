@@ -9,6 +9,7 @@ type LogoProps = {
   size?: "sm" | "md" | "lg";
   showText?: boolean;
   variant?: "light" | "dark";
+  plainIcon?: boolean;
 };
 
 const sizes = {
@@ -23,12 +24,16 @@ export function Logo({
   size = "md",
   showText = true,
   variant = "light",
+  plainIcon = false,
 }: LogoProps) {
   const s = sizes[size];
   const content = (
     <div className={cn("flex items-center gap-2.5", className)}>
       <div
-        className="relative shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-border"
+        className={cn(
+          "relative shrink-0 overflow-hidden",
+          !plainIcon && "rounded-md bg-white ring-1 ring-border"
+        )}
         style={{ width: s.px, height: s.px }}
       >
         <Image
@@ -36,7 +41,7 @@ export function Logo({
           alt="Aldera Tech"
           fill
           sizes={`${s.px}px`}
-          className="object-contain p-0.5"
+          className={cn("object-contain", !plainIcon && "p-0.5")}
         />
       </div>
       {showText && (
@@ -49,9 +54,7 @@ export function Logo({
         >
           Aldera{" "}
           <span
-            className={
-              variant === "dark" ? "text-[#92b0f3]" : "text-[#245fe5]"
-            }
+            className={variant === "dark" ? "text-[#92b0f3]" : "text-[#245fe5]"}
           >
             Tech
           </span>

@@ -9,6 +9,7 @@ import { PricingFaq } from "./_components/pricing-faq";
 import { PricingGrid } from "./_components/pricing-grid";
 import { PricingHero } from "./_components/pricing-hero";
 import { PricingCalculatorSection } from "./_components/pricing-calculator-section";
+import { resolveToolSource } from "@/app/(public)/tools/_data/tool-attribution";
 import type { CalculatorData } from "./_types/calculator";
 
 export const metadata: Metadata = {
@@ -18,7 +19,13 @@ export const metadata: Metadata = {
   alternates: { canonical: PUBLIC_ROUTES.pricing },
 };
 
-export default async function PricingPage() {
+type PricingPageProps = {
+  searchParams?: Promise<{ source?: string }>;
+};
+
+export default async function PricingPage({ searchParams }: PricingPageProps) {
+  const resolvedParams = searchParams ? await searchParams : {};
+  const toolSource = resolveToolSource(resolvedParams.source);
   const [session, tiers, settings, calculatorData] = await Promise.all([
     auth(),
     getPricingPlans(),
@@ -75,6 +82,7 @@ export default async function PricingPage() {
         data={calculatorData}
         isAuthenticated={Boolean(session?.user)}
         whatsappNumber={settings.phone}
+        toolSource={toolSource}
       />
       <PricingFaq items={pricingFaqs} />
     </>

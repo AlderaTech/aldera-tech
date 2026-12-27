@@ -191,6 +191,35 @@ describe("proxy.ts route security & guard unit test suite", () => {
       };
       expect(middlewareHandler(adminReq).status).toBe(200);
     });
+
+    it("guards /admin/analytics/tools strictly for ADMIN with ANALYTICS_VIEW permission", () => {
+      const guestRes = middlewareHandler({
+        nextUrl: new URL(`${baseUrl}/admin/analytics/tools`),
+        auth: null,
+      });
+      expect(guestRes.status).toBe(307);
+      expect(guestRes.headers.get("location")).toContain("/login");
+
+      const devRes = middlewareHandler({
+        nextUrl: new URL(`${baseUrl}/admin/analytics/tools`),
+        auth: { user: { role: "DEVELOPER", roles: ["DEVELOPER"] } },
+      });
+      expect(devRes.status).toBe(307);
+      expect(devRes.headers.get("location")).toBe(`${baseUrl}/admin`);
+
+      const clientRes = middlewareHandler({
+        nextUrl: new URL(`${baseUrl}/admin/analytics/tools`),
+        auth: { user: { role: "CLIENT", roles: ["CLIENT"] } },
+      });
+      expect(clientRes.status).toBe(307);
+      expect(clientRes.headers.get("location")).toBe(`${baseUrl}/dashboard`);
+
+      const adminRes = middlewareHandler({
+        nextUrl: new URL(`${baseUrl}/admin/analytics/tools`),
+        auth: { user: { role: "ADMIN", roles: ["ADMIN"] } },
+      });
+      expect(adminRes.status).toBe(200);
+    });
   });
 
   describe("4. Client Dashboard Route Guards (/dashboard/*)", () => {

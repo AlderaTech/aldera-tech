@@ -18,6 +18,7 @@ import {
   Repeat,
   Settings,
   ShieldCheck,
+  Wrench,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Role } from "@prisma/client";
@@ -147,6 +148,12 @@ const adminQuickNav: QuickNavItem[] = [
     href: ADMIN_ROUTES.aiRelay,
     icon: Bot,
     permission: PERMISSIONS.AI_RELAY_MANAGE,
+  },
+  {
+    label: "Penggunaan Tools Gratis",
+    href: ADMIN_ROUTES.toolsUsage,
+    icon: Wrench,
+    permission: PERMISSIONS.ANALYTICS_VIEW,
   },
   {
     label: "Audit Log",
