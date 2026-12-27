@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { AUTH_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -18,7 +18,7 @@ export function LoginExperience({ children }: LoginExperienceProps) {
       <div className={styles.frame}>
         <aside className={styles.brandPanel}>
           <div className={styles.brandHeader}>
-            <Logo size="md" href={PUBLIC_ROUTES.home} />
+            <Logo size="md" href={PUBLIC_ROUTES.home} plainIcon />
           </div>
 
           <div className={styles.mascotStage} aria-hidden="true">
@@ -27,7 +27,8 @@ export function LoginExperience({ children }: LoginExperienceProps) {
               src={mascot}
               alt=""
               quality={90}
-              sizes="(min-width: 1024px) 480px, (min-width: 640px) 340px, 1px"
+              loading="eager"
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 360px, 1px"
               className={styles.mascot}
             />
           </div>
@@ -43,12 +44,10 @@ export function LoginExperience({ children }: LoginExperienceProps) {
           </div>
         </aside>
 
-        <section className={styles.formPanel} aria-labelledby="login-title">
-          <Link href={PUBLIC_ROUTES.home} className={styles.homeLink}>
-            <ArrowLeft aria-hidden="true" />
-            Kembali ke Beranda
-          </Link>
-
+        <section
+          className={cn(styles.formPanel, styles.centeredFormPanel)}
+          aria-labelledby="login-title"
+        >
           <div className={styles.formContent}>
             <p className={styles.formEyebrow}>PORTAL ALDERA TECH</p>
             <h1 id="login-title">Masuk ke akun Anda</h1>

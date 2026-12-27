@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/shared/logo";
 import { AUTH_ROUTES, PUBLIC_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -25,7 +25,7 @@ export function RegisterExperience({ children }: RegisterExperienceProps) {
       <div className={authStyles.frame}>
         <aside className={authStyles.brandPanel}>
           <div className={authStyles.brandHeader}>
-            <Logo size="md" href={PUBLIC_ROUTES.home} />
+            <Logo size="md" href={PUBLIC_ROUTES.home} plainIcon />
           </div>
 
           <div className={authStyles.mascotStage} aria-hidden="true">
@@ -34,7 +34,8 @@ export function RegisterExperience({ children }: RegisterExperienceProps) {
               src={mascot}
               alt=""
               quality={90}
-              sizes="(min-width: 1024px) 480px, (min-width: 640px) 340px, 1px"
+              loading="eager"
+              sizes="(min-width: 1024px) 480px, (min-width: 640px) 360px, 1px"
               className={authStyles.mascot}
             />
           </div>
@@ -51,14 +52,9 @@ export function RegisterExperience({ children }: RegisterExperienceProps) {
         </aside>
 
         <section
-          className={authStyles.formPanel}
+          className={cn(authStyles.formPanel, authStyles.centeredFormPanel)}
           aria-labelledby="register-title"
         >
-          <Link href={PUBLIC_ROUTES.home} className={authStyles.homeLink}>
-            <ArrowLeft aria-hidden="true" />
-            Kembali ke Beranda
-          </Link>
-
           <div className={cn(authStyles.formContent, styles.content)}>
             <p className={authStyles.formEyebrow}>PORTAL ALDERA TECH</p>
             <h1 id="register-title">Buat akun Aldera Tech</h1>

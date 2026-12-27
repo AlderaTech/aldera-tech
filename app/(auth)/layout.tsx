@@ -22,9 +22,9 @@ export default async function AuthLayout({
   }
 
   return (
-    <main className="relative flex min-h-dvh items-center justify-center bg-[#F8FAFC] px-4 py-8 sm:px-6 lg:px-8">
+    <main className="relative flex min-h-dvh items-center justify-center bg-[#F8FAFC] p-4 sm:p-6 md:h-dvh md:overflow-hidden md:p-[clamp(2rem,5.5vmin,4rem)]">
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_20%_20%,rgba(0,177,225,0.10),transparent_50%),radial-gradient(ellipse_at_80%_80%,rgba(15,38,58,0.06),transparent_50%)]" />
-      <div className="relative mx-auto flex w-full max-w-[1080px] items-center justify-center">
+      <div className="relative flex w-full items-center justify-center md:h-full">
         {children}
       </div>
     </main>
