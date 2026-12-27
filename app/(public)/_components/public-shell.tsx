@@ -24,7 +24,11 @@ export function PublicShell({
   const isHomePage = pathname === PUBLIC_ROUTES.home;
   const isAiRelayPage = pathname === PUBLIC_ROUTES.aiRelay;
   const isPricingPage = pathname === PUBLIC_ROUTES.pricing;
-  const isStudioHeroPage = isPricingPage || pathname === PUBLIC_ROUTES.blog;
+  const isToolsPage =
+    pathname === PUBLIC_ROUTES.tools ||
+    pathname.startsWith(`${PUBLIC_ROUTES.tools}/`);
+  const isStudioHeroPage =
+    isPricingPage || pathname === PUBLIC_ROUTES.blog || isToolsPage;
   const isBlogDetail = pathname.startsWith(`${PUBLIC_ROUTES.blog}/`);
   const isPortfolioPage =
     pathname === PUBLIC_ROUTES.portfolio ||

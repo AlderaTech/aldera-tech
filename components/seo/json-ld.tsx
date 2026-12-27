@@ -169,3 +169,42 @@ export function FaqLd({
     />
   );
 }
+
+export function SoftwareApplicationLd({
+  appUrl,
+  url,
+  name,
+  description,
+  category = "BusinessApplication",
+}: {
+  appUrl: string;
+  url: string;
+  name: string;
+  description: string;
+  category?: string;
+}) {
+  return (
+    <JsonLd
+      data={{
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name,
+        description,
+        url,
+        applicationCategory: category,
+        operatingSystem: "Any (Web Browser)",
+        inLanguage: "id-ID",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "IDR",
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Aldera Tech",
+          url: appUrl,
+        },
+      }}
+    />
+  );
+}

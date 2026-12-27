@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Send, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +17,7 @@ export function ContactForm({ responseTime }: { responseTime: string }) {
     isPending,
     submitted,
     prefilledSubject,
+    toolSource,
     handleSubmit,
     resetForm,
   } = useContactForm();
@@ -46,6 +47,20 @@ export function ContactForm({ responseTime }: { responseTime: string }) {
 
   return (
     <form onSubmit={handleSubmit} className={styles.form}>
+      {toolSource && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#245FE5]/25 bg-[#E6F0FC]/70 px-4 py-2.5 text-xs text-[#102651]">
+          <span className="inline-flex items-center gap-2 font-semibold">
+            <Wrench className="size-3.5 text-[#245FE5]" aria-hidden="true" />
+            Datang dari tool: <strong>{toolSource.label}</strong>
+          </span>
+          <Link
+            href={toolSource.toolHref}
+            className="font-bold text-[#245FE5] hover:underline"
+          >
+            Kembali ke tool
+          </Link>
+        </div>
+      )}
       <div className={styles.formGrid}>
         <div className={styles.field}>
           <Label htmlFor="name" className={styles.label}>

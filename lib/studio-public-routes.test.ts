@@ -10,6 +10,8 @@ it("keeps FAQ, testimonials, and public detail pages in the same studio theme", 
     PUBLIC_ROUTES.testimonials,
     PUBLIC_ROUTES.blog + "/fixture",
     PUBLIC_ROUTES.portfolio + "/fixture",
+    PUBLIC_ROUTES.tools,
+    PUBLIC_ROUTES.toolDetail("kalkulator-biaya-jualan"),
   ])
     expect(usesStudioPublicChrome(path)).toBe(true);
   for (const path of [DASHBOARD_ROUTES.home, AUTH_ROUTES.login, "/unrelated"])

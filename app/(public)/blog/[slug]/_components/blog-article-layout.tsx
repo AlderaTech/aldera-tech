@@ -4,6 +4,7 @@ import { BlogArticleHeader } from "./blog-article-header";
 import { BlogCtaBanner } from "./blog-cta-banner";
 import { BlogFeaturedImage } from "./blog-featured-image";
 import { BlogReactions } from "./blog-reactions";
+import { BlogRelatedTools } from "./blog-related-tools";
 import { BlogComments } from "./blog-comments";
 import type { BlogDetailPost, BlogEngagementData } from "../_data/blog-detail";
 import { cn } from "@/lib/utils";
@@ -46,6 +47,11 @@ export function BlogArticleLayout({
             initialComments={engagement.comments}
             currentUserId={currentUserId}
             isAdminUser={isAdminUser}
+          />
+          <BlogRelatedTools
+            title={post.title}
+            excerpt={post.excerpt}
+            categorySlug={post.category?.slug}
           />
           <BlogCtaBanner />
         </article>

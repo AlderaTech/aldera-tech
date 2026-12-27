@@ -1,0 +1,240 @@
+.page {
+  color: var(--home-ink);
+}
+
+.page :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--home-blue);
+  outline-offset: 3px;
+}
+
+.listSection {
+  position: relative;
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(4rem, 7vw, 6rem);
+  background: var(--home-paper);
+}
+
+.listSection::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(calc(100% - 2.5rem), 76rem);
+  height: 1px;
+  translate: -50% 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--home-line) 20%,
+    var(--home-line) 80%,
+    transparent
+  );
+  content: "";
+}
+
+.listIntro {
+  display: grid;
+  gap: 0.75rem 2rem;
+  align-items: end;
+  margin-bottom: 1.75rem;
+}
+
+.sectionEyebrow {
+  margin-bottom: 0.65rem;
+  color: var(--home-blue);
+  font-size: var(--public-type-meta, 0.75rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.listIntro h2 {
+  font-size: clamp(1.625rem, 3vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.listIntro > p {
+  max-width: 34rem;
+  color: var(--home-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--home-line);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter,
+.activeFilter {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.45rem 0.78rem;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--home-paper) 80%, transparent);
+  color: var(--home-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    border-color 200ms,
+    background-color 200ms,
+    color 200ms;
+}
+
+.filterCount {
+  display: inline-flex;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--home-line) 65%, transparent);
+  color: var(--home-ink);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.filter:hover {
+  border-color: color-mix(in srgb, var(--home-blue) 45%, var(--home-line));
+  color: var(--home-blue);
+}
+
+.activeFilter {
+  border-color: var(--home-blue);
+  background: var(--home-blue);
+  color: var(--home-paper);
+}
+
+.activeFilter .filterCount {
+  background: color-mix(in srgb, var(--home-paper) 22%, transparent);
+  color: var(--home-paper);
+}
+
+.search {
+  display: flex;
+  width: min(100%, 17.5rem);
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0.2rem 0.2rem 0.8rem;
+  border: 1px solid var(--home-line);
+  border-radius: 999px;
+  background: var(--home-soft);
+  color: var(--home-muted);
+}
+
+.search > svg {
+  flex-shrink: 0;
+}
+
+.search:focus-within {
+  border-color: var(--home-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--home-blue) 16%, transparent);
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--home-ink);
+  font-size: 0.8125rem;
+}
+
+.search input::placeholder {
+  color: var(--home-muted);
+}
+
+.search button {
+  min-width: 3.35rem;
+  min-height: 2.1rem;
+  padding-inline: 0.85rem;
+  border-radius: 999px;
+  background: var(--home-blue);
+  color: var(--home-paper);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+
+.search button:hover {
+  background: var(--home-blue-hover);
+}
+
+.toolHeaderSection {
+  padding-block: clamp(2.5rem, 5vw, 3.75rem) clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+  color: var(--home-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.breadcrumb a {
+  color: var(--home-muted);
+  transition: color 180ms;
+}
+
+.breadcrumb a:hover {
+  color: var(--home-blue);
+}
+
+.privacyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--home-blue) 22%, var(--home-line));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--home-paper) 88%, var(--home-sky));
+  color: var(--home-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ctaBanner {
+  border-radius: 1.75rem;
+  background: linear-gradient(135deg, var(--home-ink) 0%, #1b396c 100%);
+  color: var(--home-paper);
+}
+
+@media (min-width: 768px) {
+  .listIntro {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filter,
+  .activeFilter,
+  .search button {
+    transition: none;
+  }
+}
