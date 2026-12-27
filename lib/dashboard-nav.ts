@@ -25,7 +25,8 @@ export type DashboardNavIcon =
   | "tags"
   | "trendingUp"
   | "users"
-  | "users2";
+  | "users2"
+  | "wrench";
 
 export type DashboardNavItem = {
   href: string;
@@ -215,6 +216,13 @@ const adminNavGroups: DashboardNavGroup[] = [
         label: "Pendapatan & Profitabilitas",
         icon: "trendingUp",
         description: "Performa bisnis",
+        permission: PERMISSIONS.ANALYTICS_VIEW,
+      },
+      {
+        href: ADMIN_ROUTES.toolsUsage,
+        label: "Penggunaan Tools Gratis",
+        icon: "wrench",
+        description: "Pantau pengguna & alat gratis teramai",
         permission: PERMISSIONS.ANALYTICS_VIEW,
       },
     ],

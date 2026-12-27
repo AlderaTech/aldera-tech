@@ -1,8 +1,12 @@
 import { describe, expect, it } from "bun:test";
 import { isNavItemActive } from "@/components/dashboard/sidebar";
-import { getClientNavConfig } from "@/lib/dashboard-nav";
+import {
+  clientNavConfig,
+  getAdminNavConfig,
+  getClientNavConfig,
+} from "@/lib/dashboard-nav";
+
 import { ADMIN_ROUTES, DASHBOARD_ROUTES } from "@/lib/routes";
-import { clientNavConfig } from "@/lib/dashboard-nav";
 
 describe("Sidebar Navigation Active State (isNavItemActive)", () => {
   it("menghapus menu Pengaturan dari sidebar pengguna dan menjaga grup menu tetap bersih", () => {
@@ -32,6 +36,8 @@ describe("Sidebar Navigation Active State (isNavItemActive)", () => {
 
   const allHrefs = [
     ADMIN_ROUTES.home,
+    ADMIN_ROUTES.analytics,
+    ADMIN_ROUTES.toolsUsage,
     ADMIN_ROUTES.projects,
     ADMIN_ROUTES.orders,
     ADMIN_ROUTES.calculator,
@@ -114,5 +120,28 @@ describe("Sidebar Navigation Active State (isNavItemActive)", () => {
     expect(
       isNavItemActive("/dashboard/projects", DASHBOARD_ROUTES.home, allHrefs)
     ).toBe(false);
+  });
+
+  it("highlights /admin/analytics/tools exclusively and exposes it only to ADMIN role", () => {
+    expect(
+      isNavItemActive(ADMIN_ROUTES.toolsUsage, ADMIN_ROUTES.analytics, allHrefs)
+    ).toBe(false);
+    expect(
+      isNavItemActive(
+        ADMIN_ROUTES.toolsUsage,
+        ADMIN_ROUTES.toolsUsage,
+        allHrefs
+      )
+    ).toBe(true);
+
+    const adminHrefs = getAdminNavConfig(["ADMIN"]).groups.flatMap((g) =>
+      g.items.map((item) => item.href)
+    );
+    const devHrefs = getAdminNavConfig(["DEVELOPER"]).groups.flatMap((g) =>
+      g.items.map((item) => item.href)
+    );
+
+    expect(adminHrefs).toContain(ADMIN_ROUTES.toolsUsage);
+    expect(devHrefs).not.toContain(ADMIN_ROUTES.toolsUsage);
   });
 });
